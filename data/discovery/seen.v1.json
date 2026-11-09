@@ -294,6 +294,36 @@
       "url_sha256": "ff568d18e452311bd11db30345a5da93d161bed63792c622415973f9cb16a5fe"
     },
     {
+      "canonical_url": "https://docs.google.com/forms/d/1VGEsVflIfupsBMohw5n6Xni30V7D3kQql7x2GupAE68/edit?ouid=104983996290517523975&ths=true&usp=forms_home",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "29855a4420d870173006b04f96ecd3c3837bd72d0e3da1262d39206bb77714e6"
+      ],
+      "url_sha256": "2b96c20d1acec1f0481d8812b727780557b3bc75f9cc8da638b866beaec843f4"
+    },
+    {
+      "canonical_url": "https://docs.google.com/forms/d/e/1FAIpQLSdmJssfNZ8VBW8IsIOQxww-Y6W7OxSDcjFhwYpRJLBF9lCgUg/viewform",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "684c696eec177eca4d3484942186ef089330341f9cc1717e5204669db3affb3d"
+      ],
+      "url_sha256": "26069eefa98f15dff20f0708d905e3b654a3b4dd7189df2122178a9f94a35507"
+    },
+    {
+      "canonical_url": "https://forms.gle/KHbrVGNcmq8Zr8et5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "6ecc9bf4affbe16ac733b366f09e10b02413e522852b234816def16a4a140c56"
+      ],
+      "url_sha256": "f4933de2a9b99ffb1344e9c8ba37dee368a37fa6daaf79b51b60611617dba2af"
+    },
+    {
       "canonical_url": "https://gnarena.or.kr/",
       "decision": "accepted",
       "entry_ids": [
@@ -1051,6 +1081,16 @@
       "url_sha256": "ac240a5719e044431c07d5ed72e30ecced200f5d5c4bfb6ba0dee9dd6d149de9"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBoeFFlVXIyaVhsc3V0Q3E4a1NkZWYwWFFoSWxWNHZUNXM2QWRQMjNYUmJiY0piTzdyeERiLTlnTEpYaG1qek1Jd3R1SQ?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "5f5c594c7942e6d79974d7187842e497a292b040a64fb8b6c31204bd2f313f95"
+      ],
+      "url_sha256": "2efc727314c78ad93e7c02fd2e875229c00bc357a989b8cc7c89576b56a67c9a"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBpbVc5ZzVSQkdSN2h3c0FhLTR2aW9UdTVYMW5BS0RfM2hKeTJFbUhVSWZaX25lRDJzMTdmOTMtcVRWdFpUS3BBUnAxOA?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -1563,6 +1603,16 @@
       "url_sha256": "3e17747a18a6eb66a9d835af36d88bea114e229219033fdc8c579d80c34f3b53"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE90V2E1cHJGaVlSVHdZazlMSWluVlJNcEE5Q3kyVVNPWDdjUHFmbURIaUFvUFpfTnZwOTZHOHU2VzRqMUl3TmdKVWlaYVJoUQ?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "8c6a8f94e8923541145460fc4d92b052df24d690e22f7d806b4408a536df8bbc"
+      ],
+      "url_sha256": "9046866aa8377d58872c43884d98148a2f99a3d762487c384ae2e12d90627951"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE92TGNOam8ySlZELTJsVGJQX2RBQTN1M29oZVgzVTY2SUJwTkpkTS1XMm5MX1QwOFpXUno2ZmtVU0VRdldYY1B0eTRWQlNBdw?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -2023,6 +2073,16 @@
       "url_sha256": "ff3726475a345738bff860d056816a4e8bc4d9bd4da7fce1c4e1b343abea7033"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5fZ3J3ckIteHN2VmNJOE5qT24yVV84MFR3aTJrN0hDNURBbXlnY202U3d1ZXNTdWR6S3hSRGR4WjZOVklHTXpaSkZUcjhKQjQ2NFdxc1JB?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "15c7515d9b2fda1ec7d33c6e7cbf15d8a7cef40e66ed9f2199a1ef1b158a9998"
+      ],
+      "url_sha256": "73624e07f5389caa7e9bbab66978f8f6195d6fc73b773485cc3ed20aff94988e"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5pWjU3bDlFMXJ2R00xYU1GUHQ4Rzh1bXBvRE1pVDFKQTNBT05oQ1pRcTZCQWg5MXQ3V0xHRUtjd29QVlRUTlVTcTdVY3BnVl9CV3gyQVRn?oc=5",
       "decision": "rejected",
       "entry_ids": [],
@@ -2086,6 +2146,16 @@
       "url_sha256": "26173ebdc163c5da0750288de2d3d9d2d41234b5098b86875535b0c3fe065c35"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1fS0oyVFk4NzlGOVM3bV9VRWc0TlRHTHJSUklCZTZ4LXk0MTFveldEa1Z2VVlZeDRxX3NDTVZiQlpzdGN2ZUc2eDJPRmlWWEJmc25aME5Oa3FpRDA?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "8782f12d9bf6690a299cadc76012eae95935dad8915d64f52ff6d411f3524336"
+      ],
+      "url_sha256": "74293501962a477b187a816b000204ed06e51cc2ca3969fb875de751b42da2b8"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5ZQ2dyTjV5c0RIeFlickl5djlWQjY4UHVzQ1B0MzRtVEwyZWZTVHBtUktZX1VDS3dqM1FLN0RXT0F1TnRCc19JN0hrOUNjNjBzbnlYQUVDYTA0OWc?oc=5",
       "decision": "rejected",
       "entry_ids": [],
@@ -2095,6 +2165,16 @@
         "b5a6552c938b4d5f14d0950b890ece819c935f3434127de4bb7a17272330e604"
       ],
       "url_sha256": "542673db678cc57a2de59de61a73ea78444b5b35902c537f1b724ed585cc4e95"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5haFAxMkM0czNoYjJqZ0VhSC1uWmV2VURPT3BELU0wTXp3aC1YTEtjQ1N0VUpVYXg0NHVRSFpDdmFGWDc0YmgxM0hCSU9Jb196T1UxZ28wSnBJQXfSAVZBVV95cUxONWpXUzFEeEpRbTY5VEdnNlFIanRSUEZwOUJuaGFFQzFySk9LZ012MHp6aGtQdnFsUUItT0VVZFluZFZaMFgxUWdZc0x4NjF6NEV2elJBUQ?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "4d744e2c3956452ebf3dcdec6e135b41de84340dc5c87fa0795583113197d30b"
+      ],
+      "url_sha256": "ef7d4ced06ddd0e4827db2abeac34fb673f2d7ab9c7377e83effd93f88cf28e9"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE80bnhtNFhPcHNYU0xGM3k1Z05udEVQbFNjQ0hod21Jb2UzY1R1akpJeXdvdWh0UEJ3Q0VWcURNX1F4THV0R1kxRXZOREU1SG00aDduNFBSNWdWY3PSAWpBVV95cUxOTFFBLU5sVWFMX0JYdzJpeW5pRVhBZ2pHbVluSnNKQ0xzUEtYR05GMFE2SEVhZHctLTlsbU44NkNsZXRmZmZvNXdaTkdrMy1UQ3dYYXJ4TzlMOEEwUUltSkExcDR2bVVGQ2N3?oc=5",
@@ -2148,6 +2228,16 @@
         "23cbdb37cb2114c29229f1aed435c15a8cc0461ac58f51d4603c7453383e3fe2"
       ],
       "url_sha256": "1781b69032d2653994362c0fb48a5f3ccd86a54337fcc3c4a46cc4cb24203a10"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9NYkI4b0dYQ1FYUTVfOHhkLXRRZGFwLXBOYS1uWFZzY3g5cm1zMG9VX1BsZ1dzV0k0anZHeGNfTll4eWFKVjRCUTdBaGFabmxnTWJNQ0psenRUYjQ?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "a3fcfeaad89ecc817b13f1e446ef5bbdac9030984ab86b67f07d4d305f391c69"
+      ],
+      "url_sha256": "8cef70a96d7549cbfc8e0dcb011f47396fb08811165937c7f89a66c5fe8ce299"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9OenNwcHlFd3U2OG5PLXp4c1BEdTkxbUl4a1owbnJwaEN3NUZpOXBLNTdUYUp3RjFzNG1tTlZjY01XdFFxbUo2ZmQ2cjhCaGNKR0lYVnliZm1YRE3SAWBBVV95cUxNQnE2blczajJfQUh1dzNMQ1NwWm5TN0NJZC10Z2JDNTctMU5OYkZEM1lmS21oZXFZTHk5YlNZLVlyMWpBUHFRa1RDOW83Tk5ONGJELVpmMUJtMDFidm9NbVU?oc=5",
@@ -2552,6 +2642,16 @@
       "url_sha256": "cc79f2d29e2fc7a9960fd8f6a5341d857706cd2ac00411302f10421f9ed42082"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5HMi1vOVdETzg1MHZjZ3A0TVEyY2xCc1ZQYlpIa00wQ3ZoQVFmN04wWEp6WWJmQVQycEtRWFR0WUpSMGduWlJLNWtOUkJmV3RqMm4wWUJOT2J6c3E5?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "cab12088088ff416b12db3d89fbd025ef7a6867c6bd573c052006f0b0311c88e"
+      ],
+      "url_sha256": "ba7e3623f86292cce85b7626b087c81ced6b3812fca68fa3b0de1440776fe9e9"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5OX0trZzE1cmZIR2xaVWJ2Z0VsVC1GY05NUVNUb056bVNXdEJDTGQ4X2pMUTZxX0ljcjU1Wnp6VjkzYmJkXzk1Q3VheEdMcldFaWQxQU41RXJBcWpY?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -2581,6 +2681,16 @@
         "3c2edab688854bfe02699c5336de630ada67c83cc5a4bd3437d5ee31fb6ef78e"
       ],
       "url_sha256": "8c2be8499e0593fc228ad4a4db6d2d42f54a8dcc2405ee3b4add372ef99ff874"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE80akpvN2s5c2FCUjRWVmpNNHVlYmg5dmNrLU1zZi1EbDE2MVIxeTBvelh2SElUNjNQWjF2Rld1Vk9mbXNnLThpc1loaVFSMjBPTVJJTUl3UjJ4dnho?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "ba31d64f188d3d11a3f8e8b069ccf8eedcab787e725d33f56fa6a52047125159"
+      ],
+      "url_sha256": "b635344b74a932f6336cd7bdebd2c836f5d9189d2030d23a8a6290f5099ef1a6"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9ONVVwQzBhZDl4amhLdk1tX2dXSWpVWTBYNVdXODRMVFRnVXdXVF9VdXl2T0VrVzFucEkySVVEZl9Zb3RacFdXdmhLU19NdmhyUXhUN0VGVzNjdW1B?oc=5",
@@ -2970,6 +3080,16 @@
       "url_sha256": "4abe8633886d2ff9ed17bac4a7507a6b7a804bcb79ffb1db4ce98f1d59d65bc4"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1NSy1iTGhNZGFodUpIb1FzUDBUQ2UxMEZKdWV6RVJrdFFHNkJFQnhPbW95Rl9VWGVJTDY3eTRZNFNMdXoyZHd5NWhfczc2ckZ0OTM0UTdfRDJfXzhtdXZPbtIBeEFVX3lxTE1OZnVqb1dYWS0tYVlESmF1N3ZoeVRZNU81TC03ZHdmVUxmaUthNkJWQmdlVmNvWXVSOEpDaFhURUtHeVktU3NVVm1TWXNFaHBDSG84V1ZOeG00SU5OQVJsS0lJcnU3U2ZZUWEtWjhLUnpESmZ6QzdaYw?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "7244a9ce3e5e84dd960637b5cb01efa2dd4f13d7acbb873d75de1acb958a0e1f"
+      ],
+      "url_sha256": "7fd5bd4d02a7d03bbcb16fd5ac01a5881cb823ad2523f20fd25f7b94569fe0de"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1OMjlhRnk0bnB5SVRoUVQ0VElBcTlielFUNmpmM3Z0eUUyYk5VRXJEZVZ0eWU1M05BbGpKZ0NfakFsRnd3Q25XOE45eUJuS0hYTklNay1sUmhsU1NvSDBiONIBeEFVX3lxTE1GeVAxZ0RfOU9qTXRWS3UwTlFfQW9hRnZsNWJabUFQT3lVN0ZDVjJPNG5Jc1JwS19iajRjQVpuNUZEWXNkeFhpcnVBZktyVkw5NXpUX29TWXZMb3o5Ni1HUDI2cU5COGdHRWVDdldyNXJFWExzY2JDMw?oc=5",
       "decision": "duplicate",
       "entry_ids": [],
@@ -3156,6 +3276,16 @@
       "url_sha256": "f1c8c1c4f58ea206c1c8003154a407eab1c52e8e3e1395777b3388b32af0dc9e"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBaNlh6Z3cyb2Rkdm92VXAxdERIcGFrdVdyNHBQSVBEUVFXSVBDZlU5LUZWZUc0Z1lRaFFOaDdaSmIyM09TdGxpallDTThFYjhScWVQcmVOR0psLXhfYVlkeQ?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "9a52e725b6eb08a425a13efbec72d4fc215a9415c93c619f4688058e4bb089a8"
+      ],
+      "url_sha256": "aa35d925f70ee32d89d5ad43efe9e1b8f89beed19326144a880befa62d772097"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBwa0xpRVZIOF9IS2NieC1LODNWTi1RQ1I2aFZkbUwtSzRhUVRTekthbFpyQkplYmhUcDBTVC1jT3QxS2pmelEwSnkxclBtMFZwcy1rZkZWUi1pdUhBLXhHUg?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -3185,6 +3315,16 @@
         "1a265f524e64aa93fcb6095b1e287eede457567441c3b33c3ec95bf7ea60afb3"
       ],
       "url_sha256": "49d638f6cf97c62e77f56c6a1578ca1835f604db329ce12a19f4438730948e74"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1DN1A4SlJYeEE5eXgtam5kNERqNW5xQjJ1RkFqbXFkMGh2cHhJMWpLOGpQZWRQdmxGNFZVUWNEVWJjQVBSdmZ2ZFVpcmpucFI1NVFnR2wwUTA1dmI2MDRFRFZB?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "61746fa1e0505b46d627b4f255a482663811a962bd8d163e1ee8908b9119afba"
+      ],
+      "url_sha256": "ad9e28094385a36ec0ebdc1581dc1ce4881c0bfb5f782851dfcba33481574f23"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1mTDdoNzRCWEh6b3VqMFlTOTdGZzJubEZmdFBuWmc2XzN3bjIxQXJsX1NZdjhBZHpnRV8zVmJ2elNXZDgwcG9lZUJ3dWdQTnpJWldBczJhRXAtbG90YjBDdmJn?oc=5",
@@ -3791,6 +3931,16 @@
       "url_sha256": "130ff505122eb8d852e58061afd0175dc5832bec33ef644075a25606265f109a"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5pMUFkTXd4ZTdfeHJFd3g2WnZ3TThsRmgtdEVRRmpRd1QyQWdjelk4OTBoLVJQOGVPb3NMel9nZUZDRzJlZkJjN0FTXzRPME9mLTJBcm5ORm91Mkl0dHdqejlZdkpOdw?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "38baadcd6ffa93ce1fa1bac1b87b394c929772bff728b0e7e27dee89101cdf0f"
+      ],
+      "url_sha256": "eabcb267d806a5f9782e9ed7fad70a00f0eadb6dca2c61e134a3851dc4672e33"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5pUWpkdWs3RHVwc0p6ZTFjN1hBWF9Ha0xkUnllVlRrZTZPQnJwVGhEQ3FYVnFyc2RiaWo2VFJEbnFEb0ROZHpGbEJiSF9DNGZOVjNpWXlYc1JSN180T21tWjlkU1ZmUQ?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -3892,6 +4042,16 @@
         "8afc7bdc2a12b297ee696f4c1366ed9b66360bf279c799b094a7594efba9218b"
       ],
       "url_sha256": "c584b806d048ce2538b62b771f762f31ef36d2bd8ca9d86a0f6579750ada87e4"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1mSG9CVDVGOXFCS3htWXYwVE41VnNPMkJMZmhmaDBfOVFXeWdsdWR2aWxxMDZyNkNkbjRraEN5YWlCQ0pMVTVwckZyLXpzZDU5VTNJWVdQa0ZTS29tTnRUcDdTUms5NlRXVDF3?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "77b0fe2aa758dfc445c41533c8ec276131ee478f14e9f7ca582a3770c644cf74"
+      ],
+      "url_sha256": "64353f64c12f0939b9a4fd001b4997104beea497725d527bc98d7bfb4608cee8"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1xbFN4VHl1b0NaUEZPM1hTaTh4VUk4bkRYNkR0VVJmdElqWU9Zb3ZNRXI4enFtdXVQLVpmWjJaMnpTUWNKN3N5cGN4WVhic1pjSXRDUm9HaVgxLTlmSzdWMTlzX0JKazR0blBj?oc=5",
@@ -4016,6 +4176,16 @@
         "d7b9da503c9295aff1ce6b2bb28028e8dd455acc86cd0a2dd5046765d7570d1f"
       ],
       "url_sha256": "70dd1930a556688f55a8cc2770c5ae36778feaaf3ddeaeb2e05d95500172e848"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBnSGZiTzZOOGdiWkRSelREZ2U3UkZCdy04TmJ5cGJtUW9zSzlGTG9UMjVGS1poNU1lT0dMNW5KVjhPU20wUTItYm1RVTVaeG10LVJ5QWNmS0lXMDVCRzRkLWlPWE90TEVjNnhj0gFuQVVfeXFMTWFiWTBUOUlfR1R5czg1MEZwcTRXdW9GVFNlLUR0OTZoblBXN19lMDdhWjU3MzFsY0FpY2hhSVN6RWVWcmpGNUk0aUd3czZEWGJzOFM2eGJnVDNUTHRLZHE4Nld5UkpsMTBFa1g4Qmc?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "5dc2d21262c2b29d5adce73ae5365cea06fc4928036f9ef438b1a905910bca6a"
+      ],
+      "url_sha256": "6600a377be1a09f8e37cf5f037697e795b0bbc5088af49ede4f4232df09299dc"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBzT2hpdVExOE81aVFBaXZlOVNJUlpQTW1tck02S1NKOTBDVENpdThDM1VvZjF6M205T0JHQUFEZHJCd3o4Sm90U1U3bWFWSVFfZ1N5cGlTZlI5c1dIWm85OGlHSXM2a0pyNFBR?oc=5",
@@ -4781,6 +4951,16 @@
       "url_sha256": "54898a3e3af455cf0a77dbdaebf7330d083d02eaccaab8692c3bd9a2e9b7bf34"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5VaWlFVWZMeGltVEhLdXlXTFJJbk4yRENCTFdjR1E1M0w3R0hNMFltcW44dkJCejdlM2s4NWoxTUdHbFBOSUdSYWRnVEhSVWpOTkFub25KVmt1SW1JVTdyLUhfRVR2VHFoSmdWMg?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "5b5b4752be4989b68128794ca378794404cbdc1f50148e5ffdf2690320b3d7ad"
+      ],
+      "url_sha256": "1d31d0f18ba3fa4be1def48f212bf9c811e28e56f651f61eedfbbcee05972e90"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5oRndscGNteUVvX1BWTkxfMXNLMlVJdkg2X3NxUG04TWRNdUhVNVVGS1VqdTRkVm9zTUJZeUZ0dmdZTTJlQk1xQmpzVE92MFFGQ2ZIRmhBenFvckNpbjFYZEthZ29sTFNTTGhzMw?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -4791,6 +4971,16 @@
       "url_sha256": "9d3682eb5715786556fef816b354418c91e53f7645cf3d820763f20457fe91e1"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8tZDlNMURqZWh4UTFvWnMxa3pCdWwyYjFzd2hpdkdTY0ZqcW9GdW01bUFQVFZZWkFVMnlZYm92YlM2ZGlsRHpyd1p5RGIyZUNuVzBuVVlCNDEyMWNwbWROcGxyZWZBRjBUSmRDTg?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "2e80433b732eb9eb7fe69fb8014d493699b8710fb021cc5aeacf7f8c11a1fb3a"
+      ],
+      "url_sha256": "e955d2ec5c61427183ef851f76b58d20d6af1a9f794276b3afb3e7635ce91c58"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE92dGNrVGJTeGJhQ0FUcWh6b1phRUtYdnNLU0k5UnpHMXl3dkdCRlFlRzJMc3ZQSTZHVllEMWpraDB0R25hbS1lN3plUm1sTmJwR0F1ZWZsVHZKZzdkMXpWWUlITnJ5OFpnNGNUbg?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -4799,6 +4989,16 @@
         "9564b9b22c58ce6f1ebed2c57bd65fa35bb4aef04e56b5ed484bc7531f84b0ff"
       ],
       "url_sha256": "bc72c0d6f19b7c9b7f075cc0e0f74a9c04d019a002e55815f0d93b37bbdb2ac4"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9GUVg1bnd2Yll3MkxrYi14b3NOY2FiNmZES2Y1c0tsTXBYLURzNHZ3ZVR6bFB6ZndPWGFiUmVLUTl0YkdvWjFpRHIxVWxXVFhCMDVJWjVUd2trS2pFUVFmeXU1b3Zjcjd1cGMxXw?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "c2dc151591e200f36b7502137f786f775b15a1836f3d46f04234bbd2c6785e2a"
+      ],
+      "url_sha256": "5fcd34023c210b540ac6749f81097fc06cc103b6cfec96080fdb2edc4398fe44"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9KVEpGTU5wNXFrZk5haXRVQWNOUmRuWjViRDRRc1Y0VDNRVXRaajZWenNGdmRxYUhRd1JNRU5SLWxQeTBnbUpKeGloVkhtRUJmT0VmaEtXNnpmNlFMN0ExNUxILTU2X1Z6MXpFdA?oc=5",
@@ -4851,6 +5051,16 @@
       "url_sha256": "c2a165aedd9136757f9b4891127ac9f95d77a5364c274e0a6e3cd762fb054d5a"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB0SHk3QWZfTUltZV9xa2U0dW83eXZPeVV6RkY4ZDV0cUt2X2QyajZmSmZNaFhhbHg0bUhXc0lYTjlHLTZYM3dfVHRtY1djdWtXOEw3MDZ2UDdCckFDbGlwN0FYU3A0eExmV0Q2bA?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "9f4962c63d04f451a3b95193ab58bf0c7a35dacfd4a1590b4af8cf4c36c6764e"
+      ],
+      "url_sha256": "24f4fe0fa0973d28464fc5c3731971b12e56d761353ab2a4ee590ec02836ff18"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBNOFZoNEpTdjV2N3ByNkhPLTlZN0pxR2VNamJPRXZOSDVLeDUtWmQzZVhGdUxmdXExeUZqaHdwSTdaUkJwY1dXbmF4cFpZNWYtWEJmakFrWGltaE01aHFaMnFqZjNJWEZmeTRTcQ?oc=5",
       "decision": "rejected",
       "entry_ids": [],
@@ -4860,6 +5070,16 @@
         "f4103e9178545d2e0162e8ca85e8143e948c1ab749e19c79fa5e471cb0dea830"
       ],
       "url_sha256": "e340b06509c459155d2edb4520e470605c300ddfb73abf9cb133c3da3c37b7b5"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBQOWNIbmp5Y3BCMXUzdzFrX2R3WEFONFdCa3RmU2hCMWY2RmJOZEhodXRmeUVoN1ZjWXhvaFduNU1CT1RWNzR0bWRRTjJOc3lHME1zbDdIcGRoRFVSMzE5end2emVqSVpmc3F5dQ?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "ca9e1889f0a9c54554edb0e25b9ff30fb885cf5487e7551d4d06b5cb8e0ed496"
+      ],
+      "url_sha256": "95e707e72c7299c51b527bc91faef3bd4edecda280108e045f528b591990b316"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBhUEphTTNrVXluRVhGTF92dGlnbmF3TF9naHlTNFBXSFFiV1hsNS1pN1BSSW0zTG5iUGJzZXlvRVpIaXEtWXRUSkpvWHFMZHJETkRudE1QX21ZUlV2a2Z5b2x4VGF0VzVxcmg1ZA?oc=5",
@@ -4962,6 +5182,16 @@
         "62d71d55a4a239f692001f41f1bb78622644f5e5c0a1e62eabe3b7cf4bc55db8"
       ],
       "url_sha256": "7d92c45c90e32eaf1fecff9a38819a12882c05f92711769651e2be2827fc3bf1"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1IWTVLaDJ4Ql9NUmdLMFJhSlI5aDhncFZTYVZvQXZfalkweVdHaWZqN18xRURSUF84SlFMTHlrcTRqbjlaTWlRNllMZXZwMmlVeEtsaC1jQVVnbUUzbUpwVENabW41N1JnTU5RMktn0gFyQVVfeXFMT1NHU1ZnQmlpaTd4c09JWjJtb2RRejgwR3gxcVRlYXBtYVcydW9xYjVxQ1YtZHZTMTB4bGtpaHlfSW9qYmVMUUJZUWotMm9RYkR2eHpZQW5NN2p6SUExdl9PdXkwckY2d0Zuc1NtbHRHTklB?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "27f776fcfeff282d54b761f28dc9089d663ed848f153ac6dfc3f42fc2dd85c08"
+      ],
+      "url_sha256": "c95f5ce388550b8ffc5979a2f528b06ead9d8e33922850d2d05a266e26bdee9f"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1UQ1hEX01ZcmNKSlYtWHdTV0hxLVhvZktnOHNWc190U2dzUkZNSzZyYzkxeUpuVTZZSko1NjJ3eEdjdG1iNEc0dFYtbDlNcnducWlMdGdLOFlRV3BQWHhpV0VCOUJMbGNkV0pmU3ZB?oc=5",
@@ -5183,6 +5413,16 @@
       "url_sha256": "6a89a8cec24d9c2854da4abf6103e17f3af552a58a32a503c89bcd4eb1a489eb"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9VSEVEU21kRGdvcml3WURSZjR4cl8xM2dOYmUyMWVkaVdsVUpWZ253OVFFTTFrb0I4dDhFLUF5UjZLbmxrV0hxZjJyV2k3WFZpWHNOdUY5N2VUOHZWOXR5S29jV2p2ckk1MFQwMFR30gFyQVVfeXFMTVQweEZ1RC1tbXlwaUpiUXpzOVZRZEhJTzJ4NkFJMFU2VXh2UC1RRDNYUmtDeEZzWDAzM3E0NGNuajlsM1hjM3lQb0pScWsyVG1jUXZrOWtwbk9qVThvakJXNGdOZE9UdjVOaW01blBrQWVB?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "89dae870d74b93f91f4cf7ff2eb41be21e5162a5e6f48a06e2c8647a35efc914"
+      ],
+      "url_sha256": "e848dd7005318f45a1543878b5620031bbbf09987abb1e9bb00a4ab6a95ffa2d"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9lZnZLa1NmQmFnRzBqWGhOaHNya25zdXlQUEVLblkyZWNwbVdJWC1BcVBNbTlmXzdRVWVCTzVZbzFFRkVMMkJOSDE2Wm8waUROd0dDOEVfeWdJVW9PODduNWJuSnVOZ1RpdG1lQUVR?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -5327,6 +5567,16 @@
       "url_sha256": "78cc9edf37f8fda295f945dcbc4f42ce0f03516d25ee83c0d5c31cc53d6c9415"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAxUVFpVnJQdkdDbjVXM2lQV093VFE2VnBNMGIzdEd3UXphRW9pWXI4azlJMFBzTWJFdWxxaVJGWHE0N0pINlVvOVFhdzE4Q1NYUm03NklwaExjbmFtNTJkZmVLS0YzOXIzY19KTGpUTUNUV2fSAXdBVV95cUxPVzVfM1BZRWMyRWNocnpwZDZzLU5XTVJsVkI3aTk0ZFpvbDM3UkdTbFA1QnVHSlJRUUhFTWh5ZThZdFRoQ0xPRDVuWTBaaGpZMmFnOFNJZ1JGVDdYNVdfQkFnMjhRZmxKVGNybEstdm1CS2JkQlpLRQ?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "d87f582f90001f9fbb8b45ac501d7ab9a76ab22e0e5406a4850be6f77f89adab"
+      ],
+      "url_sha256": "1565c1123eb04878e7226f203fa7d912fc51b7fd5c66639ad3c0c05713816e7a"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBXeGZpRkV5MWZWbGwyWjVzQ1czenNPNEJmSVhPRW5YdTNJVFNjOUd5S2JIY1NEb3lpN3JuZDkwZ0NXTWJoM3U0X1lZZXBadWZlM3YtREVvV2NRVUxCLU82MUVmcV8tZkxXOVQwVWVDT1MtUkU?oc=5",
       "decision": "rejected",
       "entry_ids": [],
@@ -5441,6 +5691,16 @@
         "cf370adef9922caf537d2237a5aec679397801780ae1b266cc8a6c8bff56123c"
       ],
       "url_sha256": "bd449fca51dc2f48f321f0d4f2ffdaa824954ac3e72e8d25ca89b2f643e63522"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5hT1NkNHE2ZzFCcEFyVEtfazhNLURQem1qMmRsQVZaeUNsX1RRSkJrNjJ3YTRTMTNGNjlTS2t2ckdKcWxNVVk5NzJFX3pwa0UyN0ZGRE1mbzVQWmFydnhfaG01Tm9GM2hacmIwWEZOQk7SAXRBVV95cUxNV3d3eU91NGJXR0I4Z0ZVUVo2RkE0Y05XcEUyREM1dFQ3NFFXTXFUYWtkUUt0U0c2bFpJWTZWRTVRc1VOOXJGR1FOZVpwUGJpUC1IOGlIVzlsOXJpdzhpc1A1VmhYcjNKOVdGMks4cFhSczFkZA?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "4d500ed0c7c5c01d7c6ececfa0d5a0a41d5ad118e1283a5c02e1330196fbdc96"
+      ],
+      "url_sha256": "236c48621159dea1d9e851a931841eb1189d31f01425c24e59c68569322ac88f"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5pcnpTTndlMnNORV9MVDd4RjdERHJydVpNY09HWEd2RkRJMl9CWnQ5akJ3Y1d3LVVadmJDbUN4QWVvQVJKZXJSZTFqM25xc2tCMUNuVVBfMDRZcjY2MEtVNzFlWWs0MGMtVHFFWGxrYUbSAXRBVV95cUxQRmZCelpab3JfOEkwb3ltYUZVTEF1MDFKN0xmMDllYl9wQklDeFJTdUpoVVVFNGE2a3VzR296dFdPdDVRUzVDb0JhT0VqYnBGNzltbUVQVHRQYVVWU185MEVmT1hlQTYtUTJQZUxUbjNXZ3RURg?oc=5",
@@ -6026,6 +6286,16 @@
       "url_sha256": "97587121475318fe8e66658adeb989566689f93a6d46f543a16cfd6a336942a4"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZ2lZLUFESkhMQnpCd2xmZHozbnRMX0tDVW9WODZKRnVfN29DbHBGUEg2WDJlRGhONWJLaXZNVTdEVG5jc040ME5uSmlISmRjX3UtaXctQTdXajE0ZVM3ZFgxS0FIb01qaWd4aVBtQzhxbWQxaDVfR3B2ODllMGdwaXR2SHZPU0VYcjBR?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "eedc05c3fe5549bae6248fc1c1201cdab4ae7cb86a04b74cf16e0e6834816141"
+      ],
+      "url_sha256": "ad0e85d447f56b206529d465bb569973918f051ef1391da657a36b534a1decb9"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQeTk2amV0TEUzRzd5YXVDQ1ZETml4S2g5SWhVSW9wTjhWaFdELVU5SWF0cVVMZmRtNXBzYm9HVTJJajFBZ1QtaFN2SnVaRGlFZTRDTWdpTmpQdTFOTDhyVFpFd0c2OXRKaHF5aGQ2MnZ0cGg1WFdIbDlyRW9RQ2xxdEM2SkNpUXVrNlJv?oc=5",
       "decision": "duplicate",
       "entry_ids": [],
@@ -6341,6 +6611,186 @@
       "url_sha256": "4ae1f260c2dc20f6f5ce7b43bb72c392b2d565e855e083779b6248f3f8339f8e"
     },
     {
+      "canonical_url": "https://school.e-sports.or.kr/esports/list",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "05991ee34d7fa78447444dd53cb79069a34b3cf45b30243a80e060ed109cecba"
+      ],
+      "url_sha256": "74e772a9dc3d2bada2933613ea6d428a19476700242fee3e0e0368d7577a85d8"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/esports/schedule",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "4a2bd22cb4d74d7510f5aa2becb4b483017dd5198879ea1a278e5c921a27985c"
+      ],
+      "url_sha256": "065403aa8e9bba686b248d2da1795dd11d722e644d20430b59c917ea626a682b"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/intro",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "d642b53a2d7bef1f4188caec976a5d056c0da24b68ff8aa9136a23cdf066ec8e"
+      ],
+      "url_sha256": "67f47d62d4614c6068f7eba8a3d0ec5e9a6306631682e2322a1d252ab237c1d8"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1005",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "c4a0893b8a4ebe033e0c19155998c3094beef3ee4b031c71c6a3c4188827b651"
+      ],
+      "url_sha256": "b1a9db9c3b0fc473c4c863b448ccb194ba9432484f83813cb4b63584c4d0504b"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1007",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "a3f6894e5691b4ef60a33d06caecb39efe1ae327cc0eb83634eb6c72af3eafe9"
+      ],
+      "url_sha256": "5fc78c8e8ae327452cdbd16c111deb034bdab67d6779307f94e222191ebbc29a"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1057",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "39f0458998655c00a48a1ba0e1f3ba458279b271eb3d1bf8a81f15acb1c2ae6e"
+      ],
+      "url_sha256": "3a5c7b15858590c3b7daf69d28740c327aaf5cfafd416efb683d1dce7b19a3b3"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1058",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "0678749b6befeabe863b6f509968d09029558d577a6ebea9496f97eb22665a1c"
+      ],
+      "url_sha256": "a4717852929efdc9670a282064c5aa7478a42474c9b916df2ce96a433023c678"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1060",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "7da840e8e573db92799f754e64273b1ba4e8232b7331c2bd830158e66db428c1"
+      ],
+      "url_sha256": "6a3e3f5a2b10354c3c3c69629f83dd956159640247da4bdbb3e2723ba98d5741"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1070",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "c1dd6bc958fc6613eb19a4daf6dc530fd4efef6d1c0c416544585cf5f6c2f27b"
+      ],
+      "url_sha256": "4879ec8b0fefe50d89c7c11c43d3e6cceaf0d12086b67e2ca970687e11d92733"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1076",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "61503525ea57211f2f30747e135adaf53da39f500d6b2ccc4cc0b94181af6038"
+      ],
+      "url_sha256": "449429e6cdf3c95cb91c09008331c2f27bf1db06e3a7c398ed37adab0d3e23dc"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1077",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "15ccdbcd19f87dd1cd1bbc18605bd5f8558d1f29afe5842a009ecca15e5fac9e"
+      ],
+      "url_sha256": "7cf60f93a74460808842cdd20f510994816a6225cb778ce132f8af94d412f23e"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1078",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "5967d7becbb17848729bcdd8d1d3d1db75db19b3d755871f0cc8be5d6e68e412"
+      ],
+      "url_sha256": "ceac90f5a19f87b34dfc8e34ea726a762c3cf6a5aa2655005d2310e887e51c5e"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1081",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "a4915d6335119d4fa2a5bef929ef89d03a9dba8f51ab6bc7dab1939edda1c00f"
+      ],
+      "url_sha256": "3a8369f3409d9d3a6f03fad52910a0d8b5c93130e4d22d5e839edcf8ba7b4452"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1082",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "9cb3b188b338bdecc74829324a0f6faabc0d8ad74a993b87680afd5995c38145"
+      ],
+      "url_sha256": "8573e21a89605a6a45209b357faab3b9fa5c9e7357e0247b68ae2645610a0c1c"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1083",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "095014a1eb0c6c0de9c1e0346a1de03949913adf6fe4ce35606c37e15eb08f8e"
+      ],
+      "url_sha256": "9896298e3a0faddb625e02ff678395e9decac5b1ca65e69ed9089b468f5a41d0"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1084",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "850e8641a110c218bf8d33be3454af934b91e7bdf1a1bd8d99aa78dfd6df25c6"
+      ],
+      "url_sha256": "67e155de743f362fbdd6570e016f21347072beb101267894c16774f0f88f2e35"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1085",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "9953fc8e2848fb3850c7c01e2093d9432263a882a213c66b2a1aac3ece95eae1"
+      ],
+      "url_sha256": "c9f74512973567e87a78a43ecad37652c2f89e85b73825509bdef9388eb85598"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1086",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "5843c2aea26cc0fbf45b2490dfb47b0d7d4ba71ede9cf98132f3de3c499ed69f"
+      ],
+      "url_sha256": "8fd3c4de5a0a07e457f74ff41deecb35d3e397e523c8deed9dd1fad64b283119"
+    },
+    {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1087",
       "decision": "accepted",
       "entry_ids": [
@@ -6375,6 +6825,16 @@
         "06ca7ba4aaa04fe5a1c4cfdb0dd18503d42d1029c274f03206f976e56e57f023"
       ],
       "url_sha256": "9be1309eee492e19c16c92e35e697308c55f5ac4d96e084abce6da23d66c0212"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1090",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "fa4da3c6b92f0e7e2c6c74d7c9635e12b33827e69e2e5fe1f1bcfa7e38ca9649"
+      ],
+      "url_sha256": "53b32382ca7aa66809433a7022bade8dfd5a9b10c22a59187413b9a9232cc172"
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1091",
@@ -6425,6 +6885,36 @@
       "url_sha256": "cf7df9156009977ae166f4eaf50d027f6fc5141151acd8b39ca50c27825b399b"
     },
     {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1108",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "36b06e29fd72588d92e67896ab14d9b98a0574ca52e200789e86151d9a213d7b"
+      ],
+      "url_sha256": "f1ca801956adb985793d845b6e9925dacc1607344987a521b7575ababec2bc28"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1120",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "18f02422b924828d58638ee3b9ed4fed42fac0deb33801235b08e3d84853935d"
+      ],
+      "url_sha256": "74f4eb731d2b7e2de70297914344c943fae9e77148a65222f3022b3a18b1b5bc"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1122",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "c133e48af5d0e24c50887255b791f5b4e3d9fccd82a0d8145a8ff49d8734cca3"
+      ],
+      "url_sha256": "d2a3db4922bf7d12148c79f489356b227d4aa88aca385655863d6309f40db158"
+    },
+    {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1123",
       "decision": "accepted",
       "entry_ids": [
@@ -6435,6 +6925,256 @@
         "843ab4539c4de1d15b496133017830c816dfa7c9001ff1f6f281f63ad898cdaf"
       ],
       "url_sha256": "68ea650ceb7db32df5ec21468a8ff3d4497417d11d5df64a045b05fecafff6d8"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1124",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "9dd59ad7ae3c0ad0494caab14eafd571ce1bcb8e56a52e2ac43f3f1a02d6c8e8"
+      ],
+      "url_sha256": "d75905ed720637b6c41f4df30ceb74c38f3df2c6dea5eb010314564f84a294a3"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1125",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "96b874a96f4c34446839b6cffab6ffece138abde82d2a3c4e2759c329b778688"
+      ],
+      "url_sha256": "a0d9f5274b35fea3b9cc7fa748b979cd9ef651973a2f2bcd2be852c83d71f851"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1131",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "cce0edd2297e136268ff94fa3d491ba7699f8d12c64ac85c29f9cc837ed38f53"
+      ],
+      "url_sha256": "226a194e2128999f218431434b350f049f793bd28e7da4e3a64c240f9b79e811"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1132",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "2ceda50b6fe7fecdfec55489b05dd0f40fbf035da8c655cfdeb5af1fccc2c689"
+      ],
+      "url_sha256": "7424c713a6deed1f9c89cfd27a7972be164d5ee720d1336a939c03fa436c0202"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1133",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "ebdf9c21d9736ae0e5ff283635ed9eadcca52895041191463f5231cf421ed1e2"
+      ],
+      "url_sha256": "bcbf285e0ae81fc203825608578cf149239b9091d708c28ea328091d11502598"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1134",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "a654c2a2492e2e0dedb715a9a77ca1e2424a06d43fb9397be60008a3ead475b2"
+      ],
+      "url_sha256": "140342b4fbecebf0c7b00bfcf2628caa639ee56e1d641fb81927b679a4044ab2"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/811",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "00ac93859ada697da738b63c46338745202fc97bea698baa5be5e7ba1dccb22e"
+      ],
+      "url_sha256": "c28cc7580f5b51636297fcb17cfe79bf6db2f93a0cf481469069dc9908b3bba6"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/819",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "98e99ba5b347465fafb631f19384bcb5b66dba026fe76751ac431c74146e9cba"
+      ],
+      "url_sha256": "4cc9d78c572ec4e3d8455dae92aa570eab686a950662ccf1ec4c7016c13b9c1f"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/829",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "0d377f1ba9e11050c2bc2436a84791295b79d0fd53d9dc56d5c99de437972a39"
+      ],
+      "url_sha256": "8b675b4a7903ea18d412ec7c13ad54b5a3fb140d32d4b163b5d4fff3b644fda5"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/831",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "860bbe80cf8e3d46fa2aaa3bb2ecf4defd8dea72c21814359a8c137e1a087b67"
+      ],
+      "url_sha256": "9648df09cede8f46ef807ac7f31aa856956b452432d62793817535a1ec06555b"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/835",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "fa2c6f518af841e7242631150bda3639722273d9f4e06cabb94a566564d72519"
+      ],
+      "url_sha256": "62f52bc54d78809ba9a1dd44c5c89be7e8dffa2f1a352ca83daa20c3d90f1e10"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/836",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "b4e80a7c5570980f2dcf530cebf0f8e1ab5bcc0a953f14fd00d74bb0cf4c2dce"
+      ],
+      "url_sha256": "fc4457c52c46bdbb55b456b4d23d5ba13f3cebcf71490c54ea9df6de5077a150"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/837",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "8864848aba40d297068cb6f220e4ebc6f2474b10c439f05127976bdff4967a86"
+      ],
+      "url_sha256": "5d5ebbbae1ee45ed349cd05ed8d9b92fa7ff6e5310831f70fb8d1cc2a53afed1"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/838",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "0d2ca0563944e9a5499b28a9032fd2cae9406e59c2046a1e75ab5a8694489b85"
+      ],
+      "url_sha256": "17e3eb865166a60994afdc37b24320cbf4c15f88bb76748f8f2b66170fa88515"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/987",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "37bc20ee3176e3003cbdcc849defcfe6ba71a4126f3c8119d9547eac7bf2ebec"
+      ],
+      "url_sha256": "a61c95a75f682a872578d8750e337cd6a3dfca6fae4e958e9b4ac4b78b7174fe"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/988",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "1b6e4e7caae2d22bb4bb431cd18e4eed5154bfd68897e281944b56adefbe5357"
+      ],
+      "url_sha256": "4e9f0a340495cc051599652699cca4dd0d28ead45f23c46c9779facbf74a2b20"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/990",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "b5afd8381291d821d0c74c43cd0948aa93f5cb0f9ee77a117d19cce8fce95493"
+      ],
+      "url_sha256": "5ce2dc635c9c2c016c79832e3d3769b4a271a1c779d12deaa79408431834de6a"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/991",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "d5b05a198eaee14257a93059894f2ec1d394c6a9953a960cc5afc95656538680"
+      ],
+      "url_sha256": "b8c6aed54a2786b591528f105fb654885dd5f4dd2e717e0cad660b28db0040a8"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/993",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "c52870d36e8c262494c1dc4a712348c9c8f5589a7d421ba49afe0c0c955675b7"
+      ],
+      "url_sha256": "e3f169f8e04ac1ab69c55fb12d5ab6ad23d69877f4163433d23a2b7e3c471991"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/997",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "8d906cbdbeb4a25c5bd2194331ccd876f2bbf5257c8fedee0fee37e2f2235d16"
+      ],
+      "url_sha256": "f866a725966e0b9dec1eaa8f8f0870bb9111ddb79087a28197fbf8e0cdf15e69"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/program/clubsupport",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "d3b2e50c6bee00fbc3d9764976e6d4706c336b8dd083a1905f1044976849bf66"
+      ],
+      "url_sha256": "5c1a1a21e393b5bf06c8fe26484a831cc54ab5788af4100b92fad6e3f74a0dbb"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/program/esports",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "a6a3ca3563d84ccee3f83cc0651f740dc981e3f864b3c3abd96112890756e87a"
+      ],
+      "url_sha256": "f78eab75a0a8efe3d9dab95111caea1eefa1289d3c5d81721ffbdf42e36c8fd3"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/program/official",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "860fd956da7b275fd56181ca74191829749e8f6a1a00436f07ada5c491dbc1df"
+      ],
+      "url_sha256": "ed0bbe0fe782e6ba71b3223ac8d4f51b05d3fe3caf8bf67e163893f8666c8f71"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/program/schoolesports",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "7cc173e5230477cc4da6932cab83bf015f89812ec7b0e264e6ef5b3f289083c2"
+      ],
+      "url_sha256": "c9f01b9c6706c87bd4c37a7e33d626e29ff7aed8f1213a08435b8e844cdf79de"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/program/uni",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "1d39cf5419daee1cc3765d9df28bfb3457c1415df31c7e744d64d03e6ee41c0a"
+      ],
+      "url_sha256": "d609ccee208c502cebe8f0ec65fec467a954967bb005d3dac163cfcf656704a2"
     },
     {
       "canonical_url": "https://school.use.go.kr/ue-h/MABAJCA/",
@@ -6543,6 +7283,16 @@
         "a533b4caf23207c70f4c6bd9b8c39f588333338628c71e973168e5d5f314b14f"
       ],
       "url_sha256": "7eaed08ce5e4795686d5e54741ccde250a13208208f7f792b40b224c671183b7"
+    },
+    {
+      "canonical_url": "https://uni.e-sports.or.kr/",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "bd7cb8486f58e99ee2a569622b4ba49381021f2e0ba7ebcda1b5029fba8e62b7"
+      ],
+      "url_sha256": "aa6bae9abde170217ccdce4a9748452c0b486a4cff798dca2095a2aa578947bd"
     },
     {
       "canonical_url": "https://use.go.kr/news/user/bbs/BD_selectBbs.do?q_bbsDocNo=20240723154027724&q_bbsSn=1006",
@@ -6947,6 +7697,106 @@
       "url_sha256": "edcb744a901bbd39310b6938baf1db63073fb0d2a7df9c53919b70742ccf7539"
     },
     {
+      "canonical_url": "https://www.instagram.com/p/Dd00BvaitC3/",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "b2a973f5690ffad33aeb22eb1eab3b8020b88d58e2629ee43e3118af44cbe1f7"
+      ],
+      "url_sha256": "97983e1f9e5af2b264400a966fbdaf215be41c391a89a4de7289538fdb5c4529"
+    },
+    {
+      "canonical_url": "https://www.instagram.com/p/Dd00IUMlLcy/",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "c5518047f0e62a0bcb3bcbbbd49e8241ec25ce8884efc931b5cf4967e093c609"
+      ],
+      "url_sha256": "37ad90fe7597e6b93e81923e6fdfc6a45932a41f42843886397d1a92705b8a25"
+    },
+    {
+      "canonical_url": "https://www.instagram.com/p/Dd0z6ejgn1K/",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "0a32062628e2ae7f93105ef82c88586dd4a760f0e4817a764f47f60f1e63c116"
+      ],
+      "url_sha256": "a20f55611c1530cf920cb06ae0dc52a25d6a940297e3794587331d7e6d5fb572"
+    },
+    {
+      "canonical_url": "https://www.instagram.com/p/Dd29V1XmhCN/",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "b2794f15c037239155b94c348d2df75156a7fd97f795d911eea217a7a0d4df5c"
+      ],
+      "url_sha256": "1351610fbe2a5aed153dd4b5d887dc852fb2d4f65f93f897538ee6b5183e5f06"
+    },
+    {
+      "canonical_url": "https://www.instagram.com/p/Dd51sNYmiwo/",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "77f952f8a5b824587b8df4575bf56a9305d284e6a487501818dfb6b1b84e35ae"
+      ],
+      "url_sha256": "cbe931b2b600022154ba5615f6ababe2b6d30a53b632dcb9cdc69f36f0a5e65f"
+    },
+    {
+      "canonical_url": "https://www.instagram.com/p/Dd8HBaZmh1k/",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "c25a32efba08fbc385fabe39a2f22276b38b6aa086ec0861389f8f848de084f1"
+      ],
+      "url_sha256": "aa6d94ea13c27865d7c2577135cc240deec9ce51af72c0dd23592edee4a27e2a"
+    },
+    {
+      "canonical_url": "https://www.instagram.com/reel/Dd-cxoxhZjw/",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "499524b83271908bc95f85d835cafe7b404c5b92648321c82968d3b0cbe1c756"
+      ],
+      "url_sha256": "777c042f6cc41796cef8311cfd05564a76aa927c8429a48e5f824a03106c39b0"
+    },
+    {
+      "canonical_url": "https://www.instagram.com/reel/Dd0w2hBhts7/",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "f70983fcd80bfb192373f8cbf7f1cd91a5a69c15be0ae534e71d5f75f5f15b35"
+      ],
+      "url_sha256": "c0a5e45b8fdb5b8137647cad12502c803eb4c28702925df96c73938883ebc7ad"
+    },
+    {
+      "canonical_url": "https://www.instagram.com/reel/Dd0xO07hVJv/",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "98b536119465617a891895ec2f6510f68f21963c04bfd0d515b364a19640e91d"
+      ],
+      "url_sha256": "31a9b1a4a7a286f6a4229217eb70433638a4ad63f73b77ea08575be4c6889005"
+    },
+    {
+      "canonical_url": "https://www.instagram.com/reel/DeQjCK6hhkj/",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "a49cdbc4c5fa2188066d7c216d6f87d8def5b33377bcdb6109487f452d92ab92"
+      ],
+      "url_sha256": "6fc286b5c2d20477f31a8b594f211e1b66e3870963d7d30e6cec0fc9ff983b0e"
+    },
+    {
       "canonical_url": "https://www.inven.co.kr/webzine/news/?news=315738",
       "decision": "accepted",
       "entry_ids": [
@@ -7257,6 +8107,66 @@
         "8042e85fb5e35efac3f11801cc48cba5268c7a9ad6863f420c752824c33775f9"
       ],
       "url_sha256": "aa0abef4ef62657b2d5c817f9f4f7d7be6b2d7e4cc572a1fe7cb35b43b5986f4"
+    },
+    {
+      "canonical_url": "https://www.youtube.com/@schoolkespa",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "dd8f53eba3fd517f8bff6fc85fe8ed06e8aaf9516c0ffba0e1e6fad4cdc8880d"
+      ],
+      "url_sha256": "ae55ba0e1aab583e638159127474503ddfadde20ec2432c99a349725528acf85"
+    },
+    {
+      "canonical_url": "https://www.youtube.com/watch?v=LnuKtjRYIWY",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "3c4c79739069c1ca19c3bc5adc85a2533c92959ede97735e4dfa1b0f1fcd43a4"
+      ],
+      "url_sha256": "4e358fe78c8cc65109fa41be5af8e1aea327ec6ace5e40efcfc2a1c676ae18fd"
+    },
+    {
+      "canonical_url": "https://www.youtube.com/watch?v=LxGmPlD7Mu4",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "26b3af77f783d34af2aac95f1ba25f3883d6fa161ae17d003700e6a639514218"
+      ],
+      "url_sha256": "4677243ac51cab10180a95bf196f0a558f86bb9d00051051e7394448db81ad93"
+    },
+    {
+      "canonical_url": "https://www.youtube.com/watch?v=kRFaqsC6JOc",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "7f9ffdcb8e5bc11beaceb4b6517fdf1d2e675ca9ca400fe83b55f1b58cc17d6a"
+      ],
+      "url_sha256": "77565045e0773c1a8cc699131209107d96f179a2217ac47efe5e4fc80e48c6e7"
+    },
+    {
+      "canonical_url": "https://www.youtube.com/watch?v=ysN7orru1Vk",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "36ed9622a895055222576071ff697a604f63668683cc70eb259f1ffb51b2d9b5"
+      ],
+      "url_sha256": "679bb7e885241a7dabc028e39fd22de9540997a079e97be16d4a5989659edcd2"
+    },
+    {
+      "canonical_url": "https://www.youtube.com/watch?v=yvGj1tR57Jo",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-11-09",
+      "title_sha256": [
+        "b97d7dc67b7fa108ccb538d59cfd577e6f33e7acf29f0c27896d7313c94619bb"
+      ],
+      "url_sha256": "32b3ca420b978175c7d1b9c58fafb71e0603e619ae14a6db2ad9d06a82a3f91a"
     },
     {
       "canonical_url": "https://www.ysu.ac.kr/kor/CMS/DeptIntro/view.do?code=DE0019&mCode=MN389",
