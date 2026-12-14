@@ -865,6 +865,16 @@
       "url_sha256": "e9e2fa32655c83d6fe52e7a94d1bf084513e24b259e1f4da18a6e8497e0bf8dc"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE9vZDJYZWY3dlFXY25wd18tLTZSc2lYMjVKZjl4bzBoTURxb1pOMEZleVJsYTZhdWZaaXcyeHlmNnI3Y2Vo?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "0498e8b46af735b4e43ced209e93e806451afe5313cf7d4afeb989596608eafe"
+      ],
+      "url_sha256": "f07fcf55b52d97b436f4e407b7934d0841c4479e6cd87cd300e48d1db8015c47"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBfZnNfRmdqU2RQNHpiVHVTVDNxSERXY1k3bG9UM3hOc1ItSWdYb0E2TkNjbHZia0lMcWhPWWRsU2E0ZnNS?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -1283,6 +1293,16 @@
       "url_sha256": "b8c942ad86534b583321c117a8536a09827fc6ff6cfdda74f83d2fddc9057053"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5rekJtdTVQc19tdTBZUWZmYjRwNWJfQkEzak5GR0ItV2xjOWZneWM2UmstS0dTSXhkU19GR0lXbV95Q2h5LTdJT2NR?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "413923aace4414522f8e8ce9055dc79c43fea151b8afe5bcfcb82b1e94e50b91"
+      ],
+      "url_sha256": "65a8d8e8f0634daf99c7fc932219752a90417fe6140d6bc6a39bcb95bd910c20"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE8zTjlWNUJ0RlBqak4zZVZtRnJIM3FTcWZabjd2SzJpNGpITU1hRUFMb2ZKVC1Ub0NYZXlLUjU2R1F6M1piZmlpUjNn?oc=5",
       "decision": "duplicate",
       "entry_ids": [],
@@ -1437,6 +1457,16 @@
         "0c5b4e422d4086a1e5177068fea3c782cb5628126edcf299c6a99ad8ed83f4fd"
       ],
       "url_sha256": "14ec8f5856d1413bab1ccb7f7a0058de53d955529f522ea10b75952f436ba350"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1YdWdKYm5Xbk1pVzNlVThOSHZ3WmFObmxyLThGNlpWQlhWMWZoMmNJdDVWYzkzMFJmT0ZZenRrdmowRzQ5TVhLdlA4Z0g2TkE?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "11be5d09ecb035ca6216f3bf1ccd8cbda8dcbf921f91bdea384703cdb3872da1"
+      ],
+      "url_sha256": "9b66ab6ac8ca6e0dad04a0e962ff9fbdbf5c37a9e69d0053da260b65e89cbb3b"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1aZ2wyN3hRMktHWnh6OGFIRFBKUDgwM2M3Smk0QlczeXlTb2xKdklweWZuY1BiektPWExacTI1cEZhVDZ0RmQ0SmxWTGpyclk?oc=5",
@@ -1681,6 +1711,16 @@
         "516da3afbf8128d83b0b49957447072f1ba553a509c2bc8adccbf9631b716231"
       ],
       "url_sha256": "1b6f45f6ac9e663c30ac4203fd3a48991dd360da84fcb56e3faea4b25761142f"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBlcDBfUmNqUW1PUUNNZm5kX0hpS1pMa0xyY2VaTFh1YnNZZ3M1VTlIRG9IU3JOTGlIWjM2SnZ4dEEycnFIVWRuRFVLLXN3dXM?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "5ff23c16c9f029665a74f3fbe339225066f03eb54ad7cfec6e8d4db9a2571a78"
+      ],
+      "url_sha256": "0b579e9515319439064b58b397a7717b7fdd335362991c1eafed6b08f01c18aa"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBuNWt0QVRzMGd2SkR2aTd2NWxyZk9Sb2xXYkl6MUdsOW5oSnJSTG93QjdIc0MzNFdLWGJmeXpVUWNRc1BYNHdBN1FSTXZJc1E?oc=5",
@@ -2320,6 +2360,16 @@
         "3dc7b569c3f8aa296f6857515708e69991bb8675b4b39033813a53a11daacaf2"
       ],
       "url_sha256": "3565f67efe0d48d34c285e32e3ef3c4d6a6f18ca68d5163d9476ea0845e01f92"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0zZEYtT2g3U2hnZUIzTzNSM3RKb1RlU2NPVEUwRmN6dndaZUdWZTNXdEIwYTNqb0J1UnQtZkh5aERXNHhBYnd6dWRrMGV2anlSclF0THpn?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "3f58a8b9e0bbe9f60e4717ccec6019315059231818f12f59c29e5d3d724bb92f"
+      ],
+      "url_sha256": "cc80b67cc40cde30f49474bdb310b62e87790735c99b6deb7d8b4d55d0c352c7"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE11ZmNfS09ta0R3YWphVy1aWXJMWEw2YWFBWFU4ejJ6WFRCLVZJWUd0SXZ4ZDZ5SURzNFZ5QVEzb3ZkTmNxYjJpc3UwOHpnYTFpcF9yRzh3?oc=5",
@@ -3296,6 +3346,16 @@
       "url_sha256": "053285e00876dc4a8acdb469074a7d45017d7abda859c37090bac4a38784df36"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE16aUVxdXVqSjNreW1Qd3hRWW1HRnpvd3FJRy1OV250WUR4S3FJdkc0SnNrT3FwdzBrRndrUkwzRGFGS2JSSHlRMHJSN1dSYnU3eHA4UXdQSXR5cmNBNkHSAWNBVV95cUxQdjFiQkZ4bUZ0WU8xSzVpWXpKQVkyWmkxTmNlZjNQRWd6QmtVVkQ2ZW9lVFotM1VyeFJ6UGt0WG91MHFaZ1ZISWZKbGlzQWczSTlSX18yTlIwTHVxWm1aVWVrSjA?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "55ffad05dc36be5545f55b70ab0114402f222905a8389df2fdb1117255be606e"
+      ],
+      "url_sha256": "8fa8180d706251cbba8803149a641b979d3d4a4aaf6f753cd7837eb05ffbf5c3"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1VWm82WDVrTmRjN2sxVXB0WUxqU0NuQzZTSXNYemh3dnpIUVNWRU5pUUVfLWZCVFFFVUdYcTZmcVY4d21TODFKTkF1MkhTd2Z3QlJyMHpDN0NncWhZVnfSAWNBVV95cUxPTnJrY241dmxiQVI0eUJHQkNIZlp0cnZFeWZ5ajNtendrUnphNEpLYW9QeFpBcldWWmN2a2kxX0Y4aDVrUFk4YWVMZHZLTF9VUVpYbmFsbkp1ZmRlRzBqSEJOOEE?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -3348,6 +3408,16 @@
       "url_sha256": "0cf780ef274dd8faa4d48625a176f033cecd85750f488798ca9a8ad7af7cd937"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5mREZrZy11a1N4SngxcHJMRzRVaFZSZ3FPZWNuSVIyQmpEYUw2bU5TRkdRbmRPLUowWHNwSGVKaUVhSmRmbkEyejVfRzlvcTF6empoR1B3TTRUejJoUmfSAWNBVV95cUxQTWY5V0pJOXFVSVdXV3R3V0Q5bFNPRzd0VGhKS3FxUnhOWnNPN0ZHOGJGUDRIVmg3M2RDR01EYlZsVVIxR1VDNjdVYWN4YkZzNUZJV2stNm1la3NtNHo1dHoycEU?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "a4f5d207e030f9bb55db6337e7d98998c27b7f33a84a0c1fd06fd9d3d7e7528a"
+      ],
+      "url_sha256": "d045a8e7ae35810c31bfe6ad8d4f3632a68a1dd0cd3a9ddc86045c40ed3e4416"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5od1B6MkFld2p4MVBGQVJNc2ZmR3Q1N3N6dUUxSXpqVm5Bdy0xcl84aW5HRXIyZHZDeWNmaG56VEN2TWIyVk9NOFgxSm0tOGtSTFp0c3FqVzRIZi1xVUE?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -3387,6 +3457,16 @@
         "19f1c38f6370f7ac0e7bff2998664a9d4666ad5d8c044a9d3aecb873a0c018d5"
       ],
       "url_sha256": "51b810d9da4bff17d53d067c98e4b5ab80678767d501df583fc46f35f24cbeec"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9fVzA5VW1SbGF6NE9HME1lQ2ZNSFFVSlI0Ry1NU3FzYi11Ym43TjZWMGhCM1ZNTjdCeWxtS0dQeDdoTFE3TmQ4My1ZWTdRLUhkQ28yMG1LS0hUdjRkNHc?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "20e3a5566d8687057804d76efe4adfc1251f516eaddd4102c3794b761335b767"
+      ],
+      "url_sha256": "aeb3884c9ff1ad8db1f41c01e1cff7ffc17a5d53a9c9a3fd40c2bbff72c88450"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA1dXlwa2ZlRkxTS1NKWGNmcTVGVGFpNDNnMHgxOHdVQVRYSDhFZjZCRWxGYVQydFF4S3BlQTNZaDlvTlRJdXB2XzVGUjJGUUpRU2NlV0NaU0Q2MHh1YmfSAWNBVV95cUxQWHdvU0FzeVZQQ0gwN1ptNWtPT2dkYnRNMXdONEJMbklUS0tzWnBuOW1ISHN0UGRmZXBNUDlmT3M1aGdQeGJTZGdMdjY0TnozZVVBYWt1X3g3M3Zvay1HaUJfdUE?oc=5",
@@ -3856,6 +3936,16 @@
       "url_sha256": "9564957903a6cc7a9006e75d4f6b0461001a5084d4dd7f9b230720c4cec296ea"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB1MTZiY3d0bFBsNHdwR3RaZjAxMjlWaG9kVUdhUWJZdGREenc3czBHdlN6OGxuLURGNkVvYTlWR0xKbVp5Vl9uQTlsZlJkRVU0NHJjMDBCTS1KVkxsSVJWUg?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "9b53182bbfb344cb796c21225a51ae0be32b9bc8ea3f3b5013c7e360894c76a4"
+      ],
+      "url_sha256": "fc7b28103f0a1e2610a3f6c8e286ce89a2ca3f3b6baccba9ec94628dc2a934c0"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB4eEFHa1pyclpFZVJlTy1CYVQ2Slh1QzduMktjTWJTRHAtUHE2QV9UNGp5NjB1akZKWXFpQS1SVzAxaVFBTWk0RjM4NkFUZ3RpV2NBQWJVQTRxMi1rR21lRQ?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -3977,6 +4067,16 @@
       "url_sha256": "2b700fb282cf5834097112fca060934174651d1cd8a5b5c9aafc51613d97c55b"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1yYWR5QzNqSlBoQXhKWFBwSU8zRFQyU0pEaVJJQUdUSmRLM21IOEV0akxGZEljenpZYTF6RDdjemVQYTA0YVV5SHI1MGFkaVF0aHNtU1FnR1dGWU5SRjRXZU13?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "5501382f3001ab95288aec5e8a8bfe55f85a271dfebe3db8c540ea524f5d06ca"
+      ],
+      "url_sha256": "dafcc339e270c6cd86767c18ff42510c9aa2f5f7a149669cc5477638378f5caf"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE4xTEZFRENBekdieUljQ1k1OHM4WHVqY0xDVV95ajBXYnFta3JEa21IS0g2Y05LQk1rTENVa3Z0NDRoT09lMFlsbmdJLWc4ZVQ1WExzRUVzNldzVF94WnB0bUh3?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -4056,6 +4156,16 @@
         "b09d88620f8016c17fd70639e695c4fb6ff374e1aa48a98872f05234ea94e22f"
       ],
       "url_sha256": "604598ce976750a72cd1e0b5621504d987075a787f7e30365c27b509cc087fb3"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9GbHVIekpOaUZYVlhfdGdOdXVFSGhPZnhidDFoVDRjWldmb2M1MmpJbnV1Ym5DcU1XMnp5ZElhSHpjekpQTmRVLU9ZSnNYVm9ZTlBORkF3RWRNbE5lbFN0WWlR?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "cf1924a07caa3f642251a2c72baeb080e3a254ef5d8413fb40811eb79a784199"
+      ],
+      "url_sha256": "9c60221f482bfec591bd08e1abf962a605f94533532eb0a4c5cacab69bb5fda6"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9SWWE3Q0UtVWpmVVJnLXZfUDczQUhaZ1FSTjFtbnFsczBLaldzTG1Cdl8zb2N1bnFDRXJCdFJLck42THdVZll1a3ZqLTBiQVltbWQ2NTRheVpxSjZjNmp4OWh3?oc=5",
@@ -5027,6 +5137,16 @@
       "url_sha256": "88b231f6c0f88284e65154c55096d2fea043c94436b419713429d9b49fef956a"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9udWFyaU9aVGN3Z0tyWEM2bGdMMzZSdDdCSkJiRWZtZlVyb3NhbGxhc25EdWJpaWd4TDJKTzRfazFfc1ZXYkRFNDBFTlJ2V0RnWDVjM3B6bTRhZV9VS0RzTTBnVHRVdTZrSHBF?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "8bc29acd0cae41c8cf1cfc78374b022433fd48997eb0a7f4a1156bac059d5ba1"
+      ],
+      "url_sha256": "5fc823c06d0924c018380b37cbaa3ae871f2f2c2c72b848143675098acffa330"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA2V0hDcnVDSVgzaXdBR1JmWTZHX084N0wxX2xFTWdZTjlTd1BTSE1Pb1NZZ3dmakxnVW5zTVQ1Y2d4UFl1RlQ0X01HSnk4VXpDbjd3bkZmTjhHbkpQZWoxY1V1TFFCVy1qa0o0?oc=5",
       "decision": "duplicate",
       "entry_ids": [],
@@ -5590,6 +5710,26 @@
       "url_sha256": "fe43099baba0f317644bf659433454b06853ecd8486757baa1007bfa76633acc"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9HOFY4Sk55a3R3bjNjQkRsQmV6QUtSZDZIdk9rWTZyYUkyb0NfdFNoNGhqcVRocDFSTWNSUi04QUZZNmRuNFhheXF0ZUhmb2pBYTV3VUU0YU40LV8yVUV3NTVwX2xvTTdQS3c?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "d916cccc5316211af77bb3684aea00b0940584748642acc8f719fb9ede79b5a5"
+      ],
+      "url_sha256": "d0b6b51df5c0ae94bf045c30a12e5a35a66f68a518716b3e1a0651af8d0cf100"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9nN0I3OFI4UW03cWd5X3RvZDVBVHpYRkFwNXMtY3RpYWxrNW5wVm55UUh5Qng5YXZzZ2d3NXFCY1VyWHBIVFpzVW03MkNoZjRENmtVT0NMdDJrbTBuUDdTMXplcFZVTTg3ZHc?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "9539faa3b8b1ed2245aaf1029321aea6b7b552c950e6eaafba2ed99ed226f740"
+      ],
+      "url_sha256": "6fe938ad933a4c1547fa254d677d44f6dfa7358a715b2ef3e3bfa7b3fa378176"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA1VnIzRUhicTJjaHB1UENROUFpNGE3dUhYSnJpdHVWbkk5Z2xLeW5IQmhDQ3RFRV9jUlZLdWxQbkJ6MVBkSEZ6UE5OcE0tb01naWQtOU5Ed2hmdEh6Qm5vX2FIVi01OThBUFE?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -5744,6 +5884,16 @@
         "156a83f82fd649b86932070f4775ee3c2b8b951c7ada6a59a27831d43ed0104f"
       ],
       "url_sha256": "5d31dd15f38f5c00bd476b53792019b634fb174b1c5d9030c814c60fcb4ebc58"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE45U0hnUC02OFAzUGhlYjNxbEhLcmlhOExLOXN0Q0V4V3BQMTVsSnI3bzdYVWZRLTBmWFcyX3RLWEtlTnM0ODVka2RFYlV2TFpJZ2Q2dVNRSkF2b0VwdFJfN1luYlB2UjlhcnA2bmhGSdIBckFVX3lxTE9WM0JqenRhOC14cHVJV2Y2SDhCaHdPM2h0UVpOOWxDRUhMMVkyZWdLVEhmVXg1R29QSkw2eTJuMFpWMkFWTTU5NUpNai1hMk5FLUZCX1NYSkhPbVFnTWN3a1FDcHVYN1RlRnkyLUM3R1o2QQ?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "ed0d7a21d3b0932e9c1c13c7e92444c82aecd5af779f9e3533bb7f96a1ef9e21"
+      ],
+      "url_sha256": "74d730a93a83c05f29548d2e33e7310432ec5ef0ecf0af479b7b95565c647288"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4yT3hTYnItQWctbDQwOGlybllycGdjTDdXUUVRQXdMOWtfQnlkZDNXQ3hpUDNNaVYxR2JwVHhiLXhXREUtSDZxMWpyR1A2TTh5T25kN2swWE9nbXZoQWZ1M3JSeVBhODNVUUxkQzl6MA?oc=5",
@@ -5935,6 +6085,16 @@
         "d8ae32a1938bb9a3b2fed7df33dca8b50ae4e44062529f4ee24bb437dd220354"
       ],
       "url_sha256": "e6920132437caf20c22ae21ddd125248a0115c6761cdf9e4254ab7723687e56b"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yLXo4aEEzUDA2bHM1bVhRWmZoZFZxQ2d3YWVwdWRmdG9oaXcteFBKR1g5NUlZQWxnLUpRS2JHVkZ3NG9aQmpRVHJ0dk4wd1lPOElsclI2dzBCOVZVaDNwRnJxcC00QVA3aHQydDZza9IBc0FVX3lxTE9Bc2wwRnZQSktneVBPc2o5RkMtU0lkN25jTGthOEpRY3ZLeUE5ZW1RMmhSdmo3em5TRkVTclc0VmgzdmtxRmowd21DSXB3Y1hwdzBpU0RCZEw4NE5SMTRYRE1WZm9WM3dzR0hqcmVRcjVNMkk?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "4e1e2c9f64ec1993bf3eb373e61fd76a338fa300ff13a35766cc037135b3c2a2"
+      ],
+      "url_sha256": "9ce3c149f46878c6b2740a915de34f3295490b88efd0e649e129fb5d47a13ab1"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB2cTMxODBaVUppVjJRSGljb0luaXBxQXhpbzhIX1lic1AxaENGMFloQ3BNMC1CcFcyZlNGRDFtSVBYbW43dGw2cFg0NE9qNVV0dF81cG5vWDFZSFNfNGVPaTk0a0h4dlJ1X1ctWTI5WQ?oc=5",
@@ -6191,6 +6351,16 @@
       "url_sha256": "9315c0a964f3f162f992111d1a3190855dea9cadaccc6bd93ce938cfe777e2ea"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5YY1Z0dG9FU01ySjRleG1hQVhtdlNqdlFSTXc1Y3k4UjBaZEx2WjFab1UxTWlFUkl6MTlNMUZxRE02WjVHczhtVWNGLXZ5dVNTcjlBZS1lNHNlcnNaY0pObHBjSk1KQVl2QUpnV9IBcEFVX3lxTE1LN1h6a2gyVUM2QnMxN193M1dIQUpXeWM0NXRkRGZFZXU0WHVPeDc5WUNfV2ZvMmljZm5ncDUyeGlqN09ua2hXV0hzR0lmVFBGNURkOGdjSUw4cFpfY3dsb3pNN0NlUnVKaFFiZjVFSVI?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "945700a588cd012decb23f747d57f105e045242ba66074b1b9811ada70e71168"
+      ],
+      "url_sha256": "d4a5e5f651f2da188d45de677623b78d9134754335402d56beb3586e016a5fd4"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5oRkVYSmUwYXBMdHVNWV9ySi04QnNBWmJ6ZlBaSFJXTzFxWExRWGE5VW5PU2ltQXp5Z01NdGR0N2FtUnNHaFFrSERuS0czOVlvZG1PanlqUnBNSVFKR2ppNUVTZ3JyaWEtUnhqag?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -6369,6 +6539,16 @@
         "9f4962c63d04f451a3b95193ab58bf0c7a35dacfd4a1590b4af8cf4c36c6764e"
       ],
       "url_sha256": "24f4fe0fa0973d28464fc5c3731971b12e56d761353ab2a4ee590ec02836ff18"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBFVHRucVNERndCU09FUnl4OUVyMzdRbkU0d3J6dHFGYjd0d2JoVGFaalBhYkJlUFlyNVVOY2FJcTFRT0tRdnFkc1JVcDNFc1RYLTE0aVJBY1E2NlZ6YUctMG5IZ0l2ZlltelNiTg?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "a25af309a0529baef508568001c112db45014025a3ac2950385d25d39e1774f4"
+      ],
+      "url_sha256": "91a200d740563f040b44911593ca040185ed2b2ad1d6579e20708513e5d7a9fe"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBIX0lxVE1nMlhmRk9MSGlnMWJGbHpuLVlCejJWWlJKX1pQTnoyczN2MGx1OFdPcTJvR0d3dXg0dVdJY192ZzNsLXJfazlkWVBKLXo0NW1sSjVnZzBGRTAta28zN1ZnTnpFUURqY9IBcEFVX3lxTE43b1hVejRiN2o5Y1ZZeHUwdEhoaGNORHZBcmNhVWs3dll6azR6UkV3X1VQaUFDRG1seUg3MUNzM1ZzRnNIY3V4Q2ZLUXF0X3FhNUtXS0tKbkh1M1FQZGgxbkxuZFJYSW52bTU3My0zMmg?oc=5",
@@ -7088,6 +7268,16 @@
       "url_sha256": "0b2741d2f6f784381929e08fcd666623af84073899d42c25cf22e24f1f12e490"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE15MlMxMHZxWm9vWEJRdWVYdW5HMGUyYkZ2UWxJVkV2S2kwWjFmaW12OWZWZkJZM2MxQU9rWldzcktMTVJVM0l4TUtkcHQwOFpIQ2psZU53MlN5WklXV3k3WWVJWkpqN0hqMGtRb1pHcmg?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "e486b886ccf6ae14dc817405be026fa11ba5109484356f0584b56284945880e9"
+      ],
+      "url_sha256": "a620f3338ff6971ad51436780916f3bcb12b4b65ad6c4fbb2e8eb92014e5acd8"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1POEJORzdSRHMzc2FwVkl1ZzBtalplVUdFZ29zaDI0eE40Vm9ycU52Nk1COVQ4SzNpaGFsZDY2M1V5THNEU3A1MkdVU0VCQUZkUVRDQThVNk1rWkpuaWFVY0tQRl9VNUpSOUE3aVc2eWE?oc=5",
       "decision": "duplicate",
       "entry_ids": [],
@@ -7371,6 +7561,16 @@
       "url_sha256": "8805b773cce091d5d2083ad1fe9968be0b6c08c48c899e4c7c17d1e643e96927"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1TWmg1dXotQmNrcjVsMjZDWDFub0g5NTZELWhuTmlNLUZraDNqY2Z6RktrOEZBalJKalp1dzJ5bl9FTnEzRFFENFk1WmJUN0EwRTJtNC1sZkYyVXJLNFRUbWZzYjNLZjV0UUR5ZHFCaVVfQQ?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "960fcc906a8360bf597b62f26fe88b749a1b2475a881e359581f4dec3458e59c"
+      ],
+      "url_sha256": "71771fb83bec369ca283a249738dfa14c4ec86143b849d1c3fdec8fcb5f68b4a"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5PVmd1RmM1RUNJTTh3Q2diZFJMUFpuMUotQ09fVVM2U19ZMnRVVFhNYTR0Rk9CWjVMR3B5c0xNUjg2MmRULXJ0MWJOSFNuUjRvVWJxanQ4RDBKNUtYM0ZIYko1TTJ0SnU3clhqN0VNNFFNUQ?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -7400,6 +7600,16 @@
         "35bc142417292a7a9e656112275bc8902f91c34a1c0ddbecaf036afd5ed42f18"
       ],
       "url_sha256": "5ac810af03cd73a82f0f881c03e3030d5a0728895fe9ebadd104b1ee1d8c7589"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE8wYk54eGtvZUUxVGQ0b09MQ291ZjBhOXJkQVZHX21aQ2F4S3VzbXhiSlFFODVPTC1uRXdjUmNvcVBmN01NZHJXaWdkdng1NVZFVXNYTEdTZEx3MVAwWVVGVjVkMFBTSDB4aW1aTEhPeE15UQ?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "11ca66d8686c9c434cc6e7365666fd789996e7f737cb74cef8bc0c69c72d9cbd"
+      ],
+      "url_sha256": "969136fda48701d5cc8011fbc92cf585102cca8ed7c797e13dd7b0b7f68699b9"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE93SlQtcFgyVVdzOTQ5dDQwYllRYy0ybWduMHJyRHRGbW5yS1czSUF6N21Kb2tWek9UTDg3TDJlaXdaeXdFbTFxVUQ2TllCUDlBVXJTbUllQUxydWZpa3Y0Mzh5WTdJanJzcDdzcHlCc1NPUQ?oc=5",
@@ -7482,6 +7692,16 @@
         "c0dd2224c88dc918eedce89d18b7653ec2093c0f4f6cb0952682f77baebd4955"
       ],
       "url_sha256": "b2c047be099477e9360ce12c52c4baf8132150fdd20f3ca97ceb82f09e8a2a67"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBCZzlHV0JtTWJwYjV0LWVQMDRRemlwa0lKTjdEYUJMT3JUUFN1SkhmbVJBUWxyTllMcWt0WVRlay1JcGcybWhNb0R4bFVIUkpuVG80cnJvWWlDNkFKRmd1OGFaOUdGTVdWMDRiQmVjdmYwUdIBckFVX3lxTFBCZzlHV0JtTWJwYjV0LWVQMDRRemlwa0lKTjdEYUJMT3JUUFN1SkhmbVJBUWxyTllMcWt0WVRlay1JcGcybWhNb0R4bFVIUkpuVG80cnJvWWlDNkFKRmd1OGFaOUdGTVdWMDRiQmVjdmYwUQ?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "cc5db74066e76640c1f15c3787ca821d5e92bbd91e25ae2d854e19a9c4387cd2"
+      ],
+      "url_sha256": "f29d742152ab5a7717e2a9dccaa3dce770c42ecc893b5c601bbb40b0d901fe97"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBEX3FsYmNYMVJTbUt6djVocWNVczcwZ3k5TndBMkFpQVNnT1RqVFJVV3NlMDFFRG5YV0pELVlPT0RSM2c4VVU2TUpMZUJPUU5kcWltSW0xUGVTZ2Q3azhsSTVLSU9iY3hTOFpVX3VuLUpOQdIBckFVX3lxTFBEX3FsYmNYMVJTbUt6djVocWNVczcwZ3k5TndBMkFpQVNnT1RqVFJVV3NlMDFFRG5YV0pELVlPT0RSM2c4VVU2TUpMZUJPUU5kcWltSW0xUGVTZ2Q3azhsSTVLSU9iY3hTOFpVX3VuLUpOQQ?oc=5",
@@ -7585,6 +7805,16 @@
         "b1ce78c862958cb2ffb5e8677f2040c6dacda08fc3c07f0cc51ade393bb0a16f"
       ],
       "url_sha256": "4279c2b871ebbeb9bbd773a14414eb29295cc6a244b392f982eac8f52c612276"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9vQWlYVzdVbjk1T0F6T1EyN1BMZm94SVEyV3JLbHNieXJVZWxEU195UWpTbXF5M2pnd19kc21ZNE5vdlRCMmVzcE4zZU9RLWpteDFMWWtxX0dEdVRVNlIyaTZaRm1fUlFqU1I5OHIyVTlFQzhaWnc?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "abed0b42cac579253b7238a85ec2c970d376bacbe7b35125af64c485c4d5ef6a"
+      ],
+      "url_sha256": "1f51ddc368ded285b9aabc71552f6ec3703d6e9340f358874e4a126b49c36d45"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA1M05xbUt4WVNkUFFoQTNJWnk4dnJoamMtUGR5X2xfZTF5ODZsNFdzSUk4V1hKYkpya1REWDViSi1sZnZWZ0EteWlqRWhwdHAwS3F0RGJKbHNHb19qOHFZcFBReWxqbVB3MlVYSkhzUzVnRGhoSHc?oc=5",
@@ -7762,6 +7992,16 @@
       "url_sha256": "121f8d7d3c2372f0549ebab459b7a4c8a24ace0f7af18efd46b73ed725c2b1b8"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5rQ0hCSnc2aDc4ZnpEYlpFNnZhWHpaZUotMlBITjVTSWprVlU4MHQ1REpVbHlyazdOc0wzVGVhdXBIZzNBNXVBdU56Ujg5YXNMYS1ZT1VLNktlUGVLem5vSWVIX0VkcFZHZUZhZGlWTzU5eHFPZHY1ZlNQQnA?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "2b8c8b7f7b5012f0acbda8a7847ac9d63f533e5c8cb001350a70ac5406bb5a5d"
+      ],
+      "url_sha256": "3007ea93404bf924ee1cc7fd42526db4339c4bca87ba19e1746d23f748e10025"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE85Ui16YWo3NzJwb2ttdUgzQTlaUVpEU3RWNG5nUXpweno3dVVxaFRWZWtOMDF0VHZqV3V3em1RemFyQ19pcWxDYWw3LW03QUNqeVc1ZXRfNlFJQ0E5V005ZEgwckhkZHQ1OU10UzVIa1J4U0k0anlNUkU0SXk?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -7800,6 +8040,16 @@
         "08deb785f5e745132220f06fb27e40c851e6abbb8ef9aa8bf16e27af2d725f6f"
       ],
       "url_sha256": "2fbe135a098d42ede0107fedd07cfe184f9f1ef71989f769d6eabc945381c9ab"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBVRlZoejJGdE44ZVRVVEN6Vk5hdHBPMjJnX1plcldGcE9fRFJNZDZJNVRoQUpIdGdUbldqeDZhS21ua0J3MHZmSHRfbGlsUWVqWlpTOUU0eTdBdUhOaUlSUklqOW9yVTRBOTByV0lMeHpBZ3lYVmhxSThxQlA?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "78bd8d57d8ad5c62cc418638aeb04da18156d81991a36ad0dda97e5be963c61a"
+      ],
+      "url_sha256": "d025d8f78813ff5d70383a72cb1be967383abe64903c300309671ff7fdff3daf"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBxTHZZOHpQc2xvaEtuN3FlNjZpX3A5U01maDNuTHNKd18xTnNkMEtBc3N6NGl1Q2IyTlREMU50OEhGR3N6S0Vtek5SS2NSMGJodk5vRmxZMnowWmpOZTdUXzA3VlRpa3ZGb0drWU42TWNIRHpRLU1raHJwZlI?oc=5",
@@ -7874,6 +8124,26 @@
       "url_sha256": "046b1b91a513b91037e07335c8f42a574b64add585913231e04593c83f8acde0"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPUTQteEJkZ1B4QnRkTUlWUjRTS0pxMy1GQzNibmU4eFBvWmtlQ2YxdnVnN0ZhX1NTd1JxOVRmdGJVWDZjUWhkSjUyYlhfRDM1UU0yT1BDbkNWeTBBMkVtOFM2UnRwbDNyQXNGREdtS1l1aml4RlQ1TExJbV84SWhFSFhyMTI?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "86bd4caaf746df0faaf9f2eb4cb7d049a857a04b0f6a5d91674fce7e3f33a65b"
+      ],
+      "url_sha256": "76d0ba6b3bb018527651ac016bc7c945b65678be022b1b9242d30310df67ee0f"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPWWZZLTBTZWFSam5sS2UydTVfa2lWbGtkSkE0andwNktXRW5ZQzRpUFFNY0ZDeUd3VWJ5RzRUWi1rNmo2ekt4RFpLSm1XTVFieHM0NEFQb1FTbEQ5SWhQRlBmQ2pOanBFWHZHMkh1M2FUU0l2LVllZGNld2RSc0tYVWtIUzY?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "74818804ba45cd975fbb2e52b1f1c751a30e92f2783164099c95b3223e72626f"
+      ],
+      "url_sha256": "972a651fbbe212db8d9541c9c5880458b895a056efd067524c00fd2939a84474"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMHVDVEdnSEI3ZWxzSHAyRXFQTlFydGVid0NjSmFFTTNURHhic0IweUpOdGZYcmE2YUJLTENCTFQtU25STGlnQ0ZEb3pjY1FfZXpqeVhmVUtfSHlzcTRtdkJPWmhBTzVvWUNfN3FuaENUX0pBT3g3NUF3aUZmOFVTWWpwbUM?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -7913,6 +8183,16 @@
         "959cadde1ba9df2d77ae5986d30e7fe13826e113d8545dfa197724a1b85f23ff"
       ],
       "url_sha256": "4ecc8357511ba9c826057770a1e966f4f825e354cfd2214a2fe28a6e01333043"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNeEFvLWI4M0M1VjJmRk1jSW02UTAtNjJSN0FVTVJjRHJfQXFOUXl2NWRQQ3FNaXMzb3BxMi15S3ZBNUFxRkMzZ0xpRDlDOGNLOFRRcTJTM21Xai1TdlpoeFVROVZkVFliTzRiMlJGZ2RhREp2SjhnRkg1cmtIQ2JXWUx5UEFjbURKamRj?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "4f220da563436bb68bf4aaa3932b91dfbaf7ddd0782957e6a3813d7083dacb74"
+      ],
+      "url_sha256": "b3fc5444f4a4d4460a12358dbd47a84c177808c836a08ff1bd5c6ec778efcf26"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOY1RPZ3QtXzVGbFRHOEx2QTk5SGwwTlRGSWRMZXVTa0dycUFybjNXSjgzdHhMRVVQVUw2eHVKRlhnZF9pWVVqOGRkZjlfa1cwSDFVb1hCa0FTaXBqQ25GM052VW01U3JwRlBicE9lNlV5VGUtOEQ5QmhpQi1iQVdMU0hiNDN2QktMT0Rj?oc=5",
@@ -8007,6 +8287,16 @@
       "url_sha256": "bac2d2b8783ab5ed2b18663c2edec896dddd0fb691b785c83b908afa563ffb43"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZ2YwTktsT09BSHNqSU1VZmZjTzUtbE1iTEJiUHVndXBlWWFuXzBJaFZsaWxNN295X0kwNGRZYjkwdlFqeURjUTNtNHdHRWFPVl93U2FBbDVENDRKU285YkpsRTdXcm8tUjdPT29YZjYtZlBXcFZRcG5USlA2alp4TUc2dFRjdjdxNjN4NlNidw?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "333a5cad300284b88ce199ab17c78fb882c9901e0dae4b94d1f75aabc50a82ba"
+      ],
+      "url_sha256": "3fcb36ccc3a9f80eb53513590915f841136a1e815f71b6e23a100d4d7c06dbe3"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPRFMxc3llbE9vMUE5RU5KRndkOEp0aTdJRGEydXRscU9UY0hDYkJvN040M280aWlrMDBCeVotUVFIT3BXYVE0YXA4NnFoQXR3dHFKbDJJQW1LRWx2RWdLdW9yQmxJVVFoTTVQT0JzcnR0TWdxUWFQdjdGYk9IREhKZGNRS0d5VnlRWWJYUXZNeTY?oc=5",
       "decision": "rejected",
       "entry_ids": [],
@@ -8026,6 +8316,16 @@
         "319ca658831abbb5f51f106254c6480e459f36da026c077a27446cb90d1046e7"
       ],
       "url_sha256": "fd2ddde53e7543e38464e49108b4cf94bf704218eead011056c8ba7471466794"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZ2steXE2ejJjanJZWmJadmtHZmNFaWlpM19kUUpmYi13VjVjUF85WjJVRFUxbU9xR1lEN2ZscUtPbU9LUk15NzE0NVdvdTZLdzNNRGRrMDBja1pLdkZfaGU4OEpiWU1Tb01QcTFGVE5nbTNLNk9CdW0wMUZ3aUp5U3JoeUZXY0dnR0NNTmxGTVNFb294dVE?oc=5",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "03c356a9ef2d3d484c698f8856877234da029bded9d812456b488ae0d278f79e"
+      ],
+      "url_sha256": "07bbec336ca1c3808880d779885699f1f0a2acfdb92c9c2db26eca8c4c2229c1"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQN0pNdlNOTVg5VUpOQWNXY0F1OUdSRkQ3SE5sc1lZN2dNQmE3NzgteWd2NVFkYzZVaXpMX1hjUDZ4NXJxbDc0OFgwQzBHZUVIaWJXQklBa2s3UUhPOGxIVmpsVERMVEJIUks0ZkJaaWVwV3RhMEM1RzZyMkM3MWxtOUZwYkNwWTlqYmtWb3hzUU90WWJOLUg0?oc=5",
@@ -8695,6 +8995,86 @@
         "004a455dc06893391b2cae0923256eecdca35888d8c997bd1eed672bc09937ef"
       ],
       "url_sha256": "373a096d26e07e5619b624fec89650adffdb69e6ddde3deb83cf5dbfe9c5e4da"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1139",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "9ed799348a14645d838089ae9eadbc1509c6f42ae6f869a34750c66162deaa0d"
+      ],
+      "url_sha256": "e980fadb42913d87be73c517053ed2d78077ce86a5009a608b674a6b5bee1fa4"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1140",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "2398034e5d4bf821397a13872f6f710388bd9b5cf66168ebd383da4211d0b0f8"
+      ],
+      "url_sha256": "10fdc20d4e9c513bd3f47118d6f4426e12595a4e98cfe1f267de58a78c080df1"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1141",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "f44704ab633979f2964aff0564ee11276b822e75ef39f7caf14fcb26b639ccef"
+      ],
+      "url_sha256": "7bb0f539588c2ebbfb942a622ddc6e49c983321034bb06db4f25b7a9565d0e55"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1142",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "5cf1b3cbd8ae0f995c581def78f0d03fa061f5ed68faf83f670de2f25bd6d0d0"
+      ],
+      "url_sha256": "5cd27f21e6cd2f2b1c104aead2f0494ca8f43664a04125337d9f26be9e9c0e02"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1143",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "9f63ee238480ca7097c1c46d41b81aafd6da86e2fc2bea8293f78a605e395875"
+      ],
+      "url_sha256": "fdebf227a83d83d082907c58567c31e02cf4e91ab5bf33be0fb51cf35555bc6b"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1144",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "3b134b52157b214cbca8751049ff6eaa77a61b0cd39f8ad111679cbc72c39827"
+      ],
+      "url_sha256": "73d2ae46b81bca1944a6eb1676b96ba8f409c6e7416a3469c493ba9b4c89f655"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1145",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "26c46ce627de658cfdab2de598fa10832622cfed0ed933777ed5e05eba85897f"
+      ],
+      "url_sha256": "91117cd1e78dd591294e29314ac300d62f518fd5deadf29f4efc37efada859aa"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1146",
+      "decision": "needs_review",
+      "entry_ids": [],
+      "first_seen_at": "2026-12-14",
+      "title_sha256": [
+        "dfb6f8ac9361c8406baf0a770ab8ed008829db42c578948e033ac1bb522e9216"
+      ],
+      "url_sha256": "1e410c3fcb20ee37d67daf9e1d010e27456ea5ddd9189d9d090b0893f4f88aa7"
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/811",

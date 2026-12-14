@@ -273,6 +273,17 @@
       "url_sha256": "0719bf1021ce1eaa3da0c8fb6d418ec1d767e49065084f10997f54bcdafc2197"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZ2steXE2ejJjanJZWmJadmtHZmNFaWlpM19kUUpmYi13VjVjUF85WjJVRFUxbU9xR1lEN2ZscUtPbU9LUk15NzE0NVdvdTZLdzNNRGRrMDBja1pLdkZfaGU4OEpiWU1Tb01QcTFGVE5nbTNLNk9CdW0wMUZ3aUp5U3JoeUZXY0dnR0NNTmxGTVNFb294dVE?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-07bbec336ca1c380",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "03c356a9ef2d3d484c698f8856877234da029bded9d812456b488ae0d278f79e",
+      "url_sha256": "07bbec336ca1c3808880d779885699f1f0a2acfdb92c9c2db26eca8c4c2229c1"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9lMHk4MFgtYzZYUld1bF9SSllKZHpoT09EbUE3RWUtdnhqbDJIdmpLZnRUM0FiajM4YkN1N0ZCYW5KeGc?oc=5",
       "discovered_at": "2026-09-07",
       "discovered_via": "news-education-esports",
@@ -414,6 +425,17 @@
       "status": "rejected",
       "title_sha256": "f4aefada7f705b2cf601e3cc9e29ffe73a35628c698df07337dc4dbd28dc0126",
       "url_sha256": "0b5508b7292e2893c3eb558485886863eaf700789f396a70d65fc77334591ca8"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBlcDBfUmNqUW1PUUNNZm5kX0hpS1pMa0xyY2VaTFh1YnNZZ3M1VTlIRG9IU3JOTGlIWjM2SnZ4dEEycnFIVWRuRFVLLXN3dXM?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-education-esports",
+      "event_sha256": null,
+      "id": "candidate-0b579e9515319439",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "5ff23c16c9f029665a74f3fbe339225066f03eb54ad7cfec6e8d4db9a2571a78",
+      "url_sha256": "0b579e9515319439064b58b397a7717b7fdd335362991c1eafed6b08f01c18aa"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5XUjFBdFBhSk9QdWJtZDdjcWludmVlR2MzQkJGSUgxd1lWZUVVM2Vqekw5X19EcWRBMDVxT25vLUl2ajJKUkdaSXhSZjlKd0o4OFdFeUsyVmViMzljbHAzeWRHOGVSc010?oc=5",
@@ -568,6 +590,17 @@
       "status": "needs_review",
       "title_sha256": "13a5ca931304e1fc0383bf7067e21bee7a17e61478783a21bd041ece71c25808",
       "url_sha256": "1067a853ade38cb943c42f8e7fc766bc2a24a97d2634e0e94896e660e4baa1fb"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1140",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "kespa-school-notices",
+      "event_sha256": null,
+      "id": "candidate-10fdc20d4e9c513b",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "2398034e5d4bf821397a13872f6f710388bd9b5cf66168ebd383da4211d0b0f8",
+      "url_sha256": "10fdc20d4e9c513bd3f47118d6f4426e12595a4e98cfe1f267de58a78c080df1"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE1kRnRSSFo3Z2JvYTBOQ1NWdFVDNFpITklreDNFUTBWbmpEUFRSYWxjdFBDcDRQQnJCSERCZ04xUjQ?oc=5",
@@ -1179,6 +1212,17 @@
       "url_sha256": "1df454b4cd22871303fe6c7707d764afd3a90712d00b315682320c99691d32ea"
     },
     {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1146",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "kespa-school-notices",
+      "event_sha256": null,
+      "id": "candidate-1e410c3fcb20ee37",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "dfb6f8ac9361c8406baf0a770ab8ed008829db42c578948e033ac1bb522e9216",
+      "url_sha256": "1e410c3fcb20ee37d67daf9e1d010e27456ea5ddd9189d9d090b0893f4f88aa7"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9peFQtQkwxY0lkVVRLY3puYjVIUTFvVjFuaGRaZWxSSW9wNmlPT19MOWV1cHJuekRpNlZuS2VoSUJTZ1hhYlJ1UUdWVVhISnpmdVBndnRVbkpTd3BkYWdzRTBsMkdhQ0xkcTVnSGtTRHZrS2s?oc=5",
       "discovered_at": "2026-10-19",
       "discovered_via": "news-education-esports",
@@ -1188,6 +1232,17 @@
       "status": "needs_review",
       "title_sha256": "9095f520c5decf435947220e16b15ce9eb890593cf386eac102148ac1c66d765",
       "url_sha256": "1ef8a2451b2be75ab2495e3e332357acef7d1ae89990bbb8ff5f8593a9338afc"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9vQWlYVzdVbjk1T0F6T1EyN1BMZm94SVEyV3JLbHNieXJVZWxEU195UWpTbXF5M2pnd19kc21ZNE5vdlRCMmVzcE4zZU9RLWpteDFMWWtxX0dEdVRVNlIyaTZaRm1fUlFqU1I5OHIyVTlFQzhaWnc?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-education-esports",
+      "event_sha256": null,
+      "id": "candidate-1f51ddc368ded285",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "abed0b42cac579253b7238a85ec2c970d376bacbe7b35125af64c485c4d5ef6a",
+      "url_sha256": "1f51ddc368ded285b9aabc71552f6ec3703d6e9340f358874e4a126b49c36d45"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8tbUJ6enVQVzV6Sm9FVm1JUm1rVm5HaldVVS1JYmJuRDZzWGxvMGFVa2ozelIyVzNwV1pMUzA2X05jT0hNbi1vQ1h5Q0pubmtHQmh6WTVHYks0MVd2aTlJVjhvUk5WVHE5YVJLdVVB?oc=5",
@@ -1710,6 +1765,17 @@
       "status": "duplicate",
       "title_sha256": "f546d4519fff791a511f7514321a6d40745c690807001b15c07b4d8a5f89adb9",
       "url_sha256": "2fc9bbb5d37eb4c7570bf61f9d2ec3adf9f3aefd5650a8c1281c299abd0abc06"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5rQ0hCSnc2aDc4ZnpEYlpFNnZhWHpaZUotMlBITjVTSWprVlU4MHQ1REpVbHlyazdOc0wzVGVhdXBIZzNBNXVBdU56Ujg5YXNMYS1ZT1VLNktlUGVLem5vSWVIX0VkcFZHZUZhZGlWTzU5eHFPZHY1ZlNQQnA?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-3007ea93404bf924",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "2b8c8b7f7b5012f0acbda8a7847ac9d63f533e5c8cb001350a70ac5406bb5a5d",
+      "url_sha256": "3007ea93404bf924ee1cc7fd42526db4339c4bca87ba19e1746d23f748e10025"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE92c1plNnhWT3ZNQzRLeUowb2lqa3JGNWFuZlhLT0lmbzdacFpPZ3YyZGp3TVlibGRLOHR3Mld4NHMwTmZTUjdJckQzLWFpc0FZWV9kdFM0cmRXc1U?oc=5",
@@ -2366,6 +2432,17 @@
       "status": "needs_review",
       "title_sha256": "6c3d38d1911d35c65c4c20bdaaec61dffef80a4662be4bf3602da8268227885a",
       "url_sha256": "3fb51fc6f4fa283e588bfc5e1e7b3df1b723b536dcdc434c18a6112542c1aa5d"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZ2YwTktsT09BSHNqSU1VZmZjTzUtbE1iTEJiUHVndXBlWWFuXzBJaFZsaWxNN295X0kwNGRZYjkwdlFqeURjUTNtNHdHRWFPVl93U2FBbDVENDRKU285YkpsRTdXcm8tUjdPT29YZjYtZlBXcFZRcG5USlA2alp4TUc2dFRjdjdxNjN4NlNidw?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-3fcb36ccc3a9f80e",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "333a5cad300284b88ce199ab17c78fb882c9901e0dae4b94d1f75aabc50a82ba",
+      "url_sha256": "3fcb36ccc3a9f80eb53513590915f841136a1e815f71b6e23a100d4d7c06dbe3"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9LZjlNb290bkFfXzdmQ0ZCdWRQMnBiRjhtLWlzN3p6bVdqUlkxMnVVNUtSWktnUHQyMGxTbzJsay00a1JlekxPQUZTR3JCSXVhcGs2RmtWX3pZeHo1ajZ6bXFlWXk2dW41SXZHTV92bGxfdmc?oc=5",
@@ -3392,6 +3469,17 @@
       "url_sha256": "5c558bf9caa17bf5725d71efbaf6ec5bc7d04fe7c35921eee9519cbe5802b09d"
     },
     {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1142",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "kespa-school-notices",
+      "event_sha256": null,
+      "id": "candidate-5cd27f21e6cd2f2b",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "5cf1b3cbd8ae0f995c581def78f0d03fa061f5ed68faf83f670de2f25bd6d0d0",
+      "url_sha256": "5cd27f21e6cd2f2b1c104aead2f0494ca8f43664a04125337d9f26be9e9c0e02"
+    },
+    {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/990",
       "discovered_at": "2026-11-09",
       "discovered_via": "kespa-school-notices",
@@ -3546,6 +3634,17 @@
       "url_sha256": "5fc78c8e8ae327452cdbd16c111deb034bdab67d6779307f94e222191ebbc29a"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9udWFyaU9aVGN3Z0tyWEM2bGdMMzZSdDdCSkJiRWZtZlVyb3NhbGxhc25EdWJpaWd4TDJKTzRfazFfc1ZXYkRFNDBFTlJ2V0RnWDVjM3B6bTRhZV9VS0RzTTBnVHRVdTZrSHBF?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-major-esports",
+      "event_sha256": null,
+      "id": "candidate-5fc823c06d0924c0",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "8bc29acd0cae41c8cf1cfc78374b022433fd48997eb0a7f4a1156bac059d5ba1",
+      "url_sha256": "5fc823c06d0924c018380b37cbaa3ae871f2f2c2c72b848143675098acffa330"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9GUVg1bnd2Yll3MkxrYi14b3NOY2FiNmZES2Y1c0tsTXBYLURzNHZ3ZVR6bFB6ZndPWGFiUmVLUTl0YkdvWjFpRHIxVWxXVFhCMDVJWjVUd2trS2pFUVFmeXU1b3Zjcjd1cGMxXw?oc=5",
       "discovered_at": "2026-11-09",
       "discovered_via": "news-school-esports",
@@ -3697,6 +3796,17 @@
       "status": "duplicate",
       "title_sha256": "5b72012dbf104d573d92d871156a12838d312bb753a881fa05a03e146a6d2073",
       "url_sha256": "657db5749daa104169e9e1968fda73fe2304428794f8d1969d2392026078feb3"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5rekJtdTVQc19tdTBZUWZmYjRwNWJfQkEzak5GR0ItV2xjOWZneWM2UmstS0dTSXhkU19GR0lXbV95Q2h5LTdJT2NR?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-65a8d8e8f0634daf",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "413923aace4414522f8e8ce9055dc79c43fea151b8afe5bcfcb82b1e94e50b91",
+      "url_sha256": "65a8d8e8f0634daf99c7fc932219752a90417fe6140d6bc6a39bcb95bd910c20"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1Va09LdktGcGUwU0JzamFERXRJV2QzYU9aRzk3cERSejZ5VUZzV2JZMUczN2ZVanlXeVhQXzR4SFE4bXdfNVUxeEEyV01ta0ZzLU5VaWs0bmJRSjloVjlna0JJY08?oc=5",
@@ -4132,6 +4242,17 @@
       "url_sha256": "6fc3ed606cf1c7268475e59ac6e5cb4930b74dbb634abb18cb886c7dd6bf97c7"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9nN0I3OFI4UW03cWd5X3RvZDVBVHpYRkFwNXMtY3RpYWxrNW5wVm55UUh5Qng5YXZzZ2d3NXFCY1VyWHBIVFpzVW03MkNoZjRENmtVT0NMdDJrbTBuUDdTMXplcFZVTTg3ZHc?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-6fe938ad933a4c15",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "9539faa3b8b1ed2245aaf1029321aea6b7b552c950e6eaafba2ed99ed226f740",
+      "url_sha256": "6fe938ad933a4c1547fa254d677d44f6dfa7358a715b2ef3e3bfa7b3fa378176"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBIdGhlVjBfckpOS0h3VDZ4NW5paHBKUWVjelNMbmtvaUtVUzgwRHVvQnc5dkpTZ3VxN1c4Vk9OUFNWRFlWTldJcnBMNHUyN1gyTU9NNmF5bTU4ZkhJRzBQa3ItMXM0eFE?oc=5",
       "discovered_at": "2026-11-23",
       "discovered_via": "news-school-esports",
@@ -4184,6 +4305,17 @@
       "status": "needs_review",
       "title_sha256": "5023881be8063626c107267325da99ec57b9acade070d8d8ef2f2b04b9cf45de",
       "url_sha256": "7100f903079a061f88e5d9214a75a3e140bdd072c5a99d1394ea0b8b87feae3b"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1TWmg1dXotQmNrcjVsMjZDWDFub0g5NTZELWhuTmlNLUZraDNqY2Z6RktrOEZBalJKalp1dzJ5bl9FTnEzRFFENFk1WmJUN0EwRTJtNC1sZkYyVXJLNFRUbWZzYjNLZjV0UUR5ZHFCaVVfQQ?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-education-esports",
+      "event_sha256": null,
+      "id": "candidate-71771fb83bec369c",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "960fcc906a8360bf597b62f26fe88b749a1b2475a881e359581f4dec3458e59c",
+      "url_sha256": "71771fb83bec369ca283a249738dfa14c4ec86143b849d1c3fdec8fcb5f68b4a"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5nN3piZTZSZEUxbDlic3Bnd3hXaDdIOHY5YkFuNjFEVTRxNTNVTVpwOHhOWU9KVXZQQlVpVkI4b2pjVDl2MjZROXBwQWhzLVhPOVZLZg?oc=5",
@@ -4296,6 +4428,17 @@
       "url_sha256": "73b830f1469ff77a764ef66814ed7e9f110a469dbe8c329b1c6728c9001be53b"
     },
     {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1144",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "kespa-school-notices",
+      "event_sha256": null,
+      "id": "candidate-73d2ae46b81bca19",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "3b134b52157b214cbca8751049ff6eaa77a61b0cd39f8ad111679cbc72c39827",
+      "url_sha256": "73d2ae46b81bca1944a6eb1676b96ba8f409c6e7416a3469c493ba9b4c89f655"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8yanlhZFg2V0FRcGdIZm5MbUd0TVloUFNfTm0zM2kwanNQR2gwNmFsOVUwOGpaQkZtU2xmUjhFMUEtbTNnQW41b01GYWxXbUNEZ3BUU3JzdVhMd0VyRU5ENV9QcEYxVzhZWWhUNHBR0gFyQVVfeXFMT0lZVUxfUk9PNWVtamN3cHdWbEh4ZFpsQVBBRXlvUmRrbTZadElTcXdPSXJhcmVrRm1vdWlJZjlmWmpQTk0yLTVuNF9vdDFjWVVyQ3ktQ0FVWkdxNGZvODBxaWV0QmZmdUROdDVNMktfZm93?oc=5",
       "discovered_at": "2026-08-24",
       "discovered_via": "news-school-esports",
@@ -4359,6 +4502,17 @@
       "status": "needs_review",
       "title_sha256": "ade7600f279fa72af2167594d2d07564b4ded49983bc3273ed0fec21788e02d5",
       "url_sha256": "74cd1b7dafab6c49e3c4f5d1699fafbb83e186315bf67a5f10cb5a79fa7e59d9"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE45U0hnUC02OFAzUGhlYjNxbEhLcmlhOExLOXN0Q0V4V3BQMTVsSnI3bzdYVWZRLTBmWFcyX3RLWEtlTnM0ODVka2RFYlV2TFpJZ2Q2dVNRSkF2b0VwdFJfN1luYlB2UjlhcnA2bmhGSdIBckFVX3lxTE9WM0JqenRhOC14cHVJV2Y2SDhCaHdPM2h0UVpOOWxDRUhMMVkyZWdLVEhmVXg1R29QSkw2eTJuMFpWMkFWTTU5NUpNai1hMk5FLUZCX1NYSkhPbVFnTWN3a1FDcHVYN1RlRnkyLUM3R1o2QQ?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-major-esports",
+      "event_sha256": null,
+      "id": "candidate-74d730a93a83c05f",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "ed0d7a21d3b0932e9c1c13c7e92444c82aecd5af779f9e3533bb7f96a1ef9e21",
+      "url_sha256": "74d730a93a83c05f29548d2e33e7310432ec5ef0ecf0af479b7b95565c647288"
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/esports/list",
@@ -4456,6 +4610,17 @@
       "status": "duplicate",
       "title_sha256": "fa8f5ffadd93964a7440190397af68a448244dca0a9461fbe918e79449963961",
       "url_sha256": "76af59dc2ca9ece78b964a3cebda4cfe88775ab480ce89b8687215167355b3b5"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPUTQteEJkZ1B4QnRkTUlWUjRTS0pxMy1GQzNibmU4eFBvWmtlQ2YxdnVnN0ZhX1NTd1JxOVRmdGJVWDZjUWhkSjUyYlhfRDM1UU0yT1BDbkNWeTBBMkVtOFM2UnRwbDNyQXNGREdtS1l1aml4RlQ1TExJbV84SWhFSFhyMTI?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-76d0ba6b3bb01852",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "86bd4caaf746df0faaf9f2eb4cb7d049a857a04b0f6a5d91674fce7e3f33a65b",
+      "url_sha256": "76d0ba6b3bb018527651ac016bc7c945b65678be022b1b9242d30310df67ee0f"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE00MjRqbnExVnd1SGZDdHozSFhYUXdqVjd3RU1vVmJnR2tNMVNTWkVrNU05S0JXbWhzdU1paTdleVBwWFNSYUZ1RVR3OVdaVi1PSHBtMW5zaGFzZmZFSG81eVJMUGNpbmVseXc?oc=5",
@@ -4565,6 +4730,17 @@
       "status": "needs_review",
       "title_sha256": "91fbdeea9f05e2906d02b4022aaf328ae448404bc9a40bc814214ccae3f77580",
       "url_sha256": "7b80910275bebeaf74e7147ecfc51a66bcea56e0a61a7db34018db2472f6acf5"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1141",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "kespa-school-notices",
+      "event_sha256": null,
+      "id": "candidate-7bb0f539588c2ebb",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "f44704ab633979f2964aff0564ee11276b822e75ef39f7caf14fcb26b639ccef",
+      "url_sha256": "7bb0f539588c2ebbfb942a622ddc6e49c983321034bb06db4f25b7a9565d0e55"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE8wX2lxVWQ3MjA5Y1d4akF4NzZMZDdVaDZsSWdQQVlnOTk2ZUZiTnlLd2JxQmt2bDdTVTY4VUVNUmZIT3NrU1lv?oc=5",
@@ -5099,6 +5275,17 @@
       "url_sha256": "8f39fe2a70ef9bffa762c6068bb9389678c7eb604713ee2bf3b03eba226a8022"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE16aUVxdXVqSjNreW1Qd3hRWW1HRnpvd3FJRy1OV250WUR4S3FJdkc0SnNrT3FwdzBrRndrUkwzRGFGS2JSSHlRMHJSN1dSYnU3eHA4UXdQSXR5cmNBNkHSAWNBVV95cUxQdjFiQkZ4bUZ0WU8xSzVpWXpKQVkyWmkxTmNlZjNQRWd6QmtVVkQ2ZW9lVFotM1VyeFJ6UGt0WG91MHFaZ1ZISWZKbGlzQWczSTlSX18yTlIwTHVxWm1aVWVrSjA?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-8fa8180d706251cb",
+      "possible_duplicate": true,
+      "status": "needs_review",
+      "title_sha256": "55ffad05dc36be5545f55b70ab0114402f222905a8389df2fdb1117255be606e",
+      "url_sha256": "8fa8180d706251cbba8803149a641b979d3d4a4aaf6f753cd7837eb05ffbf5c3"
+    },
+    {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1086",
       "discovered_at": "2026-11-09",
       "discovered_via": "kespa-school-notices",
@@ -5143,6 +5330,17 @@
       "url_sha256": "9046866aa8377d58872c43884d98148a2f99a3d762487c384ae2e12d90627951"
     },
     {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1145",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "kespa-school-notices",
+      "event_sha256": null,
+      "id": "candidate-91117cd1e78dd591",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "26c46ce627de658cfdab2de598fa10832622cfed0ed933777ed5e05eba85897f",
+      "url_sha256": "91117cd1e78dd591294e29314ac300d62f518fd5deadf29f4efc37efada859aa"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5xVUF4RW9rdGR3Z0wxdWNzTElndGNNdjBueGlnUUxsVzZ2UTFYeWRmUWNOaVhwd0wwNndjbmhDV1lxR1hvV0pLMlBabnRsc1g1NzRKSGpqRnBPWURDbHg4OEZWRm1iTzjSAWtBVV95cUxOZU53WW11cVVkRHowUFlDR2NHWUlaOGVXamNkSWZOSTViUGxZS3gxcy1KYmplY19UR3FOb0taREZFbTh4X3ktS25Ka2FwbmpzNUx3MDN0MVFEMjN3LUotR0MzNkx2bkY1UzZYOA?oc=5",
       "discovered_at": "2026-09-07",
       "discovered_via": "news-school-esports",
@@ -5152,6 +5350,17 @@
       "status": "needs_review",
       "title_sha256": "fe851ff2f79d0e0b2b614c37e794a03c2c3122af334d4d301a1f50d9888ce8fc",
       "url_sha256": "918b2855488cd3a8c0d9c19efd1c4ba55c589136727f826028135f0258e14574"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBFVHRucVNERndCU09FUnl4OUVyMzdRbkU0d3J6dHFGYjd0d2JoVGFaalBhYkJlUFlyNVVOY2FJcTFRT0tRdnFkc1JVcDNFc1RYLTE0aVJBY1E2NlZ6YUctMG5IZ0l2ZlltelNiTg?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-91a200d740563f04",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "a25af309a0529baef508568001c112db45014025a3ac2950385d25d39e1774f4",
+      "url_sha256": "91a200d740563f040b44911593ca040185ed2b2ad1d6579e20708513e5d7a9fe"
     },
     {
       "canonical_url": "https://www.facebook.com/Brena.esports",
@@ -5350,6 +5559,17 @@
       "url_sha256": "9669b9654cd9fffd49e9657103ac81f842eab5b06e0bd30d5d5399d79d3b18c7"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE8wYk54eGtvZUUxVGQ0b09MQ291ZjBhOXJkQVZHX21aQ2F4S3VzbXhiSlFFODVPTC1uRXdjUmNvcVBmN01NZHJXaWdkdng1NVZFVXNYTEdTZEx3MVAwWVVGVjVkMFBTSDB4aW1aTEhPeE15UQ?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-major-esports",
+      "event_sha256": null,
+      "id": "candidate-969136fda48701d5",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "11ca66d8686c9c434cc6e7365666fd789996e7f737cb74cef8bc0c69c72d9cbd",
+      "url_sha256": "969136fda48701d5cc8011fbc92cf585102cca8ed7c797e13dd7b0b7f68699b9"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5TcGtWTFRhazhER0h0Ri1lcGtERlJyMnM4RG1SSDNOR1pqZm1seWx3VjZqX2VSN28tUWxFV3BUaTl5SkRrSG1zQlRGSDZxb3hhZ1Qxeg?oc=5",
       "discovered_at": "2026-09-14",
       "discovered_via": "news-school-esports",
@@ -5370,6 +5590,17 @@
       "status": "duplicate",
       "title_sha256": "e187d8bc3808f21ce8b9b022ce39ffe5e8f5fce6afe1ea24df61509e48d42110",
       "url_sha256": "96d472e4f265c6df5651d7912b0d39522849fda4de5896465d715fd53614b443"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPWWZZLTBTZWFSam5sS2UydTVfa2lWbGtkSkE0andwNktXRW5ZQzRpUFFNY0ZDeUd3VWJ5RzRUWi1rNmo2ekt4RFpLSm1XTVFieHM0NEFQb1FTbEQ5SWhQRlBmQ2pOanBFWHZHMkh1M2FUU0l2LVllZGNld2RSc0tYVWtIUzY?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-972a651fbbe212db",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "74818804ba45cd975fbb2e52b1f1c751a30e92f2783164099c95b3223e72626f",
+      "url_sha256": "972a651fbbe212db8d9541c9c5880458b895a056efd067524c00fd2939a84474"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE1JeUhZZHF1eXlobFBuemhLaDVPUWEway1tNjVpLTFsa1pDZkFncHZST3FJdHk1cmM3dk1XbWJNdkhzSnc?oc=5",
@@ -5503,6 +5734,17 @@
       "url_sha256": "9b10063e0c3ac77ccd51d667eaebab2bc6d967393b31f2cde91fb08a587b79da"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1YdWdKYm5Xbk1pVzNlVThOSHZ3WmFObmxyLThGNlpWQlhWMWZoMmNJdDVWYzkzMFJmT0ZZenRrdmowRzQ5TVhLdlA4Z0g2TkE?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-9b66ab6ac8ca6e0d",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "11be5d09ecb035ca6216f3bf1ccd8cbda8dcbf921f91bdea384703cdb3872da1",
+      "url_sha256": "9b66ab6ac8ca6e0dad04a0e962ff9fbdbf5c37a9e69d0053da260b65e89cbb3b"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1MZVVFM01TcXdMS2YzV1F5Qk1nbHlqVUg5V2VaMXlYejM4eDRybEt4LXRIOGoyNFliaXpnb2VvMUhXVVByQUZyLUVVWmlwQnRYMy1QNWlDb1liTGl0ZjFlTmItWERmSl93SHc?oc=5",
       "discovered_at": "2026-11-23",
       "discovered_via": "news-major-esports",
@@ -5525,6 +5767,17 @@
       "url_sha256": "9c0b57fbba81cbc7330d6701caf3d7ac6ad363bc7c481cb2706a45ec36b594a9"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9GbHVIekpOaUZYVlhfdGdOdXVFSGhPZnhidDFoVDRjWldmb2M1MmpJbnV1Ym5DcU1XMnp5ZElhSHpjekpQTmRVLU9ZSnNYVm9ZTlBORkF3RWRNbE5lbFN0WWlR?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-major-esports",
+      "event_sha256": null,
+      "id": "candidate-9c60221f482bfec5",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "cf1924a07caa3f642251a2c72baeb080e3a254ef5d8413fb40811eb79a784199",
+      "url_sha256": "9c60221f482bfec591bd08e1abf962a605f94533532eb0a4c5cacab69bb5fda6"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE8xcXRSbDJLMkk4dEdsSFlzM3BMdHNoaHJ2MVpTaVozd0s4RWtHaHZJa2pRUW1QWVpfNi12MDN2QnNYWEN2a21qMmk0TWRIa0JSd0wyeTg5Y3hHNUtvMHpaYkpoXzJtaDFZ0gFsQVVfeXFMTm9yaXpFN3M3bHRTMTNpdVBUYzVCOU5WUWVDMC1ZNE5HSXdPd3FzVG41bGR4M0g4ejJuTy1JSVV5NXNEYWtzdEctV0t3a2xvbnZ5TDI5bU9ObGFIeWRVS21HZnRhaFZudmEybGc4?oc=5",
       "discovered_at": "2026-09-14",
       "discovered_via": "news-school-esports",
@@ -5545,6 +5798,17 @@
       "status": "needs_review",
       "title_sha256": "d0d28b0b4188d39a6e1d5651d70ec5d52abdf8a58e1bc5d05f17faecfe206d42",
       "url_sha256": "9cb461cf44fb90e01a8d48a366bd0206d5693bef16886caf10cfd97c126ec888"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yLXo4aEEzUDA2bHM1bVhRWmZoZFZxQ2d3YWVwdWRmdG9oaXcteFBKR1g5NUlZQWxnLUpRS2JHVkZ3NG9aQmpRVHJ0dk4wd1lPOElsclI2dzBCOVZVaDNwRnJxcC00QVA3aHQydDZza9IBc0FVX3lxTE9Bc2wwRnZQSktneVBPc2o5RkMtU0lkN25jTGthOEpRY3ZLeUE5ZW1RMmhSdmo3em5TRkVTclc0VmgzdmtxRmowd21DSXB3Y1hwdzBpU0RCZEw4NE5SMTRYRE1WZm9WM3dzR0hqcmVRcjVNMkk?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-education-esports",
+      "event_sha256": null,
+      "id": "candidate-9ce3c149f46878c6",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "4e1e2c9f64ec1993bf3eb373e61fd76a338fa300ff13a35766cc037135b3c2a2",
+      "url_sha256": "9ce3c149f46878c6b2740a915de34f3295490b88efd0e649e129fb5d47a13ab1"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFAzYmZ2ZkkxUEpkcmQ4OVAtVURGZjZ0dFJfaFpjb0lsV011UnNubzRNNTFmQ0xldkp3a0tjX3hndk92S1p2OHRFMmNFVFdIdw?oc=5",
@@ -5843,6 +6107,17 @@
       "url_sha256": "a61c95a75f682a872578d8750e337cd6a3dfca6fae4e958e9b4ac4b78b7174fe"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE15MlMxMHZxWm9vWEJRdWVYdW5HMGUyYkZ2UWxJVkV2S2kwWjFmaW12OWZWZkJZM2MxQU9rWldzcktMTVJVM0l4TUtkcHQwOFpIQ2psZU53MlN5WklXV3k3WWVJWkpqN0hqMGtRb1pHcmg?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-education-esports",
+      "event_sha256": null,
+      "id": "candidate-a620f3338ff6971a",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "e486b886ccf6ae14dc817405be026fa11ba5109484356f0584b56284945880e9",
+      "url_sha256": "a620f3338ff6971ad51436780916f3bcb12b4b65ad6c4fbb2e8eb92014e5acd8"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFA3Szk4TlJndUo1c1YtQ1NvZ1c2UjBPMVVVd3BjTS1rX1ZLM0NYQ0NGRmVEdnhoT0JsLTB4d2JOUVlDS2tIVi1INmtpM0ExTFVFLTR1OUJwYk00a1h6clIzdng5VVoyZngxSkgxS1ZR0gFyQVVfeXFMTXc3UW1sTnVjVDRyb1h5d05nN1BwVWlfRTJzZ21vNVFMWkZUQVU1VEl0XzVmUGFqa2x1a0J2YVc3RmRvNUxBSXhndHlhOTUwMUVfZ21RNlMyODRGaG0weEM0V0VFa3hZa2IyeDNpRy1nTWdR?oc=5",
       "discovered_at": "2026-11-30",
       "discovered_via": "news-school-esports",
@@ -6083,6 +6358,17 @@
       "url_sha256": "ae55ba0e1aab583e638159127474503ddfadde20ec2432c99a349725528acf85"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9fVzA5VW1SbGF6NE9HME1lQ2ZNSFFVSlI0Ry1NU3FzYi11Ym43TjZWMGhCM1ZNTjdCeWxtS0dQeDdoTFE3TmQ4My1ZWTdRLUhkQ28yMG1LS0hUdjRkNHc?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-aeb3884c9ff1ad8d",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "20e3a5566d8687057804d76efe4adfc1251f516eaddd4102c3794b761335b767",
+      "url_sha256": "aeb3884c9ff1ad8db1f41c01e1cff7ffc17a5d53a9c9a3fd40c2bbff72c88450"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1GeVAxZ0RfOU9qTXRWS3UwTlFfQW9hRnZsNWJabUFQT3lVN0ZDVjJPNG5Jc1JwS19iajRjQVpuNUZEWXNkeFhpcnVBZktyVkw5NXpUX29TWXZMb3o5Ni1HUDI2cU5COGdHRWVDdldyNXJFWExzY2JDM9IBeEFVX3lxTE1GeVAxZ0RfOU9qTXRWS3UwTlFfQW9hRnZsNWJabUFQT3lVN0ZDVjJPNG5Jc1JwS19iajRjQVpuNUZEWXNkeFhpcnVBZktyVkw5NXpUX29TWXZMb3o5Ni1HUDI2cU5COGdHRWVDdldyNXJFWExzY2JDMw?oc=5",
       "discovered_at": "2026-08-10",
       "discovered_via": "news-school-esports",
@@ -6180,6 +6466,17 @@
       "status": "rejected",
       "title_sha256": "f96904a8d147308e49ed1c4455eace62f92efc00d6c218f70cc7871ad4b087dc",
       "url_sha256": "b386f42553887c2ae3a426b21dfc0120a10b2665182cd804692b32608e5d8238"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNeEFvLWI4M0M1VjJmRk1jSW02UTAtNjJSN0FVTVJjRHJfQXFOUXl2NWRQQ3FNaXMzb3BxMi15S3ZBNUFxRkMzZ0xpRDlDOGNLOFRRcTJTM21Xai1TdlpoeFVROVZkVFliTzRiMlJGZ2RhREp2SjhnRkg1cmtIQ2JXWUx5UEFjbURKamRj?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-b3fc5444f4a4d446",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "4f220da563436bb68bf4aaa3932b91dfbaf7ddd0782957e6a3813d7083dacb74",
+      "url_sha256": "b3fc5444f4a4d4460a12358dbd47a84c177808c836a08ff1bd5c6ec778efcf26"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE8tREFTZE05Ujc1LWstWEU4c3gwZWVrbW94eXBsU1FoSlFCaVgyN3ltQlRLcFdMckRpSjQzNE85bURPbDA4MmdRTnV3b1V2WWc?oc=5",
@@ -7087,6 +7384,17 @@
       "url_sha256": "cc79f2d29e2fc7a9960fd8f6a5341d857706cd2ac00411302f10421f9ed42082"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0zZEYtT2g3U2hnZUIzTzNSM3RKb1RlU2NPVEUwRmN6dndaZUdWZTNXdEIwYTNqb0J1UnQtZkh5aERXNHhBYnd6dWRrMGV2anlSclF0THpn?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-cc80b67cc40cde30",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "3f58a8b9e0bbe9f60e4717ccec6019315059231818f12f59c29e5d3d724bb92f",
+      "url_sha256": "cc80b67cc40cde30f49474bdb310b62e87790735c99b6deb7d8b4d55d0c352c7"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBPNk1nR0w4b1BaSmx6LUtmM1psc25SV3hyWFZGckMxVlpZMkNsbnBTMUdtLTN2VTNDNTRmTnZGaE13UHV4YjJUMmRxbDQxaHF2RHVhU09IODZZLWlfbV9aOVRycHNFeU83Sk1iNExuRQ?oc=5",
       "discovered_at": "2026-10-26",
       "discovered_via": "news-school-esports",
@@ -7185,6 +7493,17 @@
       "url_sha256": "cf64756e13e4e04c0f07b497e2977a54af11ff4f98d05c03717eb7649501070f"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBVRlZoejJGdE44ZVRVVEN6Vk5hdHBPMjJnX1plcldGcE9fRFJNZDZJNVRoQUpIdGdUbldqeDZhS21ua0J3MHZmSHRfbGlsUWVqWlpTOUU0eTdBdUhOaUlSUklqOW9yVTRBOTByV0lMeHpBZ3lYVmhxSThxQlA?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-d025d8f78813ff5d",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "78bd8d57d8ad5c62cc418638aeb04da18156d81991a36ad0dda97e5be963c61a",
+      "url_sha256": "d025d8f78813ff5d70383a72cb1be967383abe64903c300309671ff7fdff3daf"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBlVTRsRjNhbzItdG5GNF9FaDg0eUhMamVoTjV2QW1kN2RkbUFFRkR6SUlSV25kQnd5Vk5nRDZrZDhuSDB4QVhlMjI4TndmTjdNbWpkOFRmRS1zZjVyQmR6UWR6VFcya1cxbHVjcG1HQQ?oc=5",
       "discovered_at": "2026-09-07",
       "discovered_via": "news-club-esports",
@@ -7196,6 +7515,17 @@
       "url_sha256": "d03f8bba20914c8971df930315577a76d1acacd534fe123e264765435e3393e1"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5mREZrZy11a1N4SngxcHJMRzRVaFZSZ3FPZWNuSVIyQmpEYUw2bU5TRkdRbmRPLUowWHNwSGVKaUVhSmRmbkEyejVfRzlvcTF6empoR1B3TTRUejJoUmfSAWNBVV95cUxQTWY5V0pJOXFVSVdXV3R3V0Q5bFNPRzd0VGhKS3FxUnhOWnNPN0ZHOGJGUDRIVmg3M2RDR01EYlZsVVIxR1VDNjdVYWN4YkZzNUZJV2stNm1la3NtNHo1dHoycEU?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-d045a8e7ae35810c",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "a4f5d207e030f9bb55db6337e7d98998c27b7f33a84a0c1fd06fd9d3d7e7528a",
+      "url_sha256": "d045a8e7ae35810c31bfe6ad8d4f3632a68a1dd0cd3a9ddc86045c40ed3e4416"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5UeEFkVmptOFIyQ1Z3ZHF4aTRBNUdqeWMwM014Q2JRaWhqbkZUVkxJd3pnd19MUzRrLVY3SHIxdkY4elh2bEt3Mk02R3VJcWRBeTgwV3BGNl9PWjgxMmJ3UzFvV2NIWkJqY0c5MjhxcDE2d9IBdkFVX3lxTE91QlFURGktRmF1OTNDRXg1c29felkyYjVVZ2lUemNnTUFmZVlfRlRpRDZQVFd6blhkQzgzcU40OEtMb01KRkpRUG1pTU84d25OaU1adXVQUHRfWEg0UFJKMXB4b2xzQTZaOHVsalNwYmlLSmE4bVE?oc=5",
       "discovered_at": "2026-11-23",
       "discovered_via": "news-education-esports",
@@ -7205,6 +7535,17 @@
       "status": "needs_review",
       "title_sha256": "59396c7378150a608bc107a7c34b559dc7ab24567d3132cf766101551d997915",
       "url_sha256": "d099385a49c026282c0e2b06e14724ec741397807b4f8075d16b0ea50de4d56e"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9HOFY4Sk55a3R3bjNjQkRsQmV6QUtSZDZIdk9rWTZyYUkyb0NfdFNoNGhqcVRocDFSTWNSUi04QUZZNmRuNFhheXF0ZUhmb2pBYTV3VUU0YU40LV8yVUV3NTVwX2xvTTdQS3c?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-d0b6b51df5c0ae94",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "d916cccc5316211af77bb3684aea00b0940584748642acc8f719fb9ede79b5a5",
+      "url_sha256": "d0b6b51df5c0ae94bf045c30a12e5a35a66f68a518716b3e1a0651af8d0cf100"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1Ocl82VHlZVWtTcFFNOWxhMzg5UlV4V3A4LVEzTjFpbmE2ZzZ2QWJlbkpPZUZDc2JQX0NZNExjSXpuTXh2VUZKN29JWWdCeVA0MWNYSWZkMEZvZXdCNnBBeQ?oc=5",
@@ -7324,6 +7665,17 @@
       "status": "needs_review",
       "title_sha256": "feaf4b0128f809f8c8b5c994da1b8647533c6df3d13636193429bc0ddd235d72",
       "url_sha256": "d423388585721f185df12bb9eee159f9421a723555e20c577e859c3cf0197046"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5YY1Z0dG9FU01ySjRleG1hQVhtdlNqdlFSTXc1Y3k4UjBaZEx2WjFab1UxTWlFUkl6MTlNMUZxRE02WjVHczhtVWNGLXZ5dVNTcjlBZS1lNHNlcnNaY0pObHBjSk1KQVl2QUpnV9IBcEFVX3lxTE1LN1h6a2gyVUM2QnMxN193M1dIQUpXeWM0NXRkRGZFZXU0WHVPeDc5WUNfV2ZvMmljZm5ncDUyeGlqN09ua2hXV0hzR0lmVFBGNURkOGdjSUw4cFpfY3dsb3pNN0NlUnVKaFFiZjVFSVI?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-d4a5e5f651f2da18",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "945700a588cd012decb23f747d57f105e045242ba66074b1b9811ada70e71168",
+      "url_sha256": "d4a5e5f651f2da188d45de677623b78d9134754335402d56beb3586e016a5fd4"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9icDlqTFFYZ3Q0QVhYNmVQMHpGUlplT1ZuakVhTUtZLUo4YjN2RWx1RWRiY0pDYnUyR29jVEI4QnFvR3o1eGxEVDJRRHp5QTA?oc=5",
@@ -7510,6 +7862,17 @@
       "status": "duplicate",
       "title_sha256": "150129feef0c92c766f7e90044c471fa3647e482ec67d5e03e4d18a3c3edacd1",
       "url_sha256": "dac39c8993ca03606bb3d6f05603a549da9e7131499c5d79eff9275ec411c3b9"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1yYWR5QzNqSlBoQXhKWFBwSU8zRFQyU0pEaVJJQUdUSmRLM21IOEV0akxGZEljenpZYTF6RDdjemVQYTA0YVV5SHI1MGFkaVF0aHNtU1FnR1dGWU5SRjRXZU13?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-club-esports",
+      "event_sha256": null,
+      "id": "candidate-dafcc339e270c6cd",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "5501382f3001ab95288aec5e8a8bfe55f85a271dfebe3db8c540ea524f5d06ca",
+      "url_sha256": "dafcc339e270c6cd86767c18ff42510c9aa2f5f7a149669cc5477638378f5caf"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE15dHk1Y3FlLXIxOEs2YjBYQ01oUzg0NmFTMUJpWGlUaGo1N05uSzBZTzlENHdsY2o5T1BzYkxHUVdhN3lPTUVUckstaGpub2tPdHVERTZoQmFsMTE2eDFjMFdsRTdnN0xyTzdMc0RB?oc=5",
@@ -8039,6 +8402,17 @@
       "url_sha256": "e979e84f32f7dea06850e9c3987ccaa2b68f90da20b6fa050cead63cf3c4f3a1"
     },
     {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1139",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "kespa-school-notices",
+      "event_sha256": null,
+      "id": "candidate-e980fadb42913d87",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "9ed799348a14645d838089ae9eadbc1509c6f42ae6f869a34750c66162deaa0d",
+      "url_sha256": "e980fadb42913d87be73c517053ed2d78077ce86a5009a608b674a6b5bee1fa4"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE80QjhISGtvazh3bnB3TWt2WlRGZlFndXhRUmM0OXllZWlOZjBWekZURzFTYXAzM09YRmc5cTlvNjBGdWhs?oc=5",
       "discovered_at": "2026-07-27",
       "discovered_via": "news-education-esports",
@@ -8344,6 +8718,17 @@
       "url_sha256": "f07decead63085e7a4276152796bba31ddf05a2031eafc94be5fca178622f76f"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE9vZDJYZWY3dlFXY25wd18tLTZSc2lYMjVKZjl4bzBoTURxb1pOMEZleVJsYTZhdWZaaXcyeHlmNnI3Y2Vo?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-education-esports",
+      "event_sha256": null,
+      "id": "candidate-f07fcf55b52d97b4",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "0498e8b46af735b4e43ced209e93e806451afe5313cf7d4afeb989596608eafe",
+      "url_sha256": "f07fcf55b52d97b436f4e407b7934d0841c4479e6cd87cd300e48d1db8015c47"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE52RENQckNFd2FUM0d3bm5FU2JxZVFrenpsZEVvRTYyejdqeDBlc0Y4Mlp0X1ZWMDJIMnJOeHdranhpSE5lTXY2UzBxb09WaXpmM2lNZGxZZ1VmZjk3OEE0bHI4WXRiRHZROHc?oc=5",
       "discovered_at": "2026-12-07",
       "discovered_via": "news-school-esports",
@@ -8418,6 +8803,17 @@
       "status": "duplicate",
       "title_sha256": "1ee4995b9127ef3e6499c002ba7fb860f0df353ea83bc813579a222361f57599",
       "url_sha256": "f2865e301571811517540abc85cdfa52e7bbe511594841d29fb043d97caee240"
+    },
+    {
+      "canonical_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBCZzlHV0JtTWJwYjV0LWVQMDRRemlwa0lKTjdEYUJMT3JUUFN1SkhmbVJBUWxyTllMcWt0WVRlay1JcGcybWhNb0R4bFVIUkpuVG80cnJvWWlDNkFKRmd1OGFaOUdGTVdWMDRiQmVjdmYwUdIBckFVX3lxTFBCZzlHV0JtTWJwYjV0LWVQMDRRemlwa0lKTjdEYUJMT3JUUFN1SkhmbVJBUWxyTllMcWt0WVRlay1JcGcybWhNb0R4bFVIUkpuVG80cnJvWWlDNkFKRmd1OGFaOUdGTVdWMDRiQmVjdmYwUQ?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-f29d742152ab5a77",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "cc5db74066e76640c1f15c3787ca821d5e92bbd91e25ae2d854e19a9c4387cd2",
+      "url_sha256": "f29d742152ab5a7717e2a9dccaa3dce770c42ecc893b5c601bbb40b0d901fe97"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE85SG9UUnY1NldCVHVya0xHRHpVYU92dzIwQ1pUX3JwMmRzTkJSNjJvNEpMV2JyUXZQaDBRWkFqZUFyZ204Y3VYdHgwYjNsZks3ZmxRNEoxazc?oc=5",
@@ -8669,6 +9065,17 @@
       "url_sha256": "fc7189aa805ee3d95f22772490338a258334af63ea7697422462d9dfdec2321d"
     },
     {
+      "canonical_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB1MTZiY3d0bFBsNHdwR3RaZjAxMjlWaG9kVUdhUWJZdGREenc3czBHdlN6OGxuLURGNkVvYTlWR0xKbVp5Vl9uQTlsZlJkRVU0NHJjMDBCTS1KVkxsSVJWUg?oc=5",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "news-school-esports",
+      "event_sha256": null,
+      "id": "candidate-fc7b28103f0a1e26",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "9b53182bbfb344cb796c21225a51ae0be32b9bc8ea3f3b5013c7e360894c76a4",
+      "url_sha256": "fc7b28103f0a1e2610a3f6c8e286ce89a2ca3f3b6baccba9ec94628dc2a934c0"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBvYnllNlJJcVFpYWRLTGdodVFTclBUMUJ6aFpoemxucjdRWFhRcUlaMWgtZlpodjBoNVFvbnBvdE5MVWlwWE8yQWtoRFNTRzJEYmJzaUxwNlZxME1mVWZsa0owdHpCQ1g0ZUxFNVVMT3g?oc=5",
       "discovered_at": "2026-08-31",
       "discovered_via": "news-major-esports",
@@ -8708,6 +9115,17 @@
       "status": "needs_review",
       "title_sha256": "319ca658831abbb5f51f106254c6480e459f36da026c077a27446cb90d1046e7",
       "url_sha256": "fd2ddde53e7543e38464e49108b4cf94bf704218eead011056c8ba7471466794"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1143",
+      "discovered_at": "2026-12-14",
+      "discovered_via": "kespa-school-notices",
+      "event_sha256": null,
+      "id": "candidate-fdebf227a83d83d0",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": "9f63ee238480ca7097c1c46d41b81aafd6da86e2fc2bea8293f78a605e395875",
+      "url_sha256": "fdebf227a83d83d082907c58567c31e02cf4e91ab5bf33be0fb51cf35555bc6b"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE42SFZXeU1iUENveFRYbnlQcXM5dmhYaWkxYVVYVTJJeGxrQlA3TmVFbmR6Rm5ERHhrMHg2QzhPUlhyeGhVTGRLMm5IbUxzVkZDMWdSM0FqNnBmcHlsQkpQTDZ5dmtqZktaeGfSAW5BVV95cUxQMmtEbll1QXcyek9pSnFtMTB0SHlnTmQ0XzBJejN0dG5nV19yZ25VUGUzdFItSkZDQU1SQmVuVFpVZENtOHhWYmZBUjdvVXZmWWhWNUdSRE1JZlhfYXo2d2dpbXdTekxDN2pkWDZoUQ?oc=5",
