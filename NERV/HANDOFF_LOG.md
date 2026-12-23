@@ -2,6 +2,27 @@
 
 Newest entries go first. Keep entries concise and link to durable artifacts.
 
+## 2026-12-23 — Claude Code — Update the development tools
+
+**Outcome**
+
+- Second of five approved pull requests. Playwright 1.61 → **1.66.1**, axe 4.12 → **4.14.1**, mapshaper 0.7.45 → **0.7.86**, plus the transitive `fast-uri`. `npm audit` went from nine findings (five high) to **none**. All of them were development tools; no published file came from them.
+- mapshaper is pinned at 0.7.86. It is the newest release that regenerates `data/national-map.v1.json` byte for byte: 0.7.87 and later drop one Jeonnam point, and 0.8.26 changes more.
+- The newer axe found accessible names that did not contain the visible text. Fixed: featured cards are now named by their own text, and comparison buttons keep the count as a separate word, so voice control can match what is on screen. No visual change.
+
+**Verification**
+
+- Type check, **56 JavaScript, 135 Python, six static, 170 public-browser (new Chromium, Firefox and WebKit) and one administrator test**, size limits, extraction without diffs and reproducible hashes all passed.
+- Candidate release `4e2db218348c92173cfb06550b62286fafb78a55d3a625a1c9407bb5186d35a6` (**63 assets**).
+
+**Remaining work**
+
+- Merge, exact-main Astra review, signed deployment and live readback. Then pull requests three to five.
+
+**References**
+
+- [Accessibility rule: label and accessible name](https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch)
+
 ## 2026-12-23 — Claude Code — Type and size checks before the relief map
 
 **Outcome**

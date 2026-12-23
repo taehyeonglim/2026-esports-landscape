@@ -11,6 +11,7 @@ const run = promisify(execFile);
 const root = fileURLToPath(new URL("..", import.meta.url));
 const regionsDirectory = join(root, "geo/regions");
 const outputPath = join(root, "data/national-map.v1.json");
+// Pinned in package.json: 0.7.86 is the newest release that reproduces the published outlines byte for byte.
 const mapshaper = join(root, "node_modules/.bin/mapshaper");
 const width = 720;
 const height = 900;

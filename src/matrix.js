@@ -123,7 +123,8 @@ function renderExactTable(model, onSelect) {
         button.dataset.region = row.regionId;
         button.dataset.category = cell.category;
         button.textContent = String(cell.count);
-        button.setAttribute("aria-label", `${row.regionName} ${cell.category} ${cell.count}건 보기`);
+        // The visible label is the bare number; a space keeps it a separate word in the name.
+        button.setAttribute("aria-label", `${row.regionName} ${cell.category} ${cell.count} 건 보기`);
         button.addEventListener("click", () => onSelect({ regionId: row.regionId, category: cell.category }));
         td.append(button);
       } else {
@@ -189,7 +190,7 @@ function chartRow(row, maximum, colors, onSelect) {
     segment.dataset.count = String(cell.count);
     segment.style.setProperty("--segment-width", `${(cell.count / maximum) * 100}%`);
     segment.style.setProperty("--category-color", colors[index]);
-    segment.setAttribute("aria-label", `${row.regionName} ${cell.category} ${cell.count}건 보기`);
+    segment.setAttribute("aria-label", `${row.regionName} ${cell.category} ${cell.count} 건 보기`);
     segment.title = `${cell.category} · ${cell.count}건`;
     if (cell.count / maximum >= 0.075) {
       const count = document.createElement("span");
@@ -238,14 +239,14 @@ export function renderMatrix(container, model, onSelect) {
     button.type = "button";
     button.dataset.category = column.category;
     button.style.setProperty("--category-color", colors[index]);
-    button.setAttribute("aria-label", `전 지역 ${column.category} ${column.count}건 보기`);
+    button.setAttribute("aria-label", `전 지역 ${column.category} ${column.count} 건 보기`);
     const swatch = document.createElement("i");
     swatch.setAttribute("aria-hidden", "true");
     const label = document.createElement("span");
     label.textContent = column.category;
     const count = document.createElement("strong");
     count.textContent = String(column.count);
-    button.append(swatch, label, count);
+    button.append(swatch, label, " ", count);
     button.addEventListener("click", () => onSelect({ category: column.category }));
     legend.append(button);
   }

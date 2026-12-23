@@ -103,7 +103,6 @@ export function renderEditorial(insightsContainer, featuredContainer, model) {
     button.type = "button";
     button.className = "featured-card";
     button.dataset.featureEntry = entry.id;
-    button.setAttribute("aria-label", `${entry.name} 상세 사례 보기`);
     const top = document.createElement("span");
     top.className = "featured-topline";
     appendText(top, "span", "featured-number", `0${index + 1}`);
