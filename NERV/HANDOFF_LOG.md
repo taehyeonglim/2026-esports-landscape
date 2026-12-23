@@ -2,6 +2,37 @@
 
 Newest entries go first. Keep entries concise and link to durable artifacts.
 
+## 2026-12-24 — Claude Code — Movement on the relief map
+
+**Outcome**
+
+- On a first visit the mountains rise out of the flat map while the camera comes down, turns and goes back up, in 1.5 seconds. A press, a key or the wheel ends it with the next frame. It runs once per tab, and not for shared addresses, background tabs, reduced motion or a visitor who has already started.
+- The terrain tips a little with the mouse, light grows on the outline of a region that is pointed at or chosen, and the button raises and lowers the terrain. Pressing the button again halfway turns the terrain round where it is. Every movement is a function of time in `src/relief-motion.js`; drawing stops when it ends.
+- Findings of the independent review that this change also settles:
+  - a press on the map that ends the introduction no longer opens the region whose click area happens to be there;
+  - names return with the flat map when the graphics context is lost during the introduction;
+  - the map no longer moves by some pixels on screens up to 1,024 wide when the relief takes over, because its note keeps its room;
+  - the message that the relief cannot be shown takes the place and the focus of the button, where nothing covers it on a phone;
+  - on a sideways phone the note under the map, with its source and caveats, is shown;
+  - the far edge of the sea fades out, and no tilt stays behind when the pointer leaves the flat map.
+- The two font preloads are gone. When Safari's engine asks again about a preloaded font and hears "not modified", it can lose count of its requests and never report the page as loaded. The fault predates the relief map; a release check met it. Without the preloads the first paint on a phone-like connection is also about 0.15 seconds earlier.
+
+**Verification**
+
+- Typecheck, 73 JavaScript unit tests, 135 Python tests, six static tests, the administrator test, 378 browser scenarios, size limits and the reproducible build pass; `npm audit` reports 0 vulnerabilities; generated data and geometry are unchanged.
+- Each finding and the loading fault have a test that failed first.
+- Deployment of the Safari correction, [PR #42](https://github.com/taehyeonglim/2026-esports-landscape/pull/42): Astra approved 7/7 checks; [signed run 51360820586](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51360820586) succeeded; all 32 files read back match the merged commit, and Incheon's coast is faint in Safari's engine.
+
+**Remaining work**
+
+- Merge, exact-main review, deployment and live readback of this change.
+- Left as they are: the button gives no sign while terrain loads on a slow network; a window moved to a screen of another pixel density redraws at the next pointer move; a device judged too slow keeps its graphics context.
+- Smoothness on real phones is unmeasured.
+
+**References**
+
+- [Relief map source and rules](../docs/relief-map.md), [decision](../adr/0004-relief-map.md)
+
 ## 2026-12-23 — Claude Code — Correct the relief map's light in Safari
 
 **Outcome**
@@ -55,7 +86,7 @@ Newest entries go first. Keep entries concise and link to durable artifacts.
 **Outcome**
 
 - Fourth of five approved pull requests. The home map now shows real terrain, drawn in the browser with WebGL2 under the existing SVG map. Height is NOAA ETOPO 2022 elevation, exaggerated; colour is only the number of public documents. The page says so and names the source. The SVG map keeps names, clicks, keyboard use and accessible names, so search, filters, shared addresses and screen readers work as before.
-- Shading cannot be read as a difference in counts: no shade reaches a neighbouring count colour, and regions of one count step are equally bright on average. Tests check this on every terrain cell and on real pixels in Chromium, Firefox and WebKit.
+- Shading cannot be read as a difference in counts: no shade reaches a neighbouring count colour, and the shading of every region averages out. Tests check this on every terrain cell and, away from outlines, on real pixels in Chromium, Firefox and WebKit. The light along outlines had no such test until the Safari correction above.
 - A button switches between relief and flat, and the browser remembers the choice; the address does not change. The flat map remains without WebGL2 or a graphics processor, with forced colours or data saving, and whenever a file or the graphics driver fails. It gives way only after a first frame that really shows land.
 - No library was added. The relief map costs a visitor about 11KB of code and 230KB of terrain images, requested only when the relief map is to be shown. Two new limits keep it there.
 - Map layout, on both maps: buttons no longer cover region names or Jeju, Incheon's leader line reaches Incheon instead of the open sea, and Jeju's name stands beside the island. On a sideways phone the map was 6px tall; the page now scrolls to one of usable size.

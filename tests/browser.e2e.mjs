@@ -1,6 +1,9 @@
 import { caseSite } from "../src/record-scope.js";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { extname } from "node:path";
+import { setTimeout as pause } from "node:timers/promises";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -428,6 +431,7 @@ test("지역 보조 참고 자료는 사례 검색과 집계에서 제외하고 
 test("map filters use every condition except region and preserve the scale and selected region", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/index.html?region=busan");
+  await expect(page.locator("#map-legend")).not.toBeEmpty();
   const legend = await page.locator("#map-legend").textContent();
   await openFilterPanel(page);
   await page.locator('[data-category-chip="교육청대회·사업"]').click();
@@ -562,6 +566,43 @@ test("keyboard map selection and rapid search plus region selection preserve bot
   await page.locator("#region-select").selectOption("busan");
   await expect(page.locator("#entry-search")).toHaveValue("부산");
   await expect.poll(() => page.evaluate(() => new URLSearchParams(location.search).get("q"))).toBe("부산");
+});
+
+test("a return visit finishes loading when the fonts have to be checked again", async ({ context, browserName }) => {
+  // Safari's engine loses count of a preloaded font that is "not modified" just after the page asks for it: `load` never fires.
+  const types = { ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".woff2": "font/woff2" };
+  let checkedAgain = 0;
+  const server = createServer(async (request, response) => {
+    const { pathname } = new URL(request.url, "http://localhost"), type = extname(pathname), known = request.headers["if-none-match"];
+    if (type === ".woff2" && known) checkedAgain += 1;
+    if (type === ".css") await pause(150); // on the first visit a preloaded font is there before the styles that use it
+    response.writeHead(known ? 304 : 200, { "content-type": types[type] ?? "text/html", etag: '"1"', "cache-control": type === ".woff2" ? "no-cache" : "max-age=600" });
+    response.end(known ? "" : await readFile(`dist${pathname}`).catch(() => ""));
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const site = `http://127.0.0.1:${server.address().port}`, page = await context.newPage();
+  await page.addInitScript(() => {
+    localStorage.setItem("map-view", "flat");
+    new MutationObserver((_, observer) => {
+      const label = document.querySelector(".map-frame-heading span");
+      if (!label || !getComputedStyle(label).fontFamily.startsWith("Rajdhani")) return;
+      observer.disconnect();
+      void label.offsetWidth; // the page asks for its fonts here, and is busy when the answer comes
+      for (const end = performance.now() + 100; performance.now() < end;);
+      window.wasBusy = true;
+    }).observe(document, { childList: true, subtree: true });
+  });
+  try {
+    await page.goto(`${site}/index.html`);
+    await page.evaluate(() => document.fonts.ready.then(() => {}));
+    await page.goto(`${site}/elsewhere`);
+    await page.requestGC(); // the first page would lend its fonts
+    await page.goto(`${site}/index.html`, { timeout: 10_000 });
+    await page.waitForFunction(() => window.wasBusy);
+    if (browserName === "webkit") await expect.poll(() => checkedAgain).toBeGreaterThan(0); // other engines may keep the fonts without asking
+  } finally {
+    server.close();
+  }
 });
 
 test("text typed while the public data is still loading becomes the search", async ({ page }) => {

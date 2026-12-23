@@ -21,7 +21,7 @@
   },
   "release_review": {
     "max_characters": 1048576,
-    "log_characters": 30000,
+    "log_characters": 20000,
     "instructions": "automation/astra-review-prompt.md",
     "files": [
       "index.html", "research/index.html", "data/site.v3.json",

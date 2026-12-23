@@ -1,4 +1,5 @@
 /** @import { Landscape, MapCondition, NationalMap } from "./types.js" */
+import { LEAN, createMotion, evenly, introduction } from "./relief-motion.js";
 import { INLAND, viewMatrix } from "./relief.js";
 
 // Lays the relief map under the SVG map. The SVG keeps its labels, clicks, keyboard use and names for assistive
@@ -6,8 +7,12 @@ import { INLAND, viewMatrix } from "./relief.js";
 
 /** Remembers a visitor's own choice, "relief" or "flat". The address stays the same, so shared links do too. */
 const CHOICE = "map-view";
+/** Remembers, until the tab closes, that the introduction has been shown. */
+const INTRODUCED = "map-introduced";
 /** Longest frame, in milliseconds, that still moves smoothly enough. */
 const SLOW_FRAME = 24;
+/** Milliseconds that each kind of movement takes. */
+const TIMES = Object.freeze({ introduction: 1500, rise: 500, light: 350, lean: 250 });
 
 /** The one place that decides which map is shown. @param {MapCondition} condition @returns {"relief" | "flat"} */
 export function mapMode({ available, forcedColours, choice, saveData, moreContrast, slow }) {
@@ -24,12 +29,23 @@ async function terrainImage(name) {
   return image;
 }
 
+/** Whether a visit deserves the introduction: once per tab, on the plain home page, while the visitor still only looks. */
+function introduces() {
+  if (document.hidden || location.search || location.hash || scrollY > 0 || navigator.userActivation?.hasBeenActive) return false;
+  try {
+    if (sessionStorage.getItem(INTRODUCED)) return false;
+    sessionStorage.setItem(INTRODUCED, "yes");
+  } catch { /* Without storage every visit is the first. */ }
+  return true;
+}
+
 /** @param {SVGSVGElement} svg the drawn flat map @param {NationalMap} map */
 export function createMapView(svg, map) {
   const stage = /** @type {HTMLElement} */ (svg.parentElement);
-  const [toggle, note, failure] = ["map-view-toggle", "relief-note", "relief-error"].map((id) => /** @type {HTMLElement} */ (document.getElementById(id)));
+  const [toggle, failure] = ["map-view-toggle", "relief-error"].map((id) => /** @type {HTMLElement} */ (document.getElementById(id)));
   const forcedColours = matchMedia("(forced-colors: active)");
   const moreContrast = matchMedia("(prefers-contrast: more)");
+  const stillness = matchMedia("(prefers-reduced-motion: reduce)");
   const saveData = Boolean(/** @type {{ connection?: { saveData?: boolean } }} */ (navigator).connection?.saveData);
   const canvas = document.createElement("canvas");
   canvas.className = "relief-canvas";
@@ -52,30 +68,43 @@ export function createMapView(svg, map) {
   let loading = false;
   let slow = false;
   let shown = false;
+  let switched = false;
   let repaint = true;
   let requested = false;
   /** Most canvas pixels per CSS pixel. */
   let sharpness = 2;
   try { choice = localStorage.getItem(CHOICE); } catch { /* Storage can be blocked; the default then applies. */ }
 
+  const motion = createMotion();
+  /** @param {string} name @param {number} target @param {number} time @param {(share: number) => number} [pace] */
+  const move = (name, target, time, pace) => motion.move(name, target, performance.now(), stillness.matches ? 0 : time, pace);
+
   /** @param {boolean} asRelief */
   function show(asRelief) {
     shown = asRelief;
     if (asRelief) stage.dataset.mapMode = "relief";
     else delete stage.dataset.mapMode;
-    note.hidden = !asRelief;
+    // The button raises and lowers the terrain. A map that the visitor did not switch is simply there.
+    move("rise", Number(asRelief), switched ? TIMES.rise : 0);
+    const focused = document.activeElement === toggle;
     toggle.hidden = !available || forcedColours.matches;
     toggle.textContent = asRelief ? "평면 지도로 보기" : "입체 지도로 보기";
     failure.hidden = available || choice !== "relief";
+    // The explanation takes the place of a button that no longer works, and its focus.
+    if (focused) failure.focus();
   }
 
   /** Brings the page in line with the current conditions. */
   function refresh() {
-    if (mapMode({ available, forcedColours: forcedColours.matches, choice, saveData, moreContrast: moreContrast.matches, slow }) === "flat") return show(false);
+    const mode = mapMode({ available, forcedColours: forcedColours.matches, choice, saveData, moreContrast: moreContrast.matches, slow });
+    if (mode === "flat") show(false);
     // While its place is hidden the map needs no terrain. The resize observer calls again when it appears.
     if (!stage.clientWidth || !stage.clientHeight) return;
-    if (relief) draw(relief);
-    else void load();
+    if (mode === "relief" && !relief) return void load();
+    if (!relief) return;
+    if (mode === "relief" && !shown && !appear(relief)) return refresh();
+    // After the button has brought back the flat map, the terrain still sinks out of sight.
+    if (shown || motion.moving(performance.now())) draw(relief);
   }
 
   async function load() {
@@ -108,37 +137,73 @@ export function createMapView(svg, map) {
     if (!gl?.isContextLost()) console.warn("Relief map unavailable:", error);
   }
 
-  /** @param {ReturnType<typeof import("./relief-gl.js").createRelief>} relief */
+  /** Lets the relief take over from the flat map, unless its first frames show no land or are too slow. @param {ReturnType<typeof import("./relief-gl.js").createRelief>} relief */
+  function appear(relief) {
+    const frame = () => {
+      const start = performance.now();
+      const view = draw(relief);
+      return relief.showsLand(view, INLAND) ? performance.now() - start : NaN;
+    };
+    if (Number.isNaN(frame())) {
+      fail(new Error("The first frame shows no land."));
+      return false;
+    }
+    if (choice !== "relief" && Math.min(frame(), frame(), frame()) > SLOW_FRAME) {
+      if (Math.min(devicePixelRatio, sharpness) > 1) sharpness = 1;
+      else slow = true;
+      return false;
+    }
+    if (!switched && !stillness.matches && introduces()) introduce();
+    else move("introduction", 1, 0);
+    show(true);
+    return true;
+  }
+
+  /** Plays the introduction until it is over or the visitor does anything. */
+  function introduce() {
+    move("introduction", 1, TIMES.introduction, evenly);
+    const inputs = ["pointerdown", "keydown", "wheel"];
+    /** @param {Event} event */
+    const ignore = (event) => event.stopPropagation();
+    /** @param {Event} event */
+    const end = ({ type }) => {
+      for (const input of inputs) removeEventListener(input, end, true);
+      if (motion.value("introduction", performance.now()) === 1) return;
+      motion.settle();
+      requestDraw();
+      if (type !== "pointerdown") return;
+      // The land was still elsewhere, so the click that follows does not mean the region that happens to be there.
+      svg.addEventListener("click", ignore, { capture: true, once: true });
+      setTimeout(() => svg.removeEventListener("click", ignore, true), 600);
+    };
+    for (const type of inputs) addEventListener(type, end, true);
+  }
+
+  /** Draws the current moment and returns its view matrix. @param {ReturnType<typeof import("./relief-gl.js").createRelief>} relief */
   function draw(relief) {
+    const now = performance.now();
     const [width, height] = [stage.clientWidth, stage.clientHeight];
     const pixels = Math.min(devicePixelRatio, sharpness);
     const [across, down] = [Math.round(width * pixels), Math.round(height * pixels)];
     if (canvas.width !== across || canvas.height !== down) Object.assign(canvas, { width: across, height: down });
     if (repaint) relief.paint(densities);
     repaint = false;
-    const view = viewMatrix(svg.viewBox.baseVal, width, height);
-    const frame = () => {
-      const start = performance.now();
-      relief.draw(view, { selected, hovered });
-      return relief.showsLand(view, INLAND) ? performance.now() - start : NaN;
-    };
-    if (shown) return void relief.draw(view, { selected, hovered });
-
-    // The flat map gives way only to a frame that shows land.
-    if (Number.isNaN(frame())) {
-      fail(new Error("The first frame shows no land."));
-      return refresh();
-    }
-    if (choice !== "relief" && Math.min(frame(), frame(), frame()) > SLOW_FRAME) {
-      if (pixels > 1) sharpness = 1;
-      else slow = true;
-      return refresh();
-    }
-    show(true);
+    const { rise, swoop } = introduction(motion.value("introduction", now));
+    // Names keep their places, so they step back while the land is away from them.
+    stage.toggleAttribute("data-introduction", swoop > 0.1);
+    const view = viewMatrix(svg.viewBox.baseVal, width, height, {
+      rise: rise * motion.value("rise", now), swoop, lean: [motion.value("lean across", now), motion.value("lean down", now)],
+    });
+    relief.draw(view, map.regions.flatMap(({ id }) => [
+      { region: id, kind: "pointed", level: motion.value(`pointed ${id}`, now) },
+      { region: id, kind: "chosen", level: motion.value(`chosen ${id}`, now) },
+    ]));
+    if (motion.moving(now)) requestDraw();
+    return view;
   }
 
   function requestDraw() {
-    if (!shown || requested) return;
+    if (requested) return;
     requested = true;
     requestAnimationFrame(() => {
       requested = false;
@@ -146,7 +211,24 @@ export function createMapView(svg, map) {
     });
   }
 
+  /** Sends the light on every outline towards the current choice and pointer. */
+  function light() {
+    const time = shown ? TIMES.light : 0;
+    for (const { id } of map.regions) {
+      move(`chosen ${id}`, Number(id === selected), time);
+      move(`pointed ${id}`, Number(id === hovered && id !== selected), time);
+    }
+    if (shown) requestDraw();
+  }
+  /** Tips the view towards one side, as if the visitor moved their head. @param {number} across @param {number} down both from -1 to 1 */
+  function lean(across, down) {
+    const [x, y] = stillness.matches ? [0, 0] : [-across * LEAN[0], down * LEAN[1]];
+    const changes = [move("lean across", x, TIMES.lean), move("lean down", y, TIMES.lean)];
+    if (shown && changes.includes(true)) requestDraw();
+  }
+
   toggle.addEventListener("click", () => {
+    switched = true;
     choice = shown ? "flat" : "relief";
     try { localStorage.setItem(CHOICE, choice); } catch { /* The choice then lasts for this visit. */ }
     refresh();
@@ -155,7 +237,7 @@ export function createMapView(svg, map) {
   const hover = (region) => {
     if (region === hovered) return;
     hovered = region;
-    requestDraw();
+    light();
   };
   svg.addEventListener("pointerover", ({ target }) => {
     // Names lie over their regions and stand for them.
@@ -163,6 +245,12 @@ export function createMapView(svg, map) {
     hover(place?.dataset.region ?? place?.dataset.regionLabelTarget ?? place?.dataset.placeRegion ?? null);
   });
   svg.addEventListener("pointerleave", () => hover(null));
+  stage.addEventListener("pointermove", ({ pointerType, clientX, clientY }) => {
+    if (pointerType !== "mouse") return;
+    const { left, top, width, height } = stage.getBoundingClientRect();
+    lean(2 * (clientX - left) / width - 1, 2 * (clientY - top) / height - 1);
+  });
+  stage.addEventListener("pointerleave", () => lean(0, 0));
   canvas.addEventListener("webglcontextlost", (event) => {
     // Without this the browser never restores the context.
     event.preventDefault();
@@ -187,7 +275,7 @@ export function createMapView(svg, map) {
         repaint ||= densities.get(id) !== density;
         densities.set(id, density);
       }
-      requestDraw();
+      light();
     },
   };
 }

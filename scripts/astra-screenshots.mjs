@@ -18,7 +18,7 @@ try {
   const [desktop, phone] = browsers;
   // The phone picture comes from WebKit, the engine of every iPhone. It has drawn the relief map wrongly while Chromium was right.
   for (const [name, browser, width, height, path] of [['desktop',desktop,1440,1000,'/'],['mobile',phone,390,844,'/'],['research',desktop,1440,1000,'/research/'],['typology',desktop,1440,1000,'/research/'],['detail',desktop,1440,1400,'/?entry=busan-016']]) {
-    const page = await browser.newPage({ viewport: { width, height } });
+    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
     // The reviewer sees the relief map, not the flat one that a browser without a graphics processor would choose.
     await page.addInitScript(() => localStorage.setItem('map-view', 'relief'));
     await page.goto(`http://127.0.0.1:${port}${path}`, { waitUntil: 'networkidle' });

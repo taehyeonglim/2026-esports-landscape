@@ -5,8 +5,8 @@ import { decodeGray } from "../scripts/gray-png.mjs";
 import { lightness, mapColours, shadeColour } from "../scripts/relief-shading.mjs";
 import { RELIEF_AREA, mapEdges, rasterize } from "../src/relief.js";
 
-// These tests set the stored choice themselves.
-test.use({ storageState: { cookies: [], origins: [] } });
+// These tests set the stored choice themselves. Movement has its own tests at the end; the others look at still maps.
+test.use({ storageState: { cookies: [], origins: [] }, contextOptions: { reducedMotion: "reduce" } });
 
 /** Every map file that only the relief map needs. */
 const RELIEF_FILES = ["src/relief-gl.js", "src/relief.js", "assets/national-relief-height.v1.png", "assets/national-relief-shade.v1.png"];
@@ -38,6 +38,51 @@ async function needsWebGL2(page, browserName) {
   if (browserName === "chromium") expect(available).toBe(true);
   test.skip(!available, "WebGL2 is not available here");
 }
+
+/**
+ * Counts frames and introductions from the start, and lets a tenth of a second pass with every frame, however long the
+ * computer takes to draw it. Every look that Playwright takes at the page counts as a visitor's gesture, which would
+ * cancel the introduction, so `gesture` says what the page should see instead. With `hold`, time stands still once the
+ * introduction has begun, until it is ended.
+ */
+async function watch(page, { gesture = false, hold = false } = {}) {
+  await page.addInitScript(({ gesture, hold }) => {
+    Object.defineProperty(navigator, "userActivation", { value: { hasBeenActive: gesture } });
+    let time = 0;
+    performance.now = () => time;
+    /** Frames drawn when the introduction began and when it ended. */
+    globalThis.introduction = [];
+    const tick = () => {
+      if (!hold || introduction.length !== 1) time += 100;
+      requestAnimationFrame(tick);
+    };
+    tick();
+    globalThis.frames = 0;
+    const { clear } = WebGL2RenderingContext.prototype;
+    WebGL2RenderingContext.prototype.clear = function (...rest) { globalThis.frames += 1; return clear.apply(this, rest); };
+    new MutationObserver(() => introduction.push(frames)).observe(document, { subtree: true, attributes: true, attributeFilter: ["data-introduction"] });
+  }, { gesture, hold });
+}
+
+/** Waits until the browser has refreshed the screen 20 times without a new frame of the map. Returns the number of frames so far. */
+const settled = (page) => page.evaluate(() => new Promise((resolve) => {
+  let [seen, still] = [-1, 0];
+  const look = () => {
+    still = frames === seen ? still + 1 : 0;
+    seen = frames;
+    if (still === 20) resolve(frames);
+    else requestAnimationFrame(look);
+  };
+  look();
+}));
+
+/** Where a map position is on the screen. */
+const onScreen = (page, x, y) => page.locator("#national-map").evaluate((svg, [x, y]) => {
+  const point = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM());
+  return [point.x, point.y];
+}, [x, y]);
+/** Moves the pointer to a map position. */
+const pointAt = async (page, x, y) => page.mouse.move(...await onScreen(page, x, y));
 
 /** Colours on screen at map positions, as a visitor sees them. */
 async function screenColours(page, places) {
@@ -117,6 +162,35 @@ test("the drawn terrain has exactly the colours that the shading rule allows", a
     });
     expect(Math.max(...differences), `count step ${density}`).toBeLessThan(3);
   }
+});
+
+test("the sea fades out before its far edge, which the introduction brings into view", async ({ page, browserName }) => {
+  await page.goto("/index.html");
+  await needsWebGL2(page, browserName);
+  const seen = await page.evaluate(async (map) => {
+    const [{ createRelief }, { viewMatrix, CLIFF }] = await Promise.all([import(new URL("src/relief-gl.js", document.baseURI)), import(new URL("src/relief.js", document.baseURI))]);
+    // The stage of a phone.
+    const [width, height] = [390, 480];
+    const gl = Object.assign(document.createElement("canvas"), { width, height }).getContext("webgl2", { antialias: false });
+    const flat = Object.assign(document.createElement("canvas"), { width: 1, height: 1 });
+    const relief = createRelief(gl, { map, height: flat, shade: flat, palette: Array(6).fill("#123456"), cyan: "#42d9f3", lime: "#c8ff2e", ink: "#ffffff" });
+    const { x, y, width: across, height: down } = document.querySelector("#national-map").viewBox.baseVal;
+    const view = viewMatrix({ x, y, width: across, height: down }, width, height, { swoop: 1 });
+    relief.draw(view);
+    const frame = new Uint8Array(width * height * 4);
+    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, frame);
+    /** Light on the sea at a map position, or nothing outside the stage. */
+    const light = (x, y) => {
+      const [right, up, , size] = [0, 1, 2, 3].map((axis) => view[axis] * x + view[4 + axis] * y - view[8 + axis] * CLIFF + view[12 + axis]);
+      const [column, row] = [right, up].map((value, axis) => Math.floor((value / size + 1) / 2 * [width, height][axis]));
+      return column >= 0 && column < width && row >= 0 && row < height ? [frame[(row * width + column) * 4 + 3]] : [];
+    };
+    const row = (y) => Array.from({ length: 1900 }, (_, step) => light(2 * step - 1500, y)).flat();
+    return { edge: row(-885), inside: row(-450) };
+  }, map);
+  expect(seen.edge.length).toBeGreaterThan(100);
+  expect(Math.max(...seen.inside)).toBeGreaterThan(30);
+  expect(Math.max(...seen.edge)).toBeLessThan(5);
 });
 
 test("light along outlines makes no region look brighter than on the flat map", async ({ page, browserName }) => {
@@ -200,6 +274,34 @@ test("the button switches between the two maps and remembers the choice outside 
   await usesRelief(page);
 });
 
+test("the map stays where it is when the relief takes over", async ({ page, browserName }) => {
+  await open(page, "flat");
+  await needsWebGL2(page, browserName);
+  await usesFlat(page);
+  /** Two places of the map on the page. A press on the button can scroll a sideways phone. */
+  const corners = async () => {
+    const scrolled = await page.evaluate(() => scrollY);
+    return [await onScreen(page, 0, 0), await onScreen(page, 800, 800)].flatMap(([x, y]) => [Math.round(x), Math.round(y + scrolled)]);
+  };
+  for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [844, 390], [1024, 768], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    const flat = await corners();
+    await toggle(page).click();
+    await usesRelief(page);
+    expect(await corners(), `${width} by ${height}`).toEqual(flat);
+    await toggle(page).click();
+    await usesFlat(page);
+  }
+});
+
+test("a sideways phone says what the heights mean", async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await open(page, "relief");
+  await needsWebGL2(page, browserName);
+  await usesRelief(page);
+  await expect(page.locator("#relief-note")).toBeVisible();
+});
+
 for (const [name, prepare] of [
   ["WebGL2 is missing", (page) => page.addInitScript(() => {
     const { getContext } = HTMLCanvasElement.prototype;
@@ -213,7 +315,12 @@ for (const [name, prepare] of [
     await prepare(page);
     await open(page, "relief");
     if (name !== "WebGL2 is missing") await needsWebGL2(page, browserName);
-    await expect(page.locator("#relief-error")).toBeVisible();
+    const explanation = page.locator("#relief-error");
+    await expect(explanation).toBeVisible();
+    expect(await explanation.evaluate((text) => {
+      const { left, top, width, height } = text.getBoundingClientRect();
+      return [0.02, 0.2, 0.4, 0.6, 0.98].filter((share) => document.elementFromPoint(left + share * width, top + height / 2) !== text);
+    }), "covered parts").toEqual([]);
     await expect(toggle(page)).toBeHidden();
     await expect(stage(page)).not.toHaveAttribute("data-map-mode");
     await expect(page.locator("#relief-note")).toBeHidden();
@@ -221,6 +328,15 @@ for (const [name, prepare] of [
     await expect(page.locator("#region-select")).toHaveValue("busan");
   });
 }
+
+test("a press on the button that cannot be fulfilled leads to the explanation", async ({ page, browserName }) => {
+  await page.route("**/national-relief-shade.v1.png", (route) => route.abort());
+  await open(page, "flat");
+  await needsWebGL2(page, browserName);
+  await usesFlat(page);
+  await toggle(page).press("Enter");
+  await expect(page.locator("#relief-error")).toBeFocused();
+});
 
 test("a slow device gets the flat map by default, but keeps a relief map that was asked for", async ({ page, browserName }) => {
   await page.addInitScript(() => {
@@ -273,29 +389,6 @@ test("losing the graphics context shows the flat map until it is restored", asyn
   await usesRelief(page);
 });
 
-test("nothing is drawn while nothing changes", async ({ page, browserName }) => {
-  await page.addInitScript(() => {
-    const { drawElements } = WebGL2RenderingContext.prototype;
-    globalThis.drawCalls = 0;
-    WebGL2RenderingContext.prototype.drawElements = function (...rest) { globalThis.drawCalls += 1; return drawElements.apply(this, rest); };
-  });
-  await open(page, "relief");
-  await needsWebGL2(page, browserName);
-  await usesRelief(page);
-  const settled = async () => {
-    await page.waitForTimeout(300);
-    const calls = await page.evaluate(() => drawCalls);
-    await page.waitForTimeout(700);
-    expect(await page.evaluate(() => drawCalls)).toBe(calls);
-    return calls;
-  };
-  const first = await settled();
-  expect(first).toBeGreaterThan(0);
-  await page.locator('[data-region-label-target="jeonnam"]').click();
-  await expect(page.locator("#region-select")).toHaveValue("jeonnam");
-  expect(await settled()).toBeGreaterThan(first);
-});
-
 test("a map that a shared address leaves hidden on a sideways phone loads its terrain when it is shown", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 844, height: 390 });
   const requests = await open(page, "relief", "/index.html?region=busan");
@@ -314,10 +407,7 @@ test("a region stays lit while the pointer moves from its land onto its name", a
   await usesRelief(page);
   /** Colours across the northern outline of Gangwon with the pointer at a map position. */
   const outline = async (x, y) => {
-    await page.mouse.move(...await page.locator("#national-map").evaluate((svg, [x, y]) => {
-      const point = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM());
-      return [point.x, point.y];
-    }, [x, y]));
+    await pointAt(page, x, y);
     await page.waitForTimeout(150);
     return JSON.stringify(await screenColours(page, Array.from({ length: 30 }, (_, step) => [400, 160 + step])));
   };
@@ -345,4 +435,190 @@ test("the relief map shows Dokdo, its label and the chosen region's light", asyn
     const [r, g, b] = (await above()).map((channel, index) => channel - before[index]);
     return r > 30 && g > 30 && b < g / 2;
   }).toBe(true);
+});
+
+test.describe("movement", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+  /** Changes the preference and waits until the open page has heard of it. */
+  async function prefersLessMotion(page) {
+    const query = await page.evaluateHandle(() => matchMedia("(prefers-reduced-motion: reduce)"));
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect.poll(() => query.evaluate(({ matches }) => matches)).toBe(true);
+  }
+  /** Inland places in the mountains of Gangwon. */
+  const mountains = Array.from({ length: 40 }, (_, step) => [400 + step, 280]);
+
+  test("the first visit introduces the relief map once and then rests", async ({ page, browserName }) => {
+    await watch(page);
+    await open(page, "relief");
+    await needsWebGL2(page, browserName);
+    await usesRelief(page);
+    const frames = await settled(page);
+    const [begin, end, ...more] = await page.evaluate(() => introduction);
+    expect(more).toEqual([]);
+    // Names are away for most of the 15 frames.
+    expect(end - begin).toBeGreaterThan(8);
+    expect(end - begin).toBeLessThan(15);
+    expect(frames).toBeGreaterThanOrEqual(end);
+    await expect(stage(page)).not.toHaveAttribute("data-introduction");
+    await expect(page.locator(".map-labels")).toHaveCSS("opacity", "1");
+
+    await page.reload();
+    await usesRelief(page);
+    await settled(page);
+    expect(await page.evaluate(() => introduction)).toEqual([]);
+  });
+
+  test("anything that a visitor does ends the introduction with the next frame", async ({ page, browserName }) => {
+    for (const type of ["pointerdown", "keydown", "wheel"]) {
+      // Every tab is a first visit.
+      const tab = await page.context().newPage();
+      await watch(tab);
+      await tab.addInitScript((type) => {
+        new MutationObserver((_, observer) => {
+          observer.disconnect();
+          document.body.dispatchEvent(new Event(type, { bubbles: true }));
+        }).observe(document, { subtree: true, attributes: true, attributeFilter: ["data-introduction"] });
+      }, type);
+      await open(tab, "relief");
+      await needsWebGL2(tab, browserName);
+      await usesRelief(tab);
+      await settled(tab);
+      const [begin, end] = await tab.evaluate(() => introduction);
+      expect(end - begin, type).toBe(1);
+      await tab.close();
+    }
+  });
+
+  test("a press on the map ends the introduction without choosing a region", async ({ page, browserName, hasTouch }) => {
+    await watch(page, { hold: true });
+    await open(page, "relief");
+    await needsWebGL2(page, browserName);
+    await expect(stage(page)).toHaveAttribute("data-introduction", "", settling);
+    // The land is elsewhere at this moment, so nobody can mean the region whose click area is here.
+    const press = async () => {
+      const place = await onScreen(page, 430, 260);
+      await (hasTouch ? page.touchscreen.tap(...place) : page.mouse.click(...place));
+    };
+    await press();
+    await expect(stage(page)).not.toHaveAttribute("data-introduction");
+    await expect(page.locator("#region-select")).toHaveValue("");
+    expect(new URL(page.url()).search).toBe("");
+    await press();
+    await expect(page.locator("#region-select")).toHaveValue("gangwon");
+  });
+
+  test("names come back with the flat map when the graphics context is lost during the introduction", async ({ page, browserName }) => {
+    await watch(page, { hold: true });
+    await open(page, "relief");
+    await needsWebGL2(page, browserName);
+    await expect(page.locator(".map-labels")).toHaveCSS("opacity", "0", settling);
+    await page.evaluate(() => document.querySelector(".relief-canvas").getContext("webgl2").getExtension("WEBGL_lose_context").loseContext());
+    await expect(stage(page)).not.toHaveAttribute("data-map-mode");
+    await expect(page.locator(".map-labels")).toHaveCSS("opacity", "1");
+  });
+
+  for (const [name, address, options, prepare] of [
+    ["the address names a region", "/index.html?region=busan", {}, () => {}],
+    ["the visitor prefers less motion", "/index.html", {}, (page) => page.emulateMedia({ reducedMotion: "reduce" })],
+    ["the visitor has already started", "/index.html", { gesture: true }, () => {}],
+    ["the tab is in the background", "/index.html", {}, (page) => page.addInitScript(() => Object.defineProperty(document, "hidden", { value: true }))],
+  ]) {
+    test(`there is no introduction when ${name}`, async ({ page, browserName }) => {
+      await prepare(page);
+      await watch(page, options);
+      await open(page, "relief", address);
+      await needsWebGL2(page, browserName);
+      await usesRelief(page);
+      expect(await settled(page)).toBeGreaterThan(0);
+      expect(await page.evaluate(() => introduction)).toEqual([]);
+    });
+  }
+
+  test("the button lowers and raises the terrain, and light on an outline grows", async ({ page, browserName }) => {
+    await watch(page, { gesture: true });
+    await open(page, "relief");
+    await needsWebGL2(page, browserName);
+    await usesRelief(page);
+    let frames = await settled(page);
+    /** Frames that an action causes until the map rests again. */
+    const drawnBy = async (action) => {
+      const before = frames;
+      await action();
+      frames = await settled(page);
+      return frames - before;
+    };
+    const lower = async () => { await toggle(page).press("Enter"); await usesFlat(page); };
+    const raise = async () => { await toggle(page).press("Enter"); await usesRelief(page); };
+    /** The pointer enters a region without moving, so that the view does not lean. */
+    const enter = (region) => () => page.locator(`.national-region[data-region="${region}"]`).dispatchEvent("pointerover");
+
+    expect(await drawnBy(enter("gangwon"))).toBe(4);
+    expect(await drawnBy(lower)).toBeGreaterThan(3);
+    await expect(page.locator(".relief-canvas")).toBeHidden();
+    expect(await drawnBy(enter("jeonnam")), "a hidden map").toBe(0);
+    expect(await drawnBy(raise)).toBeGreaterThan(5);
+    await expect(page.locator(".relief-canvas")).toBeVisible();
+
+    await prefersLessMotion(page);
+    expect(await drawnBy(enter("gangwon"))).toBe(1);
+    expect(await drawnBy(lower)).toBe(0);
+    expect(await drawnBy(raise)).toBeLessThan(5);
+  });
+
+  test("pressing the button again while the terrain sinks turns it round where it is", async ({ page, browserName }) => {
+    await watch(page, { gesture: true });
+    await open(page, "relief");
+    await needsWebGL2(page, browserName);
+    await usesRelief(page);
+    await settled(page);
+    await page.evaluate(async () => {
+      // How far each frame moves a unit of height up the screen.
+      globalThis.heights = [];
+      const { uniformMatrix4fv } = WebGL2RenderingContext.prototype;
+      WebGL2RenderingContext.prototype.uniformMatrix4fv = function (...rest) { heights.push(rest[2][9]); return uniformMatrix4fv.apply(this, rest); };
+      const button = document.querySelector("#map-view-toggle");
+      button.click();
+      await new Promise(requestAnimationFrame);
+      button.click();
+    });
+    await settled(page);
+    const heights = await page.evaluate(() => globalThis.heights);
+    const full = Math.max(...heights);
+    expect(heights.at(-1)).toBe(full);
+    // A fifth of the time takes the terrain about half the way down. From there it rises again.
+    expect(Math.min(...heights) / full).toBeGreaterThan(0.4);
+    expect(Math.min(...heights) / full).toBeLessThan(0.6);
+  });
+
+  test("mountains lean with the pointer, but not for a visitor who prefers less motion", async ({ page, browserName }) => {
+    await watch(page, { gesture: true });
+    await open(page, "relief");
+    await needsWebGL2(page, browserName);
+    await usesRelief(page);
+    /** The mountains with the pointer over the sea, west or east of the land. */
+    const seen = async (x) => {
+      await pointAt(page, x, 470);
+      await settled(page);
+      return JSON.stringify(await screenColours(page, mountains));
+    };
+    const [west, east] = [await seen(40), await seen(790)];
+    expect(west).not.toBe(east);
+    expect(await seen(40)).toBe(west);
+    // The view does not stay tipped when the pointer leaves while the flat map is shown.
+    await toggle(page).press("Enter");
+    await usesFlat(page);
+    await page.mouse.move(0, 0);
+    await toggle(page).press("Enter");
+    await usesRelief(page);
+    await settled(page);
+    const alone = JSON.stringify(await screenColours(page, mountains));
+    await prefersLessMotion(page);
+    const upright = await seen(790);
+    expect(upright).not.toBe(west);
+    expect(alone).toBe(upright);
+    const frames = await settled(page);
+    expect(await seen(40)).toBe(upright);
+    expect(await settled(page)).toBe(frames);
+  });
 });
