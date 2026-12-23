@@ -23,19 +23,28 @@ export const SHADE = Object.freeze({ low: [0.46, 0.52], high: [0.19, 0.21], from
 /**
  * Column-major matrix from (x, y, height) to clip space, as a plan oblique view: ground level coincides with an SVG
  * that fits `box` into the same stage, and height moves a point straight up the screen.
+ *
+ * A pose departs from that still view. `rise` is the share of the full height, and `lean` tips heights to the side and
+ * further up; neither moves the ground. `swoop`, from 0 to 1, brings the camera down and round, away from the SVG.
  * @param {ViewBox} box @param {number} width @param {number} height
+ * @param {{ rise?: number, lean?: readonly number[], swoop?: number }} [pose]
  */
-export function viewMatrix(box, width, height) {
-  const scale = 2 * Math.min(width / box.width, height / box.height);
+export function viewMatrix(box, width, height, { rise = 1, lean = [0, 0], swoop = 0 } = {}) {
+  const scale = 2 * Math.min(width / box.width, height / box.height) * (1 - 0.12 * swoop);
   const [x, y] = [scale / width, scale / height];
   const [centreX, centreY] = [box.x + box.width / 2, box.y + box.height / 2];
-  // Southern ground and higher ground are closer to the viewer.
-  const depth = 1 / 2000;
+  const [cos, sin] = [Math.cos(0.4 * swoop), Math.sin(0.4 * swoop)];
+  const flatten = 1 - 0.45 * swoop;
+  const taller = (1 + lean[1]) * (1 + 1.2 * swoop);
+  // Southern ground and higher ground are closer to the viewer, and larger once the camera is down.
+  const [depth, near] = [1 / 2000, swoop * 0.4 / box.height];
+  // Position of the centre after the turn, taken off again so that the map turns around it.
+  const [turnedX, turnedY] = [centreX * cos - centreY * sin, centreX * sin + centreY * cos];
   return new Float32Array([
-    x, 0, 0, 0,
-    0, -y, -depth, 0,
-    0, y, -depth, 0,
-    -x * centreX, y * centreY, depth * centreY, 1,
+    x * cos, -y * flatten * sin, -depth * sin, -near * sin,
+    -x * sin, -y * flatten * cos, -depth * cos, -near * cos,
+    x * lean[0] * rise, y * taller * rise, -depth * rise, 0,
+    -x * turnedX, y * flatten * turnedY, depth * turnedY, 1 + near * turnedY,
   ]);
 }
 

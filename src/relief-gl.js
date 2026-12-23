@@ -9,6 +9,8 @@ const UNITS = Object.freeze({ u_height: 0, u_shade: 1, u_paint: 2, u_lines: 3, u
 const SHEET_DETAIL = 2;
 /** Terrain cells per map unit. */
 const MESH_DETAIL = 0.4;
+/** Light that stands on an outline: its height above the ground, in map units, and its strength. */
+const LIGHTS = Object.freeze({ chosen: { height: 24, strength: 1 }, pointed: { height: 6, strength: 0.75 } });
 
 /** Numbers as shader constants. Fewer digits would shift the images across the map. @param {number[]} values */
 const glsl = (...values) => values.map((value) => value.toPrecision(9)).join(", ");
@@ -101,7 +103,9 @@ void main() {
   float grid = max(0., 1. - min(away.x, away.y)) * .16 + max(0., 1. - length(away) / 3.) * .3;
   vec2 stage = gl_FragCoord.xy / u_size;
   vec2 edge = smoothstep(vec2(0.), vec2(.08), min(stage, 1. - stage));
-  float light = min(grid + texture(u_seaLight, on(SEA, v_map)).r, .9) * edge.x * edge.y;
+  // While the camera is down, the far edges of this sea come into view.
+  vec2 near = smoothstep(vec2(-1500., -900.), vec2(-1200., -600.), v_map);
+  float light = min(grid + texture(u_seaLight, on(SEA, v_map)).r, .9) * edge.x * edge.y * near.x * near.y;
   o_colour = vec4(u_cyan, 1.) * light;
 }`;
 
@@ -269,6 +273,7 @@ export function createRelief(gl, { map, height, shade, palette, cyan, lime, ink 
     return [region.id, { drawWall: createWall([...behind, ...front]), behind: behind.length * 6 }];
   }));
   const paint = createSheet();
+  const lightColours = { chosen: rgb(lime), pointed: rgb(ink) };
 
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -288,8 +293,11 @@ export function createRelief(gl, { map, height, shade, palette, cyan, lime, ink 
       fillTexture(UNITS.u_paint, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, paint.canvas));
     },
 
-    /** @param {Float32Array} view matrix from viewMatrix() @param {{ selected?: string | null, hovered?: string | null }} [regions] */
-    draw(view, { selected = null, hovered = null } = {}) {
+    /**
+     * @param {Float32Array} view matrix from viewMatrix()
+     * @param {{ region: string, kind: string, level: number }[]} [lights] kinds from LIGHTS, each at a level from 0 to 1
+     */
+    draw(view, lights = []) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.disable(gl.DEPTH_TEST);
@@ -304,20 +312,18 @@ export function createRelief(gl, { map, height, shade, palette, cyan, lime, ink 
 
       gl.depthMask(false);
       curtain.use(view);
-      /** @param {string | null} id @param {number} rise @param {string} light @param {number} strength */
-      const raise = (id, rise, light, strength) => {
-        const region = curtains.get(id ?? "");
-        if (!region) return;
-        gl.uniform3fv(curtain.uniform("u_light"), rgb(light));
-        gl.uniform1f(curtain.uniform("u_strength"), strength);
-        gl.uniform1f(curtain.uniform("u_rise"), rise);
-        region.drawWall(0, region.behind);
+      for (const { region, kind, level } of lights) {
+        const wall = curtains.get(region);
+        if (!wall || !level) continue;
+        const { height, strength } = LIGHTS[/** @type {keyof typeof LIGHTS} */ (kind)];
+        gl.uniform3fv(curtain.uniform("u_light"), lightColours[/** @type {keyof typeof LIGHTS} */ (kind)]);
+        gl.uniform1f(curtain.uniform("u_strength"), strength * level);
+        gl.uniform1f(curtain.uniform("u_rise"), height * level);
+        wall.drawWall(0, wall.behind);
         // In front of the region a full wall would cover it, so only a low edge of light stands there.
         gl.uniform1f(curtain.uniform("u_rise"), 2.4);
-        region.drawWall(region.behind);
-      };
-      if (hovered !== selected) raise(hovered, 6, ink, 0.75);
-      raise(selected, 24, lime, 1);
+        wall.drawWall(wall.behind);
+      }
       gl.depthMask(true);
     },
 

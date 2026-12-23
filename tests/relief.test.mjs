@@ -6,6 +6,7 @@ import { decodeGray, encodeGray } from "../scripts/gray-png.mjs";
 import { projectPosition } from "../scripts/projection.mjs";
 import { lightness, mapColours, shadeColour } from "../scripts/relief-shading.mjs";
 import { mapMode } from "../src/map-view.js";
+import { LEAN, createMotion, evenly, introduction } from "../src/relief-motion.js";
 import { INLAND, LIFT, RELIEF_AREA, SEA_AREA, landCells, mapEdges, rasterize, seaLight, viewMatrix } from "../src/relief.js";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url));
@@ -65,12 +66,82 @@ test("ground level lands exactly where the SVG map draws it, Dokdo included", ()
   }
 });
 
-test("the highest summit stays within 20px of its click area on a laptop screen", async () => {
+test("the highest summit stays within 20px of its click area on a laptop screen, however the view leans", async () => {
   const { pixels } = decodeGray(await read("assets/national-relief-height.v1.png"));
   const summit = (pixels.reduce((highest, value) => Math.max(highest, value), 0) / 255) ** 2;
   assert.ok(summit > 0.75, "Hallasan should be near the top of the height range");
-  const [width, height] = STAGES[0];
-  assert.ok(summit * LIFT * Math.min(width / VIEW_BOX.width, height / VIEW_BOX.height) < 20);
+  for (const [across, down] of [[0, 0], [1, 1], [-1, 1], [1, -1]]) {
+    const matrix = viewMatrix(VIEW_BOX, ...STAGES[0], { lean: [across * LEAN[0], down * LEAN[1]] });
+    const [ground, top] = [0, summit * LIFT].map((height) => onScreen(matrix, [228, 722, height], STAGES[0]));
+    assert.ok(Math.hypot(top[0] - ground[0], top[1] - ground[1]) < 20, `leaning ${across}, ${down}`);
+  }
+});
+
+test("rising and leaning move heights only, so the ground stays under its names", () => {
+  const [stage] = STAGES;
+  const still = viewMatrix(VIEW_BOX, ...stage);
+  const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  for (const place of [[18, 154.3], [300, 745.7], DOKDO]) {
+    const ground = onScreen(still, [...place, 0], stage);
+    for (const pose of [{ rise: 0 }, { rise: 0.4 }, { lean: LEAN }, { rise: 0.7, lean: LEAN.map((value) => -value) }]) {
+      assert.ok(distance(onScreen(viewMatrix(VIEW_BOX, ...stage, pose), [...place, 0], stage), ground) < 0.01, JSON.stringify(pose));
+    }
+    assert.ok(distance(onScreen(viewMatrix(VIEW_BOX, ...stage, { rise: 0 }), [...place, LIFT], stage), ground) < 0.01, "sunken terrain is flat");
+  }
+});
+
+test("the introduction starts on the flat map, ends on the still view and never loses land from sight", async () => {
+  assert.deepEqual(introduction(0), { rise: 0, swoop: 0 });
+  assert.deepEqual(introduction(1), { rise: 1, swoop: 0 });
+  const poses = Array.from({ length: 41 }, (_, step) => introduction(step / 40));
+  const swoops = poses.map(({ swoop }) => swoop);
+  assert.ok(Math.max(...swoops) > 0.95, "the camera should really come down");
+  // With 1.5 seconds in all, that takes about half a second: a tenth of the time must not be enough.
+  assert.ok(introduction(0.1).swoop < 0.5, "the camera should not drop at once");
+  assert.ok(swoops.every((swoop, step) => step === 0 || Math.abs(swoop - swoops[step - 1]) < 0.15), "the camera should not jump");
+  const { width, pixels } = decodeGray(await read("assets/national-relief-height.v1.png"));
+  const perUnit = width / RELIEF_AREA.width;
+  const land = [
+    ...mapEdges(map.regions).coast.map(({ ax, ay }) => [ax, ay, 0]),
+    ...Array.from(pixels, (value, cell) => [RELIEF_AREA.left + (cell % width) / perUnit, RELIEF_AREA.top + Math.floor(cell / width) / perUnit, (value / 255) ** 2 * LIFT]).filter(([, , height]) => height > 4),
+  ];
+  for (const stage of STAGES) {
+    const lost = poses.filter((pose) => {
+      const matrix = viewMatrix(VIEW_BOX, ...stage, pose);
+      return !land.every((place) => {
+        const [x, y] = onScreen(matrix, place, stage);
+        return x > 0 && x < stage[0] && y > 0 && y < stage[1];
+      });
+    });
+    assert.deepEqual(lost, [], `${stage} stage`);
+  }
+});
+
+test("a movement turns round without a jump, rests at its target and can be cut short", () => {
+  const motion = createMotion();
+  assert.equal(motion.value("rise", 0), 0);
+  assert.equal(motion.move("rise", 1, 1000, 400), true);
+  assert.equal(motion.value("rise", 1000), 0);
+  const [early, later] = [1100, 1200].map((time) => motion.value("rise", time));
+  assert.ok(0 < early && early < later && later < 1);
+  // The same target again changes nothing.
+  assert.equal(motion.move("rise", 1, 1100, 400), false);
+  assert.equal(motion.value("rise", 1200), later);
+  motion.move("rise", 0, 1200, 400);
+  assert.equal(motion.value("rise", 1200), later);
+  assert.deepEqual([1599, 1600].map((time) => motion.moving(time)), [true, false]);
+  assert.equal(motion.value("rise", 1600), 0);
+
+  motion.move("rise", 1, 2000, 400);
+  motion.move("light", 1, 2000, 0);
+  assert.equal(motion.value("light", 2000), 1);
+  assert.equal(motion.moving(2100), true);
+  motion.settle();
+  assert.equal(motion.value("rise", 2100), 1);
+  assert.equal(motion.moving(2100), false);
+
+  motion.move("introduction", 1, 3000, 1000, evenly);
+  assert.deepEqual([3000, 3250, 3500, 4000].map((time) => motion.value("introduction", time)), [0, 0.25, 0.5, 1]);
 });
 
 test("every coast is closed, both Dokdo islets have one and landlocked regions have none", () => {

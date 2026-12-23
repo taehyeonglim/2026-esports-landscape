@@ -163,7 +163,7 @@ input:hover, select:hover { border-color: var(--cyan); }
 #national-map { position: absolute; inset: 0; width: 100%; height: 100%; }
 .relief-canvas { position: absolute; inset: 0; display: none; width: 100%; height: 100%; }
 .map-view-toggle { position: relative; place-self: end; margin: .75rem; min-height: 44px; padding: .3rem .8rem; color: var(--ink); background: #070b12d9; border: 1px solid var(--line); font-size: .8rem; }
-.national-region { fill: var(--map-1); stroke: var(--muted); stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; cursor: pointer; transition: stroke var(--speed-fast), stroke-width var(--speed-fast); }
+.national-region { fill: var(--map-1); stroke: var(--muted); stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; cursor: pointer; transition: stroke var(--speed-fast), stroke-width var(--speed-fast), fill-opacity .3s .2s, stroke-opacity .3s .2s; }
 [data-density="0"] { fill: var(--map-empty); background: var(--map-empty); }
 [data-density="1"] { fill: var(--map-1); background: var(--map-1); }
 [data-density="2"] { fill: var(--map-2); background: var(--map-2); }
@@ -174,14 +174,21 @@ input:hover, select:hover { border-color: var(--cyan); }
 .national-region.is-selected { stroke: var(--lime); stroke-width: 3.5; stroke-dasharray: 6 2; }
 /* The relief map takes over the colours of the regions; their shapes stay for clicks and keyboard focus. */
 @media screen and (forced-colors: none) {
-  [data-map-mode="relief"] .relief-canvas { display: block; }
+  /* The terrain is seen to sink before the flat colours return, but rises at once. */
+  .relief-canvas { display: block; opacity: 0; visibility: hidden; transition: opacity .3s .2s, visibility .3s .2s; }
+  [data-map-mode="relief"] :is(.relief-canvas, .national-region) { transition-delay: 0s; }
+  [data-map-mode="relief"] .relief-canvas { opacity: 1; visibility: visible; }
   /* Its sea has a grid of meridians and parallels, so the decorative one steps aside. */
   .workspace-section:has([data-map-mode="relief"]) { background: radial-gradient(ellipse at 50% 45%, var(--bg-2), var(--bg-0) 72%); }
   [data-map-mode="relief"]::before { content: none; }
   [data-map-mode="relief"] .national-region { fill-opacity: 0; }
   [data-map-mode="relief"] .national-region:not(:focus-visible) { stroke-opacity: 0; }
+  [data-map-mode="relief"][data-introduction] .map-labels { opacity: 0; transition-duration: .1s; }
+  .workspace-section:has([data-map-mode="relief"]) #relief-note { visibility: visible; }
 }
-.map-labels { pointer-events: none; }
+/* It keeps its room beside the flat map, so that the map does not move when the relief takes over. */
+#relief-note { visibility: hidden; }
+.map-labels { pointer-events: none; transition: opacity .3s; }
 .map-label-target rect { pointer-events: all; cursor: pointer; fill: transparent; }
 .map-labels text { fill: var(--ink); font: 500 27px var(--font-map); letter-spacing: -.025em; text-anchor: middle; dominant-baseline: central; stroke: var(--bg-0); stroke-width: 2px; paint-order: stroke; stroke-linejoin: round; }
 .map-labels .map-place-label { fill: var(--muted); text-anchor: end; }
@@ -204,6 +211,8 @@ input:hover, select:hover { border-color: var(--cyan); }
 .region-shortcuts button[aria-pressed="true"] { color: var(--accent-ink); background: var(--lime); border-color: var(--lime); font-weight: 850; }
 .region-shortcuts button[aria-pressed="true"]::before { content: "✓ "; }
 .map-error { margin: 0; padding: .75rem; color: var(--lime); font-size: .8rem; }
+/* In the place of the button that it explains. */
+#relief-error { position: relative; grid-area: 2 / 1; place-self: end; max-width: calc(100% - 8rem); background: var(--bg-0); word-break: keep-all; }
 .map-unavailable { display: flex; flex-direction: column; overflow: auto; }
 .map-unavailable .national-map-stage, .map-unavailable .map-readout { display: none; }
 .map-unavailable .region-picker { position: static; margin: .75rem; }
@@ -354,6 +363,7 @@ input:hover, select:hover { border-color: var(--cyan); }
   /* The map stays clear of the two buttons below it. */
   .explorer-layout[data-pane="map"] .national-map-stage { margin-bottom: 52px; }
   .map-view-toggle { margin: .5rem; font-size: .75rem; }
+  #relief-error { padding: .5rem; font-size: .7rem; }
   .region-picker { top: auto; bottom: .5rem; }
   .region-picker[open] { max-height: calc(100% - 8px); overflow: auto; }
   .region-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -394,7 +404,7 @@ input:hover, select:hover { border-color: var(--cyan); }
   .workspace-identity h1 { max-width: none; }
   .search-toolbar { grid-template-columns: minmax(0, 1fr) 6rem auto; }
   .show-list span { display: none; }
-  .map-note, .map-footer-links time { display: none; }
+  [data-pane="list"] ~ .map-footer .map-note, .map-footer-links time { display: none; }
   .map-footer-links { width: auto; margin-left: auto; }
   .map-legend { width: auto; }
 }
