@@ -557,6 +557,22 @@ test("keyboard map selection and rapid search plus region selection preserve bot
   await expect.poll(() => page.evaluate(() => new URLSearchParams(location.search).get("q"))).toBe("부산");
 });
 
+test("text typed while the public data is still loading becomes the search", async ({ page }) => {
+  let deliver = () => {};
+  const held = new Promise((resolve) => { deliver = resolve; });
+  await page.route(dataUrl, async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/index.html");
+  const [task] = fixture.tasks;
+  await page.locator("#entry-search").fill(task.target_name);
+  deliver();
+  await expect(page.locator(`[data-entry-id="${task.entry_id}"]`)).toBeVisible();
+  await expect(page.locator("#entry-search")).toHaveValue(task.target_name);
+  expect(new URL(page.url()).searchParams.get("q")).toBe(task.target_name);
+});
+
 test("clearing a query cancels a pending search rather than reviving it", async ({ page }) => {
   await page.goto("/index.html?q=부산");
   await expect(page.locator('[data-clear-filter="query"]')).toBeVisible();
