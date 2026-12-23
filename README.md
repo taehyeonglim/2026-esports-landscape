@@ -20,7 +20,7 @@
 | 발견 후보 | 누적 195건 | 자동 수집 및 공식 기관 표적 탐색으로 검토 장부에 등록한 URL |
 | 후보 판정 | 채택 13건 · 중복 97건 · 제외 80건 · 검토 대기 5건 | URL 단위 검토 결과이며 공개 사례 수와 같지 않음 |
 | 최근 자료 보강 | 공식 URL 16건 → 채택 11건 · 보류 5건 | 신규 사례 8건과 기존 사업 2건에 근거 추가 |
-| 최근 운영 배포 | 2026-10-04 | 83개 사례 데이터: Astra 7개 항목 승인·서명과 독립 검증을 통과한 [자동 배포](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/37163915208) |
+| 최근 운영 배포 | 2026-12-23 | 지도에 독도 복원: Astra 7개 항목 승인·서명과 독립 검증을 통과한 [자동 배포](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51335430846) |
 | 운영 상태 재검토 | 보존 자료 243개 전체 | 사례 집계 83건도 현재 운영을 독립 검증한 것은 아님 |
 
 ### 자료 반영일의 의미
@@ -128,6 +128,7 @@ data/additions.v1.json.updated_at
 ### 전국 지역 선택 지도
 
 - 전국 지도 또는 17개 지역 버튼에서 지역 필터 선택
+- 실제 고도 자료로 그린 [입체 지도](docs/relief-map.md)와 평면 지도를 버튼으로 전환; 산 높이는 지형, 색은 공개자료 건수이며 입체를 쓸 수 없는 기기에는 평면 지도 표시
 - 현재 검색 조건에 맞는 선택 지역의 공개자료 건수와 주요 카테고리를 표시
 - 지도 자산이 실패해도 지역 버튼, 검색, 상세 기능은 계속 사용
 
@@ -179,13 +180,15 @@ flowchart LR
 ```text
 .
 ├── index.html                 # 편집형 지형도 및 데이터 탐색 화면
-├── assets/                    # 홈 편집 비주얼
+├── assets/                    # 화면 그림과 입체 지도의 지형 그림
 ├── research/                  # 연구 방법과 데이터 한계 페이지
 ├── src/                       # 웹 모듈 및 Python 운영 패키지
 │   ├── app.js                 # 웹 애플리케이션 진입점
 │   ├── matrix.js              # 전국 비교 매트릭스
 │   ├── search.js              # 검색·필터 로직
 │   ├── landscape.js           # 전국 지도와 지역별 공개자료 모델
+│   ├── map-view.js            # 입체·평면 지도 전환
+│   ├── relief-gl.js           # 입체 지도 그리기(WebGL2)
 │   └── esports_data/          # 수집·검토·검증·출판 Python 패키지
 ├── styles/                    # 디자인 토큰, 화면 CSS, 로컬 폰트
 ├── data/                      # v3 공개 데이터와 데이터 매핑
@@ -262,7 +265,8 @@ python3 -m http.server 4177 --directory dist
 | `npm run typecheck` | 브라우저 모듈의 타입 검사(파일은 만들지 않음) |
 | `npm test` | JavaScript 단위 테스트 실행 |
 | `npm run test:e2e` | 빌드 및 정적 계약 E2E 테스트 실행 |
-| `npm run check:budgets` | 빌드된 첫 화면과 릴리스 심사 자료의 용량 상한 검사 |
+| `npm run check:budgets` | 빌드된 첫 화면, 입체 지도, 릴리스 심사 자료의 용량 상한 검사 |
+| `npm run relief:build -- <타일>` | NOAA 고도 타일로 [입체 지도의 지형 그림](docs/relief-map.md) 재생성 |
 | `npm run test:browser` | 데스크톱·모바일 Playwright 테스트 실행 |
 | `npm run discovery:bootstrap` | 현재 공개 출처를 기존 확인 자료로 등록 |
 | `npm run discovery:run` | 신규 출처 후보 수집 및 중복 제거 실행 |
@@ -422,6 +426,7 @@ PYTHONPATH=src python3 -m esports_data.review_discovery \
 - [`adr/0001-storage-publication.md`](adr/0001-storage-publication.md): 비공개 SQLite와 공개 불변 투영 결정
 - [`adr/0002-minor-data.md`](adr/0002-minor-data.md): 미성년자 데이터 처리 결정
 - [`adr/0003-identity-lineage.md`](adr/0003-identity-lineage.md): 신원 및 계보 결정
+- [`adr/0004-relief-map.md`](adr/0004-relief-map.md): 실제 지형으로 그린 입체 지도 결정
 
 ## GitHub Actions
 
@@ -454,7 +459,7 @@ PYTHONPATH=src python3 -m esports_data.review_discovery \
 - 주간 자동 수집은 현재 공식 사건보다 검색 RSS의 기사 URL을 더 잘 발견하므로, PR 후보 수가 실제 신규 사례 수를 과장할 수 있습니다.
 - 발견 후보가 언론 보도만 제공하고 책임 기관의 공식 원문과 연결되지 않으면 신규 사례로 공개하지 않습니다.
 - 좌표 일부는 기존 데이터의 행정구역 중심점과 결정적 jitter를 사용한 근사값이며 실제 행사장 또는 기관의 정확한 위치가 아닐 수 있습니다.
-- 지도는 비교와 탐색을 위한 참고 자료이며 법적·측량 목적에 사용할 수 없습니다.
+- 지도는 비교와 탐색을 위한 참고 자료이며 법적·측량·항해 목적에 사용할 수 없습니다.
 - 저장소 루트에는 전체 프로젝트 라이선스 파일이 없습니다. 포함된 폰트의 라이선스는 `styles/fonts/`에서 별도로 확인해야 합니다.
 
 ## 문서 안내

@@ -185,6 +185,44 @@ for (const [name, prepare] of [
   });
 }
 
+test("a slow device gets the flat map by default, but keeps a relief map that was asked for", async ({ page, browserName }) => {
+  await page.addInitScript(() => {
+    // Let a software renderer pass, then make every frame slow.
+    const { getContext } = HTMLCanvasElement.prototype;
+    HTMLCanvasElement.prototype.getContext = function (type, options) { return getContext.call(this, type, { ...options, failIfMajorPerformanceCaveat: false }); };
+    const { drawElements } = WebGL2RenderingContext.prototype;
+    WebGL2RenderingContext.prototype.drawElements = function (...rest) {
+      for (const end = performance.now() + 15; performance.now() < end;);
+      return drawElements.apply(this, rest);
+    };
+  });
+  await open(page);
+  await needsWebGL2(page, browserName);
+  await expect(toggle(page)).toHaveText("입체 지도로 보기");
+  await expect(stage(page)).not.toHaveAttribute("data-map-mode");
+  await expect(page.locator("#relief-error")).toBeHidden();
+  await toggle(page).click();
+  await usesRelief(page);
+  await page.locator('[data-region-label-target="busan"]').click();
+  await page.waitForTimeout(300);
+  await usesRelief(page);
+});
+
+test("forced colours always show the flat map", async ({ page, browserName }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  const requests = await open(page, "relief");
+  await needsWebGL2(page, browserName);
+  test.skip(!await page.evaluate(() => matchMedia("(forced-colors: active)").matches), "forced colours cannot be emulated here");
+  await page.waitForLoadState("networkidle");
+  await expect(stage(page)).not.toHaveAttribute("data-map-mode");
+  await expect(toggle(page)).toBeHidden();
+  expect(requests.filter((path) => /relief-gl|national-relief/.test(path))).toEqual([]);
+  await page.emulateMedia({ forcedColors: "none" });
+  await usesRelief(page);
+  await page.emulateMedia({ forcedColors: "active" });
+  await expect(stage(page)).not.toHaveAttribute("data-map-mode");
+});
+
 test("losing the graphics context shows the flat map until it is restored", async ({ page, browserName }) => {
   await open(page, "relief");
   await needsWebGL2(page, browserName);
