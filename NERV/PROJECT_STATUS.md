@@ -1,8 +1,8 @@
 # Project status
 
 - Last updated: **2026-12-23 KST**; maintainer handoff: **Claude Code**.
-- Canonical branch: **main**. Latest deployed public implementation: **ffcc3d2250d40420752bdc6cf097c6fda4c4d1fb** from [PR #39](https://github.com/taehyeonglim/2026-esports-landscape/pull/39). Data remains the owner-approved October refresh from PR #26.
-- **In progress (owner-approved 2026-12-23): real-time relief map and development foundation**, delivered as five small pull requests: (1) type and size checks, (2) development-tool updates, (3) restore Dokdo on the national map, (4) WebGL2 relief map over the existing SVG, (5) motion. Data, filters, URLs, archival geometry and the release gates stay as they are. The first three are live. The fourth is merged as `976c793`; its release review could not start because the input was too long, and this change shortens it. Each entry in the log records what has shipped.
+- Canonical branch: **main**. Latest deployed public implementation: **f53ab9c59fb590ab776e2505104a0146a950a0f2** from [PR #41](https://github.com/taehyeonglim/2026-esports-landscape/pull/41). Data remains the owner-approved October refresh from PR #26.
+- **In progress (owner-approved 2026-12-23): real-time relief map and development foundation**, delivered as five small pull requests: (1) type and size checks, (2) development-tool updates, (3) restore Dokdo on the national map, (4) WebGL2 relief map over the existing SVG, (5) motion. Data, filters, URLs, archival geometry and the release gates stay as they are. The first four are live. This change corrects the relief map's light in Safari; the fifth follows. Each entry in the log records what has shipped.
 
 ## Product and data
 
@@ -33,9 +33,9 @@
 
 ## Verified release and delivery
 
-- [PR #39](https://github.com/taehyeonglim/2026-esports-landscape/pull/39) (Dokdo on the national map) is merged and was deployed from **ffcc3d2** on 2026-12-23 KST, after [PR #37](https://github.com/taehyeonglim/2026-esports-landscape/pull/37) (type and size checks) and [PR #38](https://github.com/taehyeonglim/2026-esports-landscape/pull/38) (tool updates) earlier that day.
-- Genuine exact-source Astra review of **ffcc3d2**: **approved, 7/7 checks, no blockers**. This is release assessment, not factual certification or human usability approval. [Push CI 51333931406](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51333931406) and [signed run 51335430846](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51335430846) succeeded; the coordinator recorded `deployed`.
-- Live release: `b50acd7b59f636f4a88bc2e7a32e8dd23ea22c923f8e960e20386ec78f44d450` (**63 assets**). Live readback: **30 files** (both pages, all scripts, main styles, public data, national geometry and images) match the manifest and the merged commit; Dokdo is on the map, and region selection, list, detail and browser back work without console errors.
+- [PR #40](https://github.com/taehyeonglim/2026-esports-landscape/pull/40) (relief map) and [PR #41](https://github.com/taehyeonglim/2026-esports-landscape/pull/41) (shorter review input) are merged and were deployed together from **f53ab9c** on 2026-12-23 KST, after [PR #37](https://github.com/taehyeonglim/2026-esports-landscape/pull/37) (type and size checks), [PR #38](https://github.com/taehyeonglim/2026-esports-landscape/pull/38) (tool updates) and [PR #39](https://github.com/taehyeonglim/2026-esports-landscape/pull/39) (Dokdo) earlier that day.
+- Genuine exact-source Astra review of **f53ab9c**: **approved, 7/7 checks, no blockers**. This is release assessment, not factual certification or human usability approval. [Push CI 51352017219](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51352017219) and [signed run 51354314208](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51354314208) succeeded; the coordinator recorded `deployed`.
+- Live release: `06ef315be3a6da724306255e3e6e0891a5dbda41198e2304d493611d6badb1e8` (**65 assets**). Live readback: **32 files** (both pages, all scripts, main styles, public data, national geometry and images) match the manifest and the merged commit; on both maps, region selection, list, detail and browser back work without console errors.
 - The social thumbnail and its share metadata remain as delivered in [PR #35](https://github.com/taehyeonglim/2026-esports-landscape/pull/35); previews by each platform are not independently certified.
 - Earlier deliveries, including the one genuine rejection and its fix, are recorded in [the handoff log](HANDOFF_LOG.md); no gate was bypassed.
 

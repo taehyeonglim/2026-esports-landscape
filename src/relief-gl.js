@@ -154,12 +154,12 @@ export function createRelief(gl, { map, height, shade, palette, cyan, lime, ink 
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   };
-  /** A 2D canvas over RELIEF_AREA that takes map units. @param {boolean} alpha */
-  const createSheet = (alpha) => {
+  /** A transparent 2D canvas over RELIEF_AREA that takes map units. */
+  const createSheet = () => {
     const sheet = document.createElement("canvas");
     sheet.width = RELIEF_AREA.width * SHEET_DETAIL;
     sheet.height = RELIEF_AREA.height * SHEET_DETAIL;
-    const context = /** @type {CanvasRenderingContext2D} */ (sheet.getContext("2d", { alpha }));
+    const context = /** @type {CanvasRenderingContext2D} */ (sheet.getContext("2d"));
     context.scale(SHEET_DETAIL, SHEET_DETAIL);
     context.translate(-RELIEF_AREA.left, -RELIEF_AREA.top);
     context.lineJoin = "round";
@@ -235,7 +235,9 @@ export function createRelief(gl, { map, height, shade, palette, cyan, lime, ink 
   const glow = seaLight(map.regions);
   fillTexture(UNITS.u_seaLight, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, glow.columns, glow.rows, 0, gl.RED, gl.UNSIGNED_BYTE, glow.light), false);
   fillTexture(UNITS.u_lines, () => {
-    const lines = createSheet(false);
+    const lines = createSheet();
+    // On an opaque ground faint light arrives faint in every browser. WebKit ignores a request for a canvas without alpha.
+    lines.fillRect(RELIEF_AREA.left, RELIEF_AREA.top, RELIEF_AREA.width, RELIEF_AREA.height);
     lines.globalCompositeOperation = "lighter";
     /** @param {MapEdge[]} edges @param {string} channel @param {number[][]} strokes width and strength */
     const trace = (edges, channel, strokes) => {
@@ -266,7 +268,7 @@ export function createRelief(gl, { map, height, shade, palette, cyan, lime, ink 
     const [behind, front] = [true, false].map((west) => outlineEdges(region).filter(({ ax, bx }) => bx < ax === west));
     return [region.id, { drawWall: createWall([...behind, ...front]), behind: behind.length * 6 }];
   }));
-  const paint = createSheet(true);
+  const paint = createSheet();
 
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);

@@ -48,11 +48,13 @@ async function screenColours(page, places) {
     await image.decode();
     const context = Object.assign(document.createElement("canvas"), { width: image.width, height: image.height }).getContext("2d");
     context.drawImage(image, 0, 0);
-    const svg = document.querySelector("#national-map");
+    const { data } = context.getImageData(0, 0, image.width, image.height);
+    const toScreen = document.querySelector("#national-map").getScreenCTM();
     const frame = document.querySelector(".national-map-stage").getBoundingClientRect();
     return places.map(([x, y]) => {
-      const point = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM());
-      return [...context.getImageData(Math.round((point.x - frame.left) / frame.width * image.width), Math.round((point.y - frame.top) / frame.height * image.height), 1, 1).data.slice(0, 3)];
+      const point = new DOMPoint(x, y).matrixTransform(toScreen);
+      const [column, row] = [Math.round((point.x - frame.left) / frame.width * image.width), Math.round((point.y - frame.top) / frame.height * image.height)];
+      return [...data.subarray((row * image.width + column) * 4).subarray(0, 3)];
     });
   }, { picture, places });
 }
@@ -115,6 +117,31 @@ test("the drawn terrain has exactly the colours that the shading rule allows", a
     });
     expect(Math.max(...differences), `count step ${density}`).toBeLessThan(3);
   }
+});
+
+test("light along outlines makes no region look brighter than on the flat map", async ({ page, browserName }) => {
+  await open(page, "flat");
+  await needsWebGL2(page, browserName);
+  await usesFlat(page);
+  // Right up to the outlines, unlike the test above. A region that looks brighter seems to have more documents.
+  const places = Array.from(rasterize(map.regions, 1), (id, cell) => ({ id, cell })).filter(({ id, cell }) => id && cell % 2 === 0);
+  const regionLightness = async () => {
+    const seen = await screenColours(page, places.map(({ cell }) => [RELIEF_AREA.left + cell % RELIEF_AREA.width + 0.5, RELIEF_AREA.top + Math.floor(cell / RELIEF_AREA.width) + 0.5]));
+    const sums = map.regions.map(() => ({ light: 0, places: 0 }));
+    for (const [index, colour] of seen.entries()) {
+      const sum = sums[places[index].id - 1];
+      sum.light += lightness(colour.map((channel) => channel / 255));
+      sum.places += 1;
+    }
+    return sums.map(({ light, places }) => light / places);
+  };
+  const flat = await regionLightness();
+  await toggle(page).click();
+  await usesRelief(page);
+  const relief = await regionLightness();
+  const brighter = map.regions.map(({ id }, index) => ({ id, by: Math.round(relief[index] - flat[index]) }));
+  // Two steps of the count scale are at least 10 apart. Darker is fine: on a phone the flat map's own outlines fill much of a small region.
+  expect(brighter.filter(({ by }) => by >= 10)).toEqual([]);
 });
 
 test("without a stored choice every browser shows one complete map, relief or flat", async ({ page }) => {
