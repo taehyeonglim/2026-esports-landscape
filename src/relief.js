@@ -43,7 +43,8 @@ export function viewMatrix(box, width, height) {
 export function outlineEdges({ id, path }) {
   return path.split("M").filter(Boolean).flatMap((ring) => {
     const points = ring.replace("Z", "").split("L").map((point) => point.split(",").map(Number));
-    return points.slice(1).map(([bx, by], index) => ({ region: id, ax: points[index][0], ay: points[index][1], bx, by }));
+    const area = Math.abs(points.slice(1).reduce((sum, [bx, by], index) => sum + points[index][0] * by - bx * points[index][1], 0)) / 2;
+    return points.slice(1).map(([bx, by], index) => ({ region: id, ax: points[index][0], ay: points[index][1], bx, by, area }));
   });
 }
 
@@ -133,5 +134,5 @@ export function seaLight(regions) {
   const columns = SEA_AREA.width * perUnit;
   const near = soften(Float32Array.from(landCells(regions, perUnit, SEA_AREA)), columns, 1);
   const wide = soften(near, columns, 4);
-  return { columns, rows: SEA_AREA.height * perUnit, light: Uint8Array.from(near, (value, cell) => 255 * (0.6 * value + 0.4 * wide[cell])) };
+  return { columns, rows: SEA_AREA.height * perUnit, light: Uint8Array.from(near, (value, cell) => 255 * (0.5 * value + 0.4 * wide[cell])) };
 }

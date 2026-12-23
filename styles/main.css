@@ -157,11 +157,12 @@ input:hover, select:hover { border-color: var(--cyan); }
 .map-frame-actions { display: flex; gap: .4rem; }
 .explorer-layout[data-pane="list"] .show-list { display: none; }
 .map-frame-heading button { padding: .3rem .65rem; color: var(--ink); background: var(--bg-1); border: 1px solid var(--line); font-size: .8rem; }
+.national-map-stage, .map-view-toggle { grid-area: 2 / 1; }
 .national-map-stage { position: relative; isolation: isolate; min-height: 0; overflow: hidden; }
 .national-map-stage::before { content: ""; position: absolute; z-index: -1; top: 5%; bottom: 5%; left: 50%; transform: translateX(-50%); aspect-ratio: 1; border: 1px solid #42d9f320; border-radius: 50%; pointer-events: none; }
 #national-map { position: absolute; inset: 0; width: 100%; height: 100%; }
 .relief-canvas { position: absolute; inset: 0; display: none; width: 100%; height: 100%; }
-.map-view-toggle { position: absolute; right: .75rem; bottom: .75rem; min-height: 44px; padding: .3rem .8rem; color: var(--ink); background: #070b12d9; border: 1px solid var(--line); font-size: .8rem; }
+.map-view-toggle { position: relative; place-self: end; margin: .75rem; min-height: 44px; padding: .3rem .8rem; color: var(--ink); background: #070b12d9; border: 1px solid var(--line); font-size: .8rem; }
 .national-region { fill: var(--map-1); stroke: var(--muted); stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; cursor: pointer; transition: stroke var(--speed-fast), stroke-width var(--speed-fast); }
 [data-density="0"] { fill: var(--map-empty); background: var(--map-empty); }
 [data-density="1"] { fill: var(--map-1); background: var(--map-1); }
@@ -174,6 +175,8 @@ input:hover, select:hover { border-color: var(--cyan); }
 /* The relief map takes over the colours of the regions; their shapes stay for clicks and keyboard focus. */
 @media screen and (forced-colors: none) {
   [data-map-mode="relief"] .relief-canvas { display: block; }
+  /* Its sea has a grid of meridians and parallels, so the decorative one steps aside. */
+  .workspace-section:has([data-map-mode="relief"]) { background: radial-gradient(ellipse at 50% 45%, var(--bg-2), var(--bg-0) 72%); }
   [data-map-mode="relief"]::before { content: none; }
   [data-map-mode="relief"] .national-region { fill-opacity: 0; }
   [data-map-mode="relief"] .national-region:not(:focus-visible) { stroke-opacity: 0; }
@@ -192,7 +195,7 @@ input:hover, select:hover { border-color: var(--cyan); }
 .map-readout > span { color: var(--lime); font-size: .65rem; }
 .map-readout strong { font-size: .85rem; }
 .map-readout p { margin: 0; color: var(--muted); font-size: .75rem; }
-.region-picker { position: absolute; z-index: 4; top: 58px; left: .75rem; max-width: calc(100% - 1.5rem); }
+.region-picker { position: absolute; z-index: 4; top: 54px; left: .5rem; max-width: calc(100% - 1rem); }
 .region-picker summary { display: flex; align-items: center; width: fit-content; min-height: 44px; padding: .4rem .65rem; color: var(--muted); background: var(--bg-0); border: 1px solid var(--line); cursor: pointer; font-size: .75rem; }
 .region-picker[open] { background: var(--bg-1); border: 1px solid var(--line-strong); }
 .region-shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; padding: .75rem; max-height: 40svh; overflow: auto; }
@@ -210,6 +213,7 @@ input:hover, select:hover { border-color: var(--cyan); }
 .map-legend i { width: .8rem; height: .8rem; border: 1px solid var(--line-strong); }
 .map-note { flex: 1; margin: 0; color: var(--muted); font-size: .7rem; }
 .map-note a, .map-footer a, .snapshot-trust a { color: var(--cyan); text-underline-offset: 3px; }
+.map-note a { white-space: nowrap; }
 .map-footer-links { display: flex; align-items: center; gap: 1rem; font-size: .7rem; color: var(--muted); }
 .map-footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .comparison-basis { margin: .3rem 0 0; color: var(--muted); font-size: .8rem; }
@@ -300,7 +304,7 @@ input:hover, select:hover { border-color: var(--cyan); }
   .explorer-layout[data-pane="list"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, calc((100svh - var(--shell-height)) / 2)); gap: 8px; }
   .explorer-layout[data-panel="expanded"] { grid-template-rows: minmax(0, 1fr); }
   .explorer-layout[data-panel="expanded"] .map-context { display: none; }
-  .explorer-layout[data-pane="list"] .map-readout, .explorer-layout[data-pane="list"] .region-picker:not([open]) { display: none; }
+  .explorer-layout[data-pane="list"] :is(.map-readout, .map-view-toggle, .region-picker:not([open])) { display: none; }
   .results-surface { border-top: 2px solid var(--cyan); }
   #browse-view:has(.explorer-layout[data-pane="list"]) .map-footer { display: none; }
   #browse-view:has(.explorer-layout[data-pane="list"]) { padding-bottom: 8px; }
@@ -347,7 +351,10 @@ input:hover, select:hover { border-color: var(--cyan); }
   .map-frame-heading h2 { font-size: .78rem; }
   .map-frame-heading button { font-size: .75rem; }
   .map-readout { display: none; }
-  .region-picker { top: auto; bottom: .5rem; left: .5rem; }
+  /* The map stays clear of the two buttons below it. */
+  .explorer-layout[data-pane="map"] .national-map-stage { margin-bottom: 52px; }
+  .map-view-toggle { margin: .5rem; font-size: .75rem; }
+  .region-picker { top: auto; bottom: .5rem; }
   .region-picker[open] { max-height: calc(100% - 8px); overflow: auto; }
   .region-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .map-footer { gap: .15rem .5rem; padding-bottom: 4px; }
@@ -381,6 +388,8 @@ input:hover, select:hover { border-color: var(--cyan); }
 }
 @media (max-height: 540px) and (max-width: 1023px) {
   .workspace-section { min-height: 280px; }
+  /* A sideways phone scrolls to a map of a usable size. */
+  .workspace-section:has([data-pane="map"]) { min-height: 540px; }
   .workspace-identity h1 em { display: inline; }
   .workspace-identity h1 { max-width: none; }
   .search-toolbar { grid-template-columns: minmax(0, 1fr) 6rem auto; }

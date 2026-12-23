@@ -1,14 +1,22 @@
 {
   "schema_version": 1,
-  "measurement": "First-view bytes of each built page. Text files count gzipped; fonts and images count as stored. Review evidence counts the bundle that automation/astra-release.py sends, which stops at 1800000 bytes.",
+  "measurement": "First-view bytes of each built page, then the scripts and images that its code loads later. Text files count gzipped; fonts and images count as stored. Review evidence counts the bundle that automation/astra-release.py sends, which stops at 1800000 bytes.",
   "pages": {
     "index.html": {
       "data": ["data/site.v3.json", "data/national-map.v1.json"],
-      "max_bytes": { "document": 4500, "scripts": 34000, "styles": 9900, "fonts": 600000, "images": 28000, "data": 114000 }
+      "later_images": ["assets/national-relief-height.v1.png", "assets/national-relief-shade.v1.png"],
+      "max_bytes": {
+        "document": 4500, "scripts": 34000, "styles": 9900, "fonts": 600000, "images": 28000, "data": 114000,
+        "later_scripts": 15000, "later_images": 250000
+      }
     },
     "research/index.html": {
       "data": ["data/site.v3.json"],
-      "max_bytes": { "document": 3000, "scripts": 7600, "styles": 4600, "fonts": 600000, "images": 28000, "data": 80000 }
+      "later_images": [],
+      "max_bytes": {
+        "document": 3000, "scripts": 7600, "styles": 4600, "fonts": 600000, "images": 28000, "data": 80000,
+        "later_scripts": 0, "later_images": 0
+      }
     }
   },
   "review_evidence": {

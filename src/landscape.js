@@ -101,9 +101,9 @@ export function renderNationalMap(svg, asset, model, { onSelect, onPreview } = {
   // the text to the existing administrative shape; all regions have button alternatives.
   /** @type {Record<string, number[]>} */
   const anchors = { seoul: [155, 230], incheon: [100, 300], sejong: [130, 365], daejeon: [160, 415], gwangju: [120, 535], daegu: [580, 435], ulsan: [630, 515], busan: [575, 590] };
-  // Gyeonggi's outline is centred on Seoul and Gyeongbuk's reaches Dokdo, so their labels have a place of their own.
+  // The middle of these regions is Seoul, a neighbour's label, Gwangju and an island that a label would cover.
   /** @type {Record<string, number[]>} */
-  const inland = { gyeonggi: [324.45, 300.6], gyeongbuk: [484, 394] };
+  const placed = { gyeonggi: [324, 300], gyeongbuk: [484, 394], jeonnam: [270, 577], jeju: [345, 715] };
   /** @type {ReturnType<typeof pathBounds>[]} */
   const boxes = [];
   const labels = svgElement("g");
@@ -111,13 +111,17 @@ export function renderNationalMap(svg, asset, model, { onSelect, onPreview } = {
   labels.classList.add("map-labels");
   for (const shape of asset.regions) {
     const region = /** @type {RegionSummary} */ (model.byId.get(shape.id));
-    const box = pathBounds(shape.path);
-    boxes.push(box);
-    const center = [(box.left + box.right) / 2, (box.top + box.bottom) / 2];
-    const [x, y] = anchors[region.id] || inland[region.id] || center;
+    boxes.push(pathBounds(shape.path));
+    // Small islands do not pull a label or a leader line out to sea.
+    const mainland = shape.path.split("M").filter(Boolean).map(pathBounds)
+      .reduce((largest, ring) => (ring.right - ring.left) * (ring.bottom - ring.top) > (largest.right - largest.left) * (largest.bottom - largest.top) ? ring : largest);
+    const center = [(mainland.left + mainland.right) / 2, (mainland.top + mainland.bottom) / 2];
+    const [x, y] = anchors[region.id] || placed[region.id] || center;
     if (anchors[region.id]) {
       const line = svgElement("line");
-      ["x1", "y1", "x2", "y2"].forEach((key, i) => line.setAttribute(key, String([...center, x, y][i])));
+      // It ends beside the text, not under the count.
+      const end = x + (x < center[0] ? 54 : -54);
+      ["x1", "y1", "x2", "y2"].forEach((key, i) => line.setAttribute(key, String([...center, end, y][i])));
       labels.append(line);
     }
     boxes.push({ left: x - 75, right: x + 75, top: y - 30, bottom: y + 30 });

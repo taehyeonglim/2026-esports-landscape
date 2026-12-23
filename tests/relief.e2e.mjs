@@ -5,6 +5,9 @@ import { decodeGray } from "../scripts/gray-png.mjs";
 import { lightness, mapColours, shadeColour } from "../scripts/relief-shading.mjs";
 import { RELIEF_AREA, mapEdges, rasterize } from "../src/relief.js";
 
+// These tests set the stored choice themselves.
+test.use({ storageState: { cookies: [], origins: [] } });
+
 /** Every map file that only the relief map needs. */
 const RELIEF_FILES = ["src/relief-gl.js", "src/relief.js", "assets/national-relief-height.v1.png", "assets/national-relief-shade.v1.png"];
 const stage = (page) => page.locator(".national-map-stage");
@@ -114,9 +117,12 @@ test("without a stored choice every browser shows one complete map, relief or fl
   await expect(toggle(page)).toHaveText(relief ? "평면 지도로 보기" : "입체 지도로 보기");
   await expect(page.locator("#relief-note")).toBeVisible({ visible: relief && await page.locator(".map-note").isVisible() });
   // Busan is the only region in the brightest step; Gangwon is in the darkest one with cases.
-  const [busan, gangwon, sea] = (await screenColours(page, [[506, 518], [400, 250], [640, 330]])).map((colour) => lightness(colour.map((channel) => channel / 255)));
+  const around = (x, y) => [-12, -4, 4, 12].flatMap((dy) => [-12, -4, 4, 12].map((dx) => [x + dx, y + dy]));
+  const seen = (await screenColours(page, [[506, 518], ...around(430, 260), ...around(640, 330)])).map((colour) => lightness(colour.map((channel) => channel / 255)));
+  const mean = (values) => values.reduce((sum, value) => sum + value, 0) / values.length;
+  const [busan, gangwon, sea] = [seen[0], mean(seen.slice(1, 17)), mean(seen.slice(17))];
   expect(busan).toBeGreaterThan(gangwon + 20);
-  expect(gangwon).toBeGreaterThan(sea + 2);
+  expect(gangwon).toBeGreaterThan(sea + 6);
 });
 
 test("the flat map comes first and relief files are requested only when they are wanted", async ({ page, browserName }) => {
@@ -145,7 +151,7 @@ test("the button switches between the two maps and remembers the choice outside 
   });
   const before = await styles();
   expect(before.fillOpacity).toBe("1");
-  await toggle(page).click();
+  await toggle(page).press("Enter");
   await usesRelief(page);
   await expect(toggle(page)).toHaveText("평면 지도로 보기");
   await expect(toggle(page)).toBeFocused();
@@ -216,16 +222,34 @@ test("nothing is drawn while nothing changes", async ({ page, browserName }) => 
   expect(await settled()).toBeGreaterThan(first);
 });
 
-test("a map hidden by a shared case address loads its terrain when it is first shown", async ({ page, browserName }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  const requests = await open(page, "relief", "/index.html?entry=busan-016");
+test("a map that a shared address leaves hidden on a sideways phone loads its terrain when it is shown", async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  const requests = await open(page, "relief", "/index.html?region=busan");
   await needsWebGL2(page, browserName);
-  await expect(page.locator("#detail-panel")).toBeVisible();
-  const visible = await stage(page).isVisible();
-  expect(requests.includes("assets/national-relief-shade.v1.png")).toBe(visible);
-  await page.locator("#detail-back").click();
+  await expect(stage(page)).toBeHidden();
+  await page.waitForLoadState("networkidle");
+  expect(requests).toContain("src/map-view.js");
+  expect(requests.filter((path) => /relief-gl|national-relief/.test(path))).toEqual([]);
   await page.locator("#show-map").click();
   await usesRelief(page);
+});
+
+test("a region stays lit while the pointer moves from its land onto its name", async ({ page, browserName }) => {
+  await open(page, "relief");
+  await needsWebGL2(page, browserName);
+  await usesRelief(page);
+  /** Colours across the northern outline of Gangwon with the pointer at a map position. */
+  const outline = async (x, y) => {
+    await page.mouse.move(...await page.locator("#national-map").evaluate((svg, [x, y]) => {
+      const point = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM());
+      return [point.x, point.y];
+    }, [x, y]));
+    await page.waitForTimeout(150);
+    return JSON.stringify(await screenColours(page, Array.from({ length: 30 }, (_, step) => [400, 160 + step])));
+  };
+  const [away, land, name] = [await outline(700, 600), await outline(440, 290), await outline(410, 240)];
+  expect(land).not.toBe(away);
+  expect(name).toBe(land);
 });
 
 test("the relief map shows Dokdo, its label and the chosen region's light", async ({ page, browserName }) => {

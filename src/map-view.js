@@ -108,7 +108,7 @@ export function createMapView(svg, map) {
     if (!gl?.isContextLost()) console.warn("Relief map unavailable:", error);
   }
 
-  /** @param {NonNullable<typeof relief>} relief */
+  /** @param {ReturnType<typeof import("./relief-gl.js").createRelief>} relief */
   function draw(relief) {
     const [width, height] = [stage.clientWidth, stage.clientHeight];
     const pixels = Math.min(devicePixelRatio, sharpness);
@@ -157,7 +157,11 @@ export function createMapView(svg, map) {
     hovered = region;
     requestDraw();
   };
-  svg.addEventListener("pointerover", ({ target }) => hover(/** @type {Element} */ (target).closest("[data-region]")?.getAttribute("data-region") ?? null));
+  svg.addEventListener("pointerover", ({ target }) => {
+    // Names lie over their regions and stand for them.
+    const place = /** @type {SVGElement | null} */ (/** @type {Element} */ (target).closest(".national-region, .map-label-target"));
+    hover(place?.dataset.region ?? place?.dataset.regionLabelTarget ?? place?.dataset.placeRegion ?? null);
+  });
   svg.addEventListener("pointerleave", () => hover(null));
   canvas.addEventListener("webglcontextlost", (event) => {
     // Without this the browser never restores the context.

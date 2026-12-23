@@ -52,8 +52,9 @@ void main() {
   o_colour = vec4(min(colour, 1.), 1.) * land;
 }`;
 
-// A wall follows an outline. Cliffs reach down to the water; a curtain of light rises u_rise above the ground.
-const WALL_VERTEX = `${GROUND}layout(location = 0) in vec3 a_wall;
+// A wall follows an outline: cliffs reach down to the water, and a curtain of light rises u_rise above the ground.
+// Each corner has a map position, 0 at the outline or 1 at the far edge, and the share of the full height to cover.
+const WALL_VERTEX = `${GROUND}layout(location = 0) in vec4 a_wall;
 uniform float u_rise;
 out vec2 v_map;
 out float v_away;
@@ -61,7 +62,7 @@ void main() {
   v_map = a_wall.xy;
   v_away = a_wall.z;
   float edge = ground(a_wall.xy);
-  gl_Position = u_view * vec4(a_wall.xy, mix(edge, u_rise > 0. ? edge + u_rise : -CLIFF, a_wall.z), 1.);
+  gl_Position = u_view * vec4(a_wall.xy, mix(edge, u_rise > 0. ? edge + u_rise : -CLIFF, a_wall.z * a_wall.w), 1.);
   if (u_rise > 0.) gl_Position.z -= .003;
 }`;
 const CLIFF_FRAGMENT = `in vec2 v_map;
@@ -182,9 +183,9 @@ export function createRelief(gl, { map, height, shade, palette, cyan, lime, ink 
       if (to > from) gl.drawElements(gl.TRIANGLES, to - from, gl.UNSIGNED_INT, from * 4);
     };
   };
-  /** @param {MapEdge[]} edges */
-  const createWall = (edges) => createMesh(
-    edges.flatMap(({ ax, ay, bx, by }) => [ax, ay, 0, bx, by, 0, ax, ay, 1, bx, by, 1]), 3,
+  /** @param {MapEdge[]} edges @param {(area: number) => number} [share] */
+  const createWall = (edges, share = () => 1) => createMesh(
+    edges.flatMap(({ ax, ay, bx, by, area }) => [ax, ay, 0, 1, bx, by, 0, 1, ax, ay, 1, share(area), bx, by, 1, share(area)]), 4,
     edges.flatMap((_, index) => [0, 1, 2, 1, 3, 2].map((corner) => index * 4 + corner)),
   );
   const createTerrain = () => {
@@ -256,7 +257,8 @@ export function createRelief(gl, { map, height, shade, palette, cyan, lime, ink 
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
 
   const drawTerrain = createTerrain();
-  const drawCliffs = createWall(coast);
+  // Under a tiny island a full cliff would look like a pillar.
+  const drawCliffs = createWall(coast, (area) => Math.min(1, 0.3 + Math.sqrt(area) / 18));
   // Far enough to fill the stage around the map.
   const drawSea = createMesh([-1500, -900, 2300, -900, -1500, 1900, 2300, 1900], 2, [0, 1, 2, 1, 3, 2]);
   const curtains = new Map(map.regions.map((region) => {
@@ -313,7 +315,7 @@ export function createRelief(gl, { map, height, shade, palette, cyan, lime, ink 
         region.drawWall(region.behind);
       };
       if (hovered !== selected) raise(hovered, 6, ink, 0.75);
-      raise(selected, 30, lime, 1);
+      raise(selected, 24, lime, 1);
       gl.depthMask(true);
     },
 

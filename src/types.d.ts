@@ -243,8 +243,8 @@ export interface MapCondition {
   moreContrast: boolean;
   slow: boolean;
 }
-/** One straight piece of a region's outline, in map units. */
-export interface MapEdge { region: string; ax: number; ay: number; bx: number; by: number }
+/** One straight piece of a region's outline, in map units, with the area inside that whole ring. */
+export interface MapEdge { region: string; ax: number; ay: number; bx: number; by: number; area: number }
 
 export interface Polygon { type: "Polygon"; coordinates: number[][][] }
 export interface MultiPolygon { type: "MultiPolygon"; coordinates: number[][][][] }
