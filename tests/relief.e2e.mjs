@@ -12,10 +12,12 @@ test.use({ storageState: { cookies: [], origins: [] } });
 const RELIEF_FILES = ["src/relief-gl.js", "src/relief.js", "assets/national-relief-height.v1.png", "assets/national-relief-shade.v1.png"];
 const stage = (page) => page.locator(".national-map-stage");
 const toggle = (page) => page.locator("#map-view-toggle");
-const usesRelief = (page) => expect(stage(page)).toHaveAttribute("data-map-mode", "relief");
+// Without a graphics processor a busy computer can need many seconds for the first frames.
+const settling = { timeout: 30_000 };
+const usesRelief = (page) => expect(stage(page)).toHaveAttribute("data-map-mode", "relief", settling);
 /** Waits until the page has decided on the flat map. Its button stays hidden, not merely unlabelled, until then. */
 async function usesFlat(page) {
-  await expect(toggle(page)).not.toHaveAttribute("hidden");
+  await expect(toggle(page)).not.toHaveAttribute("hidden", settling);
   await expect(toggle(page)).toHaveText("입체 지도로 보기");
   await expect(stage(page)).not.toHaveAttribute("data-map-mode");
 }
@@ -118,7 +120,7 @@ test("the drawn terrain has exactly the colours that the shading rule allows", a
 test("without a stored choice every browser shows one complete map, relief or flat", async ({ page }) => {
   await open(page);
   // The button appears once the page has settled on one of the two.
-  await expect(toggle(page)).toBeVisible();
+  await expect(toggle(page)).toBeVisible(settling);
   const relief = await stage(page).getAttribute("data-map-mode") === "relief";
   await expect(toggle(page)).toHaveText(relief ? "평면 지도로 보기" : "입체 지도로 보기");
   await expect(page.locator("#relief-note")).toBeVisible({ visible: relief && await page.locator(".map-note").isVisible() });

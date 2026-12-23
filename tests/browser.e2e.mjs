@@ -30,7 +30,7 @@ for (const task of fixture.tasks) {
 test.afterEach(async ({ page }, testInfo) => {
   const map = page.locator(".national-map-stage");
   if (testInfo.project.name !== "relief-chromium" || await page.locator(".national-region").count() !== 17 || !await map.isVisible()) return;
-  await expect(map).toHaveAttribute("data-map-mode", "relief");
+  await expect(map).toHaveAttribute("data-map-mode", "relief", { timeout: 30_000 });
 });
 
 async function openTask(page, task) {
