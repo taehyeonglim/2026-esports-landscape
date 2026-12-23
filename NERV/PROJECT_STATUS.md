@@ -1,8 +1,8 @@
 # Project status
 
-- Last updated: **2026-12-23 KST**; maintainer handoff: **Claude Code**.
-- Canonical branch: **main**. Latest deployed public implementation: **f7dc1c6a6a0987eb3839d0ea687a0924ac90f373** from [PR #42](https://github.com/taehyeonglim/2026-esports-landscape/pull/42). Data remains the owner-approved October refresh from PR #26.
-- **In progress (owner-approved 2026-12-23): real-time relief map and development foundation**, delivered as five small pull requests: (1) type and size checks, (2) development-tool updates, (3) restore Dokdo on the national map, (4) WebGL2 relief map over the existing SVG, (5) motion. Data, filters, URLs, archival geometry and the release gates stay as they are. The first four are live, with a correction of the relief map's light in Safari; the fifth is this change. Each entry in the log records what has shipped.
+- Last updated: **2026-12-24 KST**; maintainer handoff: **Claude Code**.
+- Canonical branch: **main**. Latest deployed public implementation: **962ce0c01f8606e00d93dec36cebf779535080f0** from [PR #43](https://github.com/taehyeonglim/2026-esports-landscape/pull/43). Data remains the owner-approved October refresh from PR #26.
+- **Completed (owner-approved 2026-12-23): real-time relief map and development foundation**, fully live since 2026-12-24: type and size checks, development-tool updates, Dokdo on the national map, a WebGL2 relief map over the existing SVG, and its movement. A shorter review input and a correction of the relief's light in Safari came with it. Data, filters, URLs, archival geometry and the release gates stayed as they were.
 
 ## Product and data
 
@@ -34,9 +34,9 @@
 
 ## Verified release and delivery
 
-- [PR #42](https://github.com/taehyeonglim/2026-esports-landscape/pull/42) (relief light in Safari) is merged and was deployed from **f7dc1c6** on 2026-12-24 KST, after [PR #37](https://github.com/taehyeonglim/2026-esports-landscape/pull/37) (type and size checks), [PR #38](https://github.com/taehyeonglim/2026-esports-landscape/pull/38) (tool updates), [PR #39](https://github.com/taehyeonglim/2026-esports-landscape/pull/39) (Dokdo), and [PR #40](https://github.com/taehyeonglim/2026-esports-landscape/pull/40) (relief map) together with [PR #41](https://github.com/taehyeonglim/2026-esports-landscape/pull/41) (shorter review input) on 2026-12-23.
-- Genuine exact-source Astra review of **f7dc1c6**: **approved, 7/7 checks, no blockers**. This is release assessment, not factual certification or human usability approval. [Push CI 51359299979](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51359299979) and [signed run 51360820586](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51360820586) succeeded; the coordinator recorded `deployed`.
-- Live release: `f161f5d24a3353093f574de586704c4aa5aae77667c158bea0072bd1da14ceb6` (**65 assets**). Live readback: **32 files** (both pages, all scripts, main styles, public data, national geometry and images) match the manifest and the merged commit; on both maps, region selection, list, detail and browser back work without console errors. In Safari's engine Incheon is about 7 steps of lightness brighter than on the flat map; it was 34.
+- [PR #43](https://github.com/taehyeonglim/2026-esports-landscape/pull/43) (movement) is merged and was deployed from **962ce0c** at 00:57 KST on 2026-12-24, after [PR #37](https://github.com/taehyeonglim/2026-esports-landscape/pull/37) (type and size checks), [PR #38](https://github.com/taehyeonglim/2026-esports-landscape/pull/38) (tool updates), [PR #39](https://github.com/taehyeonglim/2026-esports-landscape/pull/39) (Dokdo), [PR #40](https://github.com/taehyeonglim/2026-esports-landscape/pull/40) (relief map) with [PR #41](https://github.com/taehyeonglim/2026-esports-landscape/pull/41) (shorter review input), and [PR #42](https://github.com/taehyeonglim/2026-esports-landscape/pull/42) (relief light in Safari).
+- Genuine exact-source Astra review of **962ce0c**: **approved, 7/7 checks, no blockers**. This is release assessment, not factual certification or human usability approval. [Push CI 51368272804](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51368272804) and [signed run 51372027527](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51372027527) succeeded; the coordinator recorded `deployed`.
+- Live release: `2be0378903207828022384e93dd5307b4e5f8ff6c97a8144e81f5bf2b135568d` (**66 assets**). Live readback: **33 files** (both pages, all scripts, main styles, public data, national geometry and images) match the manifest and the merged commit; on both maps, region selection, list, detail and browser back work without errors. In Safari's engine no region is more than about 7 steps of lightness brighter than on the flat map.
 - The social thumbnail and its share metadata remain as delivered in [PR #35](https://github.com/taehyeonglim/2026-esports-landscape/pull/35); previews by each platform are not independently certified.
 - Earlier deliveries, including the one genuine rejection and its fix, are recorded in [the handoff log](HANDOFF_LOG.md); no gate was bypassed.
 
@@ -51,8 +51,9 @@
 
 - Candidate ledger: **195 records — 13 accepted / 97 duplicate / 80 rejected / five pending**. This refresh adds 16 targeted URLs, accepts 11 after owner approval, and defers four ambiguous/inconsistent school identities plus one attachment-dependent source. Follow the batch report for exact URLs/reasons.
 - KeSPA's official school-program homepage is now a discovery surface. Discovery still does not auto-publish facts. Unrelated discovery **PR #16** remains open and untouched.
-- Loopback workbench: `PYTHONPATH=src python3 -m esports_data.cli admin --reviewer owner-reviewer`.
+- Loopback workbench: `PYTHONPATH=src python3 -m esports_data.cli admin --reviewer owner-reviewer`. It serves one connection at a time: one that a browser opens and leaves idle stops it until that connection closes. The administrator test timed out once on 2026-12-23, probably for this reason; a socket timeout on the handler would settle it.
 - Original **235 unapproved link-check drafts** remain private: 153 records had a fetched source; 82 need alternate retrieval; 115 unique URLs attempted, 87 fetched. These drafts were not substituted for the ten explicit batch approvals.
+- Before a data refresh of more than about five cases, the owner decides whether the public data drops its unused `raw_source_crosswalk` (see Development checks).
 - Review current operating status for the 83 cases and resolve the five pending candidates. The 109 data gaps and 45 unknown scopes remain unresolved. Reference reintroduction needs specific regional evidence, duplicate checks and an explicit partition revision.
 - Protected subject/claim snapshot publication remains a separate authorization path; workbench exports and AI Pages receipts are not snapshot publication receipts.
 
