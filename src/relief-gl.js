@@ -10,8 +10,8 @@ const SHEET_DETAIL = 2;
 /** Terrain cells per map unit. */
 const MESH_DETAIL = 0.4;
 
-/** @param {number[]} values */
-const glsl = (...values) => values.map((value) => value.toFixed(6)).join(", ");
+/** Numbers as shader constants. Fewer digits would shift the images across the map. @param {number[]} values */
+const glsl = (...values) => values.map((value) => value.toPrecision(9)).join(", ");
 /** @param {{ left: number, top: number, width: number, height: number }} area */
 const sheetOf = ({ left, top, width, height }) => `vec4(${glsl(left, top, 1 / width, 1 / height)})`;
 /** @param {string} hex */

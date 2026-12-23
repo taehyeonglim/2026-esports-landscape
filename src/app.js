@@ -99,6 +99,8 @@ let filterDraft = null;
 let mapMaximum = 1;
 /** @type {{ top: number, page: number, count: number, expanded: boolean } | null} */
 let resultPosition = null;
+/** @type {ReturnType<typeof import("./map-view.js").createMapView> | undefined} */
+let mapView;
 /** @type {string | null} */
 let renderedDetailId = null;
 
@@ -494,6 +496,7 @@ function render() {
   if (landscape) {
     landscape = landscapeModel(filterEntries(entries, { ...state, region: null }), data.regions, { maximum: mapMaximum });
     updateNationalMap(elements.nationalMap, state.region, landscape);
+    mapView?.update(state.region, landscape);
     renderMapSelection();
   }
 }
@@ -769,6 +772,7 @@ async function initializeNationalMap() {
     });
     updateNationalMap(elements.nationalMap, state.region, landscape);
     renderMapSelection();
+    void addRelief(nationalMapAsset);
   } catch (error) {
     console.error("National landscape map unavailable:", error);
     elements.mapContext.classList.add("map-unavailable");
@@ -776,6 +780,17 @@ async function initializeNationalMap() {
     elements.regionPicker.open = true;
     elements.mapLegend.hidden = true;
     renderMapReadout(elements.mapReadout, null);
+  }
+}
+
+/** Terrain is an addition: nothing of it is requested before the flat map works, and the flat map never waits for it. @param {NationalMap} map */
+async function addRelief(map) {
+  try {
+    const { createMapView } = await import("./map-view.js");
+    mapView = createMapView(elements.nationalMap, map);
+    mapView.update(state.region, landscape);
+  } catch (error) {
+    console.warn("Relief map unavailable:", error);
   }
 }
 

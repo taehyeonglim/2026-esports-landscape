@@ -234,6 +234,15 @@ export interface NationalMap {
 
 export interface ViewBox { x: number; y: number; width: number; height: number }
 export interface MapArea { left: number; top: number; width: number; height: number }
+/** What the choice between the relief map and the flat one depends on. */
+export interface MapCondition {
+  available: boolean;
+  forcedColours: boolean;
+  choice: string | null;
+  saveData: boolean;
+  moreContrast: boolean;
+  slow: boolean;
+}
 /** One straight piece of a region's outline, in map units. */
 export interface MapEdge { region: string; ax: number; ay: number; bx: number; by: number }
 

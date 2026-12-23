@@ -5,6 +5,7 @@ import test from "node:test";
 import { decodeGray, encodeGray } from "../scripts/gray-png.mjs";
 import { projectPosition } from "../src/projection.js";
 import { lightness, mapColours, shadeColour } from "../scripts/relief-shading.mjs";
+import { mapMode } from "../src/map-view.js";
 import { INLAND, LIFT, RELIEF_AREA, SEA_AREA, landCells, mapEdges, rasterize, seaLight, viewMatrix } from "../src/relief.js";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url));
@@ -20,6 +21,24 @@ const onScreen = (matrix, [x, y, z], [width, height]) => {
   const [cx, cy, , cw] = [0, 1, 2, 3].map((row) => matrix[row] * x + matrix[4 + row] * y + matrix[8 + row] * z + matrix[12 + row]);
   return [(cx / cw + 1) / 2 * width, (1 - cy / cw) / 2 * height];
 };
+
+test("the flat map is used when relief is impossible, unwanted or too costly", () => {
+  const ready = { available: true, forcedColours: false, choice: null, saveData: false, moreContrast: false, slow: false };
+  for (const [change, expected] of [
+    [{}, "relief"],
+    [{ available: false }, "flat"],
+    [{ forcedColours: true }, "flat"],
+    [{ saveData: true }, "flat"],
+    [{ moreContrast: true }, "flat"],
+    [{ slow: true }, "flat"],
+    [{ choice: "flat" }, "flat"],
+    [{ choice: "something else" }, "relief"],
+    // Cost does not overrule a visitor who asked for relief; only what the device cannot do does.
+    [{ choice: "relief", saveData: true, moreContrast: true, slow: true }, "relief"],
+    [{ choice: "relief", available: false }, "flat"],
+    [{ choice: "relief", forcedColours: true }, "flat"],
+  ]) assert.equal(mapMode({ ...ready, ...change }), expected, JSON.stringify(change));
+});
 
 test("grey PNG files survive a round trip", () => {
   const pixels = Uint8Array.from({ length: 35 }, (_, index) => (index * 71) % 256);

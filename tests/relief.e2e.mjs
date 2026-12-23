@@ -5,6 +5,47 @@ import { decodeGray } from "../scripts/gray-png.mjs";
 import { lightness, mapColours, shadeColour } from "../scripts/relief-shading.mjs";
 import { RELIEF_AREA, mapEdges, rasterize } from "../src/relief.js";
 
+/** Every map file that only the relief map needs. */
+const RELIEF_FILES = ["src/relief-gl.js", "src/relief.js", "assets/national-relief-height.v1.png", "assets/national-relief-shade.v1.png"];
+const stage = (page) => page.locator(".national-map-stage");
+const toggle = (page) => page.locator("#map-view-toggle");
+const usesRelief = (page) => expect(stage(page)).toHaveAttribute("data-map-mode", "relief");
+
+/** Opens the home page with a stored choice of map, or with none, and returns the paths it requests. */
+async function open(page, choice, address = "/index.html") {
+  const requests = [];
+  page.on("request", (request) => requests.push(new URL(request.url()).pathname.slice(1)));
+  if (choice) await page.addInitScript((value) => localStorage.getItem("map-view") ?? localStorage.setItem("map-view", value), choice);
+  await page.goto(address);
+  await expect(page.locator(".national-region")).toHaveCount(17);
+  return requests;
+}
+
+/** Skips a browser that has no WebGL2 at all. Chromium always has a software version. */
+async function needsWebGL2(page, browserName) {
+  const available = await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2")));
+  if (browserName === "chromium") expect(available).toBe(true);
+  test.skip(!available, "WebGL2 is not available here");
+}
+
+/** Colours on screen at map positions, as a visitor sees them. */
+async function screenColours(page, places) {
+  const picture = (await stage(page).screenshot()).toString("base64");
+  return page.evaluate(async ({ picture, places }) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${picture}`;
+    await image.decode();
+    const context = Object.assign(document.createElement("canvas"), { width: image.width, height: image.height }).getContext("2d");
+    context.drawImage(image, 0, 0);
+    const svg = document.querySelector("#national-map");
+    const frame = document.querySelector(".national-map-stage").getBoundingClientRect();
+    return places.map(([x, y]) => {
+      const point = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM());
+      return [...context.getImageData(Math.round((point.x - frame.left) / frame.width * image.width), Math.round((point.y - frame.top) / frame.height * image.height), 1, 1).data.slice(0, 3)];
+    });
+  }, { picture, places });
+}
+
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url));
 const map = JSON.parse(await read("data/national-map.v1.json"));
 const colours = mapColours((await read("styles/tokens.css")).toString());
@@ -27,8 +68,9 @@ const samples = (() => {
   return Array.from(region, (id, cell) => ({ id, cell })).filter(({ id, cell }) => id && !nearOutline[cell] && cell % 7 === 0 && Math.floor(cell / shade.width) % 7 === 0);
 })();
 
-test("the drawn terrain has exactly the colours that the shading rule allows", async ({ page }) => {
+test("the drawn terrain has exactly the colours that the shading rule allows", async ({ page, browserName }) => {
   await page.goto("/index.html");
+  await needsWebGL2(page, browserName);
   const pixels = await page.evaluate(async ({ map, cells, area, width, height }) => {
     const [{ createRelief }, { viewMatrix }] = await Promise.all([import(new URL("src/relief-gl.js", document.baseURI)), import(new URL("src/relief.js", document.baseURI))]);
     const images = await Promise.all(["height", "shade"].map(async (name) => {
@@ -39,7 +81,6 @@ test("the drawn terrain has exactly the colours that the shading rule allows", a
     }));
     const canvas = Object.assign(document.createElement("canvas"), { width, height });
     const gl = canvas.getContext("webgl2", { antialias: false });
-    if (!gl) return null;
     const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     const palette = ["empty", 1, 2, 3, 4, 5].map((step) => token(`--map-${step}`));
     const relief = createRelief(gl, { map, height: images[0], shade: images[1], palette, cyan: token("--cyan"), lime: token("--lime"), ink: token("--ink") });
@@ -54,7 +95,6 @@ test("the drawn terrain has exactly the colours that the shading rule allows", a
       return cells.map((cell) => [...frame.subarray(((height - 1 - Math.floor(cell / width)) * width + cell % width) * 4).subarray(0, 4)]);
     });
   }, { map, cells: samples.map(({ cell }) => cell), area: RELIEF_AREA, width: shade.width, height: shade.height });
-  test.skip(!pixels && test.info().project.use.browserName !== "chromium", "WebGL2 is not available here");
   expect(samples.length).toBeGreaterThan(2_000);
 
   for (const [density, colour] of colours.entries()) {
@@ -64,4 +104,147 @@ test("the drawn terrain has exactly the colours that the shading rule allows", a
     });
     expect(Math.max(...differences), `count step ${density}`).toBeLessThan(3);
   }
+});
+
+test("without a stored choice every browser shows one complete map, relief or flat", async ({ page }) => {
+  await open(page);
+  // The button appears once the page has settled on one of the two.
+  await expect(toggle(page)).toBeVisible();
+  const relief = await stage(page).getAttribute("data-map-mode") === "relief";
+  await expect(toggle(page)).toHaveText(relief ? "평면 지도로 보기" : "입체 지도로 보기");
+  await expect(page.locator("#relief-note")).toBeVisible({ visible: relief && await page.locator(".map-note").isVisible() });
+  // Busan is the only region in the brightest step; Gangwon is in the darkest one with cases.
+  const [busan, gangwon, sea] = (await screenColours(page, [[506, 518], [400, 250], [640, 330]])).map((colour) => lightness(colour.map((channel) => channel / 255)));
+  expect(busan).toBeGreaterThan(gangwon + 20);
+  expect(gangwon).toBeGreaterThan(sea + 2);
+});
+
+test("the flat map comes first and relief files are requested only when they are wanted", async ({ page, browserName }) => {
+  const requests = await open(page, "relief");
+  await needsWebGL2(page, browserName);
+  await usesRelief(page);
+  for (const file of RELIEF_FILES) expect(requests.indexOf(file), file).toBeGreaterThan(requests.indexOf("data/national-map.v1.json"));
+
+  await toggle(page).click();
+  await expect(stage(page)).not.toHaveAttribute("data-map-mode");
+  requests.length = 0;
+  await page.reload();
+  await expect(toggle(page)).toHaveText("입체 지도로 보기");
+  expect(requests.filter((path) => /relief-gl|national-relief/.test(path))).toEqual([]);
+});
+
+test("the button switches between the two maps and remembers the choice outside the address", async ({ page, browserName }) => {
+  await open(page, "flat", "/index.html?region=busan&q=e");
+  await needsWebGL2(page, browserName);
+  const address = page.url();
+  await expect(stage(page)).not.toHaveAttribute("data-map-mode");
+  const flat = page.locator('.national-region[data-region="busan"]');
+  const styles = () => flat.evaluate((region) => {
+    const { fill, fillOpacity } = getComputedStyle(region);
+    return { fill, fillOpacity };
+  });
+  const before = await styles();
+  expect(before.fillOpacity).toBe("1");
+  await toggle(page).click();
+  await usesRelief(page);
+  await expect(toggle(page)).toHaveText("평면 지도로 보기");
+  await expect(toggle(page)).toBeFocused();
+  expect(await styles()).toEqual({ fill: before.fill, fillOpacity: "0" });
+  expect((await toggle(page).boundingBox()).height).toBeGreaterThanOrEqual(44);
+  expect(await page.evaluate(() => localStorage.getItem("map-view"))).toBe("relief");
+  expect(page.url()).toBe(address);
+  await page.reload();
+  await usesRelief(page);
+});
+
+for (const [name, prepare] of [
+  ["WebGL2 is missing", (page) => page.addInitScript(() => {
+    const { getContext } = HTMLCanvasElement.prototype;
+    HTMLCanvasElement.prototype.getContext = function (type, ...rest) { return type === "webgl2" ? null : getContext.call(this, type, ...rest); };
+  })],
+  ["a terrain image cannot be loaded", (page) => page.route("**/national-relief-shade.v1.png", (route) => route.abort())],
+  ["the drawing code cannot be loaded", (page) => page.route("**/src/relief-gl.js", (route) => route.abort())],
+  ["the graphics driver draws nothing", (page) => page.addInitScript(() => { WebGL2RenderingContext.prototype.drawElements = () => {}; })],
+]) {
+  test(`the flat map stays, with an explanation, when ${name}`, async ({ page, browserName }) => {
+    await prepare(page);
+    await open(page, "relief");
+    if (name !== "WebGL2 is missing") await needsWebGL2(page, browserName);
+    await expect(page.locator("#relief-error")).toBeVisible();
+    await expect(toggle(page)).toBeHidden();
+    await expect(stage(page)).not.toHaveAttribute("data-map-mode");
+    await expect(page.locator("#relief-note")).toBeHidden();
+    await page.locator('[data-region-label-target="busan"]').click();
+    await expect(page.locator("#region-select")).toHaveValue("busan");
+  });
+}
+
+test("losing the graphics context shows the flat map until it is restored", async ({ page, browserName }) => {
+  await open(page, "relief");
+  await needsWebGL2(page, browserName);
+  await usesRelief(page);
+  await page.evaluate(() => {
+    globalThis.contextLoss = document.querySelector(".relief-canvas").getContext("webgl2").getExtension("WEBGL_lose_context");
+    contextLoss.loseContext();
+  });
+  await expect(stage(page)).not.toHaveAttribute("data-map-mode");
+  await expect(page.locator('.national-region[data-region="busan"]')).toHaveCSS("fill-opacity", "1");
+  await page.evaluate(() => contextLoss.restoreContext());
+  await usesRelief(page);
+});
+
+test("nothing is drawn while nothing changes", async ({ page, browserName }) => {
+  await page.addInitScript(() => {
+    const { drawElements } = WebGL2RenderingContext.prototype;
+    globalThis.drawCalls = 0;
+    WebGL2RenderingContext.prototype.drawElements = function (...rest) { globalThis.drawCalls += 1; return drawElements.apply(this, rest); };
+  });
+  await open(page, "relief");
+  await needsWebGL2(page, browserName);
+  await usesRelief(page);
+  const settled = async () => {
+    await page.waitForTimeout(300);
+    const calls = await page.evaluate(() => drawCalls);
+    await page.waitForTimeout(700);
+    expect(await page.evaluate(() => drawCalls)).toBe(calls);
+    return calls;
+  };
+  const first = await settled();
+  expect(first).toBeGreaterThan(0);
+  await page.locator('[data-region-label-target="jeonnam"]').click();
+  await expect(page.locator("#region-select")).toHaveValue("jeonnam");
+  expect(await settled()).toBeGreaterThan(first);
+});
+
+test("a map hidden by a shared case address loads its terrain when it is first shown", async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const requests = await open(page, "relief", "/index.html?entry=busan-016");
+  await needsWebGL2(page, browserName);
+  await expect(page.locator("#detail-panel")).toBeVisible();
+  const visible = await stage(page).isVisible();
+  expect(requests.includes("assets/national-relief-shade.v1.png")).toBe(visible);
+  await page.locator("#detail-back").click();
+  await page.locator("#show-map").click();
+  await usesRelief(page);
+});
+
+test("the relief map shows Dokdo, its label and the chosen region's light", async ({ page, browserName }) => {
+  await open(page, "relief");
+  await needsWebGL2(page, browserName);
+  await usesRelief(page);
+  const [dokdo] = map.places;
+  const luminance = ([r, g, b]) => r + g + b;
+  const [dot, sea] = await screenColours(page, [[dokdo.x, dokdo.y], [dokdo.x, dokdo.y + 60]]);
+  expect(luminance(dot)).toBeGreaterThan(luminance(sea) + 150);
+  await expect(page.locator("[data-place-label]")).toHaveText("독도");
+
+  // Lime light stands on the northern outline of a chosen region, over what was dark sea.
+  const above = async () => (await screenColours(page, [[400, 168]]))[0];
+  const before = await above();
+  await page.locator('[data-region-label-target="gangwon"]').click();
+  await expect(page.locator('.national-region[data-region="gangwon"]')).toHaveClass(/is-selected/);
+  await expect.poll(async () => {
+    const [r, g, b] = (await above()).map((channel, index) => channel - before[index]);
+    return r > 30 && g > 30 && b < g / 2;
+  }).toBe(true);
 });
