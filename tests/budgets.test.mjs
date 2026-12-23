@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { gzipSync } from "node:zlib";
 
-import { evidenceBytes, overBudget, pageWeight } from "../scripts/check-budgets.mjs";
+import { overBudget, pageScripts, pageWeight, reviewCharacters } from "../scripts/check-budgets.mjs";
 
 const gzip = (text) => gzipSync(text).length;
 
@@ -78,23 +78,33 @@ test("a missing first-view file fails instead of counting as zero", async () => 
 
 test("only groups above their limit are reported, and an unlimited group is an error", () => {
   assert.deepEqual(overBudget({ scripts: 10, styles: 5 }, { scripts: 10, styles: 5 }), []);
-  assert.deepEqual(overBudget({ scripts: 11, styles: 5 }, { scripts: 10, styles: 5 }), ["scripts: 11 bytes, limit 10"]);
+  assert.deepEqual(overBudget({ scripts: 11, styles: 5 }, { scripts: 10, styles: 5 }), ["scripts: 11, limit 10"]);
   assert.throws(() => overBudget({ scripts: 1, styles: 5 }, { scripts: 10 }), /No limit is set for styles/);
 });
 
-test("review evidence is measured on the files the release coordinator sends", async () => {
-  const [{ review_evidence: evidence }, coordinator] = await Promise.all([
+test("every published script belongs to a page", async () => {
+  const { pages } = JSON.parse(await readFile("config/performance-budgets.v1.json", "utf8"));
+  const used = (await Promise.all(Object.keys(pages).map((page) => pageScripts(".", page)))).flatMap(({ every }) => every);
+  const published = (await readdir("src")).filter((name) => name.endsWith(".js")).map((name) => `src/${name}`);
+  assert.deepEqual(published.filter((path) => !used.includes(path)), []);
+});
+
+test("the release review is measured on what its coordinator sends and on what its reader accepts", async () => {
+  const [{ release_review: review }, coordinator] = await Promise.all([
     readFile("config/performance-budgets.v1.json", "utf8").then(JSON.parse), readFile("automation/astra-release.py", "utf8"),
   ]);
   const list = (source) => [...source.matchAll(/'([^']+)'/g)].map((match) => match[1]);
-  assert.deepEqual(evidence.patterns, list(coordinator.match(/patterns = \[([^\]]+)\]/)[1]));
-  assert.deepEqual(evidence.files, list(coordinator.match(/for p in \[([^\]]+)\]/)[1]));
-  assert.ok(evidence.max_bytes < Number(coordinator.match(/len\(bundle\.encode\(\)\) > (\d+)/)[1]));
+  assert.deepEqual(review.patterns, list(coordinator.match(/patterns = \[([^\]]+)\]/)[1]));
+  assert.deepEqual(review.files, list(coordinator.match(/for p in \[([^\]]+)\]/)[1]));
+  assert.ok(coordinator.includes(`'${review.instructions}'`));
+  // `codex exec` refuses longer input. The coordinator itself would stop much later.
+  assert.ok(review.max_characters <= 1_048_576);
 });
 
-test("review evidence counts escaped text and compact JSON", async () => {
-  await site({ "index.html": `<p class="a">\n가</p>`, "data/site.json": `{ "a": 1 }`, "src/a.js": "1\n", "src/deep/b.js": "2\n" }, async (root) => {
-    const files = { "index.html": `<p class="a">\n가</p>`, "data/site.json": { a: 1 }, "src/a.js": "1\n" };
-    assert.equal(await evidenceBytes(root, { files: ["index.html", "data/site.json"], patterns: ["src/*.js"], log_bytes: 7 }), Buffer.byteLength(JSON.stringify(files)) + 7);
+test("the release review counts characters, with JSON escapes and the reviewer's instructions", async () => {
+  const pages = { "index.html": `<p class="a">\n가</p>`, "data/site.json": `{ "a": 1 }`, "src/a.js": "1\n", "src/deep/b.js": "2\n", "review.md": "심사" };
+  await site(pages, async (root) => {
+    const files = { "index.html": pages["index.html"], "data/site.json": { a: 1 }, "src/a.js": "1\n" };
+    assert.equal(await reviewCharacters(root, { files: ["index.html", "data/site.json"], patterns: ["src/*.js"], instructions: "review.md", log_characters: 7 }), JSON.stringify(files).length + 2 + 7);
   });
 });

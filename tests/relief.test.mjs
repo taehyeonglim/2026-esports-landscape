@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { decodeGray, encodeGray } from "../scripts/gray-png.mjs";
-import { projectPosition } from "../src/projection.js";
+import { projectPosition } from "../scripts/projection.mjs";
 import { lightness, mapColours, shadeColour } from "../scripts/relief-shading.mjs";
 import { mapMode } from "../src/map-view.js";
 import { INLAND, LIFT, RELIEF_AREA, SEA_AREA, landCells, mapEdges, rasterize, seaLight, viewMatrix } from "../src/relief.js";

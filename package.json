@@ -14,7 +14,7 @@
     "test": "npm run test:unit",
     "typecheck": "tsc -p .",
     "check:budgets": "node scripts/check-budgets.mjs",
-    "test:unit": "node --test tests/unit.test.mjs tests/relief.test.mjs tests/stat-ribbon.test.mjs tests/matrix.test.mjs tests/editorial.test.mjs tests/landscape.test.mjs tests/review-overlay.test.mjs tests/astra-receipt.test.mjs tests/budgets.test.mjs tests/run-python.test.mjs tests/checkout-port.test.mjs",
+    "test:unit": "node --test tests/unit.test.mjs tests/relief.test.mjs tests/stat-ribbon.test.mjs tests/matrix.test.mjs tests/editorial.test.mjs tests/landscape.test.mjs tests/review-overlay.test.mjs tests/astra-receipt.test.mjs tests/budgets.test.mjs tests/run-python.test.mjs tests/checkout-port.test.mjs tests/scenario-reporter.test.mjs",
     "test:e2e": "node scripts/build.mjs && node --test tests/e2e-contract.test.mjs",
     "e2e": "npm run test:e2e",
     "test:browser": "npm run build && playwright test",
@@ -22,7 +22,7 @@
     "discovery:run": "PYTHONPATH=src python3 -m esports_data.weekly_discovery",
     "test:discovery": "PYTHONPATH=src python3 -m unittest tests.python.test_weekly_discovery",
     "verify:release": "npm run typecheck && npm run extract && npm run validate && npm test && npm run test:operations && npm run test:e2e && npm run check:budgets && npm run test:browser && npm run test:admin && node scripts/verify-release.mjs",
-    "test:operations": "PYTHONPATH=src node scripts/run-python.mjs -m unittest discover -s tests/python -p 'test_*.py'",
+    "test:operations": "PYTHONPATH=src node scripts/run-python.mjs -m unittest discover -b -s tests/python -p 'test_*.py'",
     "test:admin": "playwright test --config playwright.admin.config.mjs"
   },
   "devDependencies": {

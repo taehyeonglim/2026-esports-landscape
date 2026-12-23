@@ -13,6 +13,26 @@ const LATER_IMPORT = /(?<!typeof )\bimport\("([^"]+)"\)/g;
 const matches = (text, pattern) => [...text.matchAll(pattern)].map(match => match[1]);
 const beside = (path, reference) => posix.normalize(posix.join(posix.dirname(path), reference));
 
+/** The scripts of a page's first view, and every script that its code can load. */
+export async function pageScripts(root, page) {
+  const text = path => readFile(join(root, path), 'utf8');
+  /** The given modules and every module that they reach through imports of these kinds. */
+  const reach = async (modules, ...kinds) => {
+    const reached = [...modules];
+    for (const module of reached) {
+      const source = await text(module);
+      for (const reference of kinds.flatMap(kind => matches(source, kind))) {
+        const path = beside(module, reference);
+        if (!reached.includes(path)) reached.push(path);
+      }
+    }
+    return reached;
+  };
+  const tags = matches(await text(page), /<script\b[^>]*\bsrc="([^"]+)"/g).map(reference => beside(page, reference));
+  const first = await reach(tags, STATIC_IMPORT);
+  return { first, every: await reach(first, STATIC_IMPORT, LATER_IMPORT) };
+}
+
 /**
  * Bytes of a built page: its first view, and what its own code may load later.
  * Text counts gzipped; fonts and images are already compressed.
@@ -28,22 +48,8 @@ export async function pageWeight(root, page, data = [], laterImages = []) {
   const gzipped = bytes => gzipSync(bytes).length;
   const raw = bytes => bytes.length;
 
-  /** The given modules and every module that they reach through imports of these kinds. */
-  const reach = async (modules, ...kinds) => {
-    const reached = [...modules];
-    for (const module of reached) {
-      const source = await text(module);
-      for (const reference of kinds.flatMap(kind => matches(source, kind))) {
-        const path = beside(module, reference);
-        if (!reached.includes(path)) reached.push(path);
-      }
-    }
-    return reached;
-  };
-
   const html = await text(page);
-  const scripts = await reach(matches(html, /<script\b[^>]*\bsrc="([^"]+)"/g).map(reference => beside(page, reference)), STATIC_IMPORT);
-  const everyScript = await reach(scripts, STATIC_IMPORT, LATER_IMPORT);
+  const { first: scripts, every: everyScript } = await pageScripts(root, page);
   const styles = matches(html, /<link rel="stylesheet" href="([^"]+)"/g).map(reference => beside(page, reference));
   const fonts = [];
   for (const style of styles) fonts.push(...matches(await text(style), /url\("([^"]+\.woff2)"\)/g).map(reference => beside(style, reference)));
@@ -60,8 +66,8 @@ export async function pageWeight(root, page, data = [], laterImages = []) {
   };
 }
 
-/** Bytes of the public evidence bundle built by automation/astra-release.py. */
-export async function evidenceBytes(root, { files, patterns, log_bytes: logBytes }) {
+/** Characters that automation/astra-release.py sends to the release reviewer, with room for the test log. */
+export async function reviewCharacters(root, { files, patterns, instructions, log_characters: log }) {
   const paths = [...files];
   for (const pattern of patterns) {
     const [prefix, suffix] = posix.basename(pattern).split('*');
@@ -73,13 +79,13 @@ export async function evidenceBytes(root, { files, patterns, log_bytes: logBytes
     const text = await readFile(join(root, path), 'utf8');
     evidence[path] = path.endsWith('.json') ? JSON.parse(text) : text;
   }
-  return Buffer.byteLength(JSON.stringify(evidence)) + logBytes;
+  return JSON.stringify(evidence).length + (await readFile(join(root, instructions), 'utf8')).length + log;
 }
 
 export function overBudget(weight, limits) {
-  return Object.entries(weight).flatMap(([group, bytes]) => {
+  return Object.entries(weight).flatMap(([group, size]) => {
     if (!Number.isInteger(limits[group])) throw new Error(`No limit is set for ${group}.`);
-    return bytes > limits[group] ? [`${group}: ${bytes} bytes, limit ${limits[group]}`] : [];
+    return size > limits[group] ? [`${group}: ${size}, limit ${limits[group]}`] : [];
   });
 }
 
@@ -87,14 +93,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const budgets = JSON.parse(await readFile(join(ROOT, 'config/performance-budgets.v1.json'), 'utf8'));
   const failures = [];
   const report = (label, weight, limits) => {
-    for (const [group, bytes] of Object.entries(weight)) console.log(`${label.padEnd(20)} ${group.padEnd(13)} ${String(bytes).padStart(9)} / ${limits[group]}`);
+    for (const [group, size] of Object.entries(weight)) console.log(`${label.padEnd(20)} ${group.padEnd(13)} ${String(size).padStart(9)} / ${limits[group]}`);
     failures.push(...overBudget(weight, limits).map(failure => `${label} ${failure}`));
   };
   for (const [page, { data, later_images: laterImages, max_bytes: limits }] of Object.entries(budgets.pages)) {
     report(page, await pageWeight(join(ROOT, 'dist'), page, data, laterImages), limits);
   }
-  const { max_bytes: evidence } = budgets.review_evidence;
-  report('release review', { evidence: await evidenceBytes(ROOT, budgets.review_evidence) }, { evidence });
+  const { max_characters: characters } = budgets.release_review;
+  report('release review', { characters: await reviewCharacters(ROOT, budgets.release_review) }, { characters });
   if (failures.length) {
     console.error(`Over budget:\n${failures.join('\n')}`);
     process.exitCode = 1;

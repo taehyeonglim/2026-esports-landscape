@@ -2,7 +2,7 @@
 
 - Last updated: **2026-12-23 KST**; maintainer handoff: **Claude Code**.
 - Canonical branch: **main**. Latest deployed public implementation: **ffcc3d2250d40420752bdc6cf097c6fda4c4d1fb** from [PR #39](https://github.com/taehyeonglim/2026-esports-landscape/pull/39). Data remains the owner-approved October refresh from PR #26.
-- **In progress (owner-approved 2026-12-23): real-time relief map and development foundation**, delivered as five small pull requests: (1) type and size checks, (2) development-tool updates, (3) restore Dokdo on the national map, (4) WebGL2 relief map over the existing SVG, (5) motion. Data, filters, URLs, archival geometry and the release gates stay as they are. The first three are live; the fourth is this change. Each entry in the log records what has shipped.
+- **In progress (owner-approved 2026-12-23): real-time relief map and development foundation**, delivered as five small pull requests: (1) type and size checks, (2) development-tool updates, (3) restore Dokdo on the national map, (4) WebGL2 relief map over the existing SVG, (5) motion. Data, filters, URLs, archival geometry and the release gates stay as they are. The first three are live. The fourth is merged as `976c793`; its release review could not start because the input was too long, and this change shortens it. Each entry in the log records what has shipped.
 
 ## Product and data
 
@@ -26,7 +26,8 @@
 ## Development checks
 
 - `npm run typecheck` checks every `src/*.js` module against `src/types.d.ts` with TypeScript 7.1.2. Annotations are JSDoc, so published files remain byte copies of the source.
-- `npm run check:budgets` limits what each built page downloads for its first view, what the relief map adds after it, and the size of the release-review evidence. Limits: [performance budgets](../config/performance-budgets.v1.json). Both checks are part of `verify:release`.
+- `npm run check:budgets` limits what each built page downloads for its first view, what the relief map adds after it, and how many characters the release review sends. Limits: [performance budgets](../config/performance-budgets.v1.json). Both checks are part of `verify:release`.
+- **The release reviewer refuses input above 1,048,576 characters**, and the public case data alone is about 661,000. About 27,000 remain, some 20,000 after pull request five. The newest cases take about 1,650 characters each with their sources, so a refresh of a dozen cases fills them and the gate stops. The cheapest room is `raw_source_crosswalk` in `data/site.v3.json`: 162,000 characters that repeat `data/source-crosswalk.v1.json` exactly and that no page reads. Dropping it changes the v3 data contract, so the owner has to decide.
 - Browser tests store a choice of map, so that a graphics processor never decides what they test: every scenario runs on the flat map in five browsers and on the relief map in Chromium. Relief scenarios run in all five. Firefox on GitHub's Linux runners has no WebGL2 and skips most of them; the local gate runs them.
 - Homebrew moved the Mac's default `python3` to 3.15.3 on 2026-12-11, without `jsonschema`. `npm run test:operations` now picks an installed Python 3.11+ that has it and stops if none does; the global Python installations were not changed.
 

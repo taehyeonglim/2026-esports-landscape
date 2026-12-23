@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { landscapeModel } from "../src/landscape.js";
-import { geometryPath, projectPosition } from "../src/projection.js";
+import { geometryPath, projectPosition } from "../scripts/projection.mjs";
 import { initialPane, panelMode } from "../src/explorer-view.js";
 import { createAppState } from "../src/state.js";
 import { filterEntries } from "../src/search.js";
