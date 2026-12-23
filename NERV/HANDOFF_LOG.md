@@ -15,8 +15,9 @@ Newest entries go first. Keep entries concise and link to durable artifacts.
 
 **Verification**
 
-- Type check, **70 JavaScript, 135 Python, six static, 297 public-browser and one administrator test**, size limits, extraction without diffs and reproducible hashes passed. All 37 existing scenarios run on the flat map in five browsers and on the relief map in Chromium; 15 relief scenarios run in five browsers. Candidate release `RELEASE_ID` (**68 assets**).
-- The same gate passed on GitHub's Linux runners from a temporary branch before the merge ([run LINUX_RUN](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/LINUX_RUN)). Firefox has no WebGL2 there, so 13 of its relief scenarios are skipped; they ran locally.
+- Type check, **70 JavaScript, 135 Python, six static, 297 public-browser and one administrator test**, size limits, extraction without diffs and reproducible hashes passed. All 37 existing scenarios run on the flat map in five browsers and on the relief map in Chromium; 15 relief scenarios run in five browsers. Candidate release `1a71722bb0e8d4534e8eade5805fa3f7f1902d12f7af0f774c5f0f29e803c9f8` (**68 assets**).
+- In the full local run one test, the one for slow devices, ran out of time on the busy Mac. Software rendering now gets more time in tests; that test then passed 20 of 20 repeats.
+- The complete gate passed on GitHub's Linux runners from a temporary branch before the merge ([run 51340196309](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51340196309)). Firefox has no WebGL2 there, so 13 of its relief scenarios are skipped; they ran locally.
 - Deployment of pull request three: Astra approved 7/7 checks; [signed run 51335430846](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51335430846) succeeded; live release `b50acd7b59f636f4a88bc2e7a32e8dd23ea22c923f8e960e20386ec78f44d450`; 30 live files match the merged commit.
 
 **Remaining work**
