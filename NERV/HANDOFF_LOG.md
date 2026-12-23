@@ -2,6 +2,27 @@
 
 Newest entries go first. Keep entries concise and link to durable artifacts.
 
+## 2026-12-23 — Claude Code — Restore Dokdo and record the first two deployments
+
+**Outcome**
+
+- Third of five approved pull requests. The published national map had no Dokdo: the source boundary `geo/regions/gyeongbuk.geojson` has both islets, but the 4% simplification dropped them because each is under 500 metres wide. `scripts/build-national-map.mjs` now adds their source outline after the projection is fixed.
+- The other 16 region outlines are byte-identical and the Gyeongbuk outline only gains the two islets. The asset also records its projection and a `places` entry. The islets are under a pixel wide on screen, so a dot of constant size and the name 독도 mark them; choosing it selects Gyeongbuk. The Gyeongbuk and Gyeonggi labels have fixed inland positions. The map box is wider, so the map is about 13% smaller where width limits it.
+- Pull requests one and two were reviewed and deployed together from **e983ae1**, the first use of the signed path since October. The first attempt, on `8bf715c`, ended in `error` because of the shared test port described below; nothing was rejected or published by it.
+
+**Verification**
+
+- Type check, **59 JavaScript, 135 Python, six static, 175 public-browser and one administrator test**, size limits, extraction without diffs and reproducible hashes passed. Candidate release `@@RELEASE@@` (**63 assets**).
+- Deployment of pull requests one and two: Astra approved 7/7 checks; [signed run 51330369403](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51330369403) succeeded; live release `4e2db218348c92173cfb06550b62286fafb78a55d3a625a1c9407bb5186d35a6`; 30 live files match the merged commit.
+
+**Remaining work**
+
+- Merge, exact-main review, deployment and live readback of this change. Then pull requests four and five.
+
+**References**
+
+- [Map explorer contract](../docs/map-explorer.md)
+
 ## 2026-12-23 — Claude Code — Update the development tools
 
 **Outcome**
