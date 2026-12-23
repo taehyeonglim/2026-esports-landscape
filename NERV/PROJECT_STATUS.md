@@ -56,7 +56,7 @@
 
 ## Workspace note
 
-Preserve the untracked numbered copies in the original workspace. On 2026-12-23 five remain under `data/` (`resource-coverage.v3 2.json`, `schema.v3 2.json`, `site.v3 2.json`, `site.v3 3.json`, `sources.v3 2.json`), beside numbered copies of the generated `dist/`; the October count was 22. Their producer is unverified. No agent session deleted or committed them.
+Preserve the untracked numbered copies in the original workspace. On 2026-12-23 five remain under `data/` (`resource-coverage.v3 2.json`, `schema.v3 2.json`, `site.v3 2.json`, `site.v3 3.json`, `sources.v3 2.json`), beside numbered copies of the generated `dist/`; the October count was 22. What produced or removed them is unverified; the December session neither changed nor committed any.
 
 Do not run in-place extraction in the original workspace: cleanup can remove extra GeoJSON files. This task uses an isolated worktree; the installed coordinator uses its own clone outside the synchronized Documents folder.
 
