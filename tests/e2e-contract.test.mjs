@@ -80,6 +80,7 @@ test("release graph resolves local links, all 17 GeoJSON regions, and checked ma
   assert.match(research, /href="\.\.\/index\.html#workspace"/);
   assert.match(research, /rel="icon"[^>]+\.\.\/assets\/favicon-32\.png/);
   assert.match(research, /src="\.\.\/src\/research\.js"/);
+  assert.match(research, /href="\.\.\/data\/source-crosswalk\.v1\.json"/, "the only copy of the source crosswalk must be linked");
   assert.match(research, /id="research-load-error"[^>]*role="alert"/);
   assert.match(research, /<(?:ul)[^>]*id="(?:typology-axes|negative-evidence|data-gaps|site-notes)"/);
   assert.match(researchScript, /미기록/);
@@ -117,7 +118,7 @@ test("release graph resolves local links, all 17 GeoJSON regions, and checked ma
   }
   const expectedGeo = new Set(data.regions.map((region) => region.geojson_ref));
   assert.deepEqual(new Set([...paths].filter((entry) => entry.startsWith("geo/regions/"))), expectedGeo);
-  for (const required of ["index.html", "research/index.html", "src/research.js", "src/landscape.js", "styles/shell.css", "styles/research.css", "data/site.v3.json", "data/national-map.v1.json", "input-provenance.json"]) assert.ok(paths.has(required));
+  for (const required of ["index.html", "research/index.html", "src/research.js", "src/landscape.js", "styles/shell.css", "styles/research.css", "data/site.v3.json", "data/source-crosswalk.v1.json", "data/national-map.v1.json", "input-provenance.json"]) assert.ok(paths.has(required));
   assert.ok(!paths.has("release-manifest.json"), "self artifact must not affect release identity");
   assert.deepEqual(
     [...paths].sort(),

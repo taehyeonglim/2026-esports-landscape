@@ -384,7 +384,8 @@ PYTHONPATH=src python3 -m esports_data.review_discovery \
 - `data_gaps`: 확정하지 못한 주장과 다음 검증 경로
 - `typology_axes`: 사례를 분류하는 유형화 축
 - `coverage_by_category`: 카테고리별 공개자료 범위
-- `raw_source_crosswalk`: 기존 출처와 정규화된 출처의 연결
+
+기존 출처와 정규화된 출처의 연결은 [`data/source-crosswalk.v1.json`](data/source-crosswalk.v1.json)에 따로 있습니다. 2026-12-24까지는 `site.v3.json`도 같은 목록을 `raw_source_crosswalk`로 되풀이했습니다. 이 항목을 읽던 프로그램은 별도 파일의 `crosswalk`를 읽으면 됩니다.
 
 각 공개 사례는 안정적인 ID, 지역, 카테고리, 자원 유형, 범위, 근거 및 출처 참조를 가집니다. `operational_status`는 현재 운영 상태이고 `confidence`는 근거 평가이므로 서로 대체할 수 없습니다. 신뢰도가 높더라도 현재 상태가 자동으로 검증되는 것은 아닙니다.
 

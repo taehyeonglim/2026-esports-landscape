@@ -2,6 +2,33 @@
 
 Newest entries go first. Keep entries concise and link to durable artifacts.
 
+## 2026-12-24 — Claude Code — Source crosswalk published once
+
+**Outcome**
+
+- `data/site.v3.json` no longer repeats the source crosswalk as `raw_source_crosswalk`. The owner approved this on 2026-12-24. The same 235 rows stay public in `data/source-crosswalk.v1.json`, and the research page now links that file, which no page did before.
+- This one field changes the v3 data contract: the schema now rejects it, and [the contract](../docs/data-contract.md) tells its readers where the rows are. Entries, sources, record hashes, approvals and private drafts are unaffected.
+- The release reviewer's input falls from 1,038,853 to 876,794 characters by the size check, and each page downloads 14,503 fewer compressed bytes. There is room for about 90 new cases instead of about five.
+
+**Decisions**
+
+- The validator compares every row of the separate file with a complete rebuilt row, because the schema no longer describes the shape of a row.
+- The data limits in `config/performance-budgets.v1.json` stay where they were. At the usual 10% above today's size they would stop a refresh after about 25 cases, against the purpose of the change.
+
+**Verification**
+
+- The new public file equals the former one without that field. Of the generated files only it and the published schema changed; `data/source-crosswalk.v1.json` kept its bytes.
+- The two new test assertions failed before the change. In scratch copies an extra field, a wrong source owner, a missing row, a repeated row and a repeated list in the site data each stopped the validator.
+- The complete local gate passed on the exported commit `9d0937b`: 378 browser tests in five browsers and on both maps, 74 unit, 135 Python, six built-site and one administrator test, type and size checks, and a reproducible build. Release `dc47acf6e7a95de0316f834a62011fec8b8d435d3c31437474eade77f245ebb3`.
+
+**Remaining work**
+
+- Release assessment, signed deployment and live readback follow the merge.
+
+**References**
+
+- [Data contract](../docs/data-contract.md), [project status](PROJECT_STATUS.md)
+
 ## 2026-12-24 — Claude Code — Movement deployed and upgrade closed
 
 **Outcome**
