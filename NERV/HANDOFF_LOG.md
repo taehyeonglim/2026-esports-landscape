@@ -13,7 +13,7 @@ Newest entries go first. Keep entries concise and link to durable artifacts.
 
 **Verification**
 
-- Type check, **59 JavaScript, 135 Python, six static, 180 public-browser and one administrator test**, size limits, extraction without diffs and reproducible hashes passed. Candidate release `@@RELEASE@@` (**63 assets**).
+- Type check, **59 JavaScript, 135 Python, six static, 180 public-browser and one administrator test**, size limits, extraction without diffs and reproducible hashes passed. Candidate release `b50acd7b59f636f4a88bc2e7a32e8dd23ea22c923f8e960e20386ec78f44d450` (**63 assets**).
 - Deployment of pull requests one and two: Astra approved 7/7 checks; [signed run 51330369403](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51330369403) succeeded; live release `4e2db218348c92173cfb06550b62286fafb78a55d3a625a1c9407bb5186d35a6`; 30 live files match the merged commit.
 
 **Remaining work**
