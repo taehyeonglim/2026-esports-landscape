@@ -13,6 +13,12 @@ const RELIEF_FILES = ["src/relief-gl.js", "src/relief.js", "assets/national-reli
 const stage = (page) => page.locator(".national-map-stage");
 const toggle = (page) => page.locator("#map-view-toggle");
 const usesRelief = (page) => expect(stage(page)).toHaveAttribute("data-map-mode", "relief");
+/** Waits until the page has decided on the flat map. Its button stays hidden, not merely unlabelled, until then. */
+async function usesFlat(page) {
+  await expect(toggle(page)).not.toHaveAttribute("hidden");
+  await expect(toggle(page)).toHaveText("입체 지도로 보기");
+  await expect(stage(page)).not.toHaveAttribute("data-map-mode");
+}
 
 /** Opens the home page with a stored choice of map, or with none, and returns the paths it requests. */
 async function open(page, choice, address = "/index.html") {
@@ -132,20 +138,20 @@ test("the flat map comes first and relief files are requested only when they are
   for (const file of RELIEF_FILES) expect(requests.indexOf(file), file).toBeGreaterThan(requests.indexOf("data/national-map.v1.json"));
 
   await toggle(page).click();
-  await expect(stage(page)).not.toHaveAttribute("data-map-mode");
+  await usesFlat(page);
   requests.length = 0;
   await page.reload();
-  await expect(toggle(page)).toHaveText("입체 지도로 보기");
+  await usesFlat(page);
   expect(requests.filter((path) => /relief-gl|national-relief/.test(path))).toEqual([]);
 });
 
 test("the button switches between the two maps and remembers the choice outside the address", async ({ page, browserName }) => {
   await open(page, "flat", "/index.html?region=busan&q=e");
   await needsWebGL2(page, browserName);
+  await usesFlat(page);
   // On a phone the button waits behind the open list.
   if (!await toggle(page).isVisible()) await page.locator("#show-map").click();
   const address = page.url();
-  await expect(stage(page)).not.toHaveAttribute("data-map-mode");
   const flat = page.locator('.national-region[data-region="busan"]');
   const styles = () => flat.evaluate((region) => {
     const { fill, fillOpacity } = getComputedStyle(region);
@@ -200,8 +206,7 @@ test("a slow device gets the flat map by default, but keeps a relief map that wa
   });
   await open(page);
   await needsWebGL2(page, browserName);
-  await expect(toggle(page)).toHaveText("입체 지도로 보기");
-  await expect(stage(page)).not.toHaveAttribute("data-map-mode");
+  await usesFlat(page);
   await expect(page.locator("#relief-error")).toBeHidden();
   await toggle(page).click();
   await usesRelief(page);

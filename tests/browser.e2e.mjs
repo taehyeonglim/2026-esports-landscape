@@ -644,7 +644,7 @@ test("the map keeps a usable size and no button covers a region's label or Jeju 
     await page.setViewportSize({ width, height });
     await page.goto(address);
     await expect(page.locator(".national-region")).toHaveCount(17);
-    await expect(page.locator("#map-view-toggle")).toHaveText(/지도로 보기/);
+    await expect(page.locator("#map-view-toggle")).not.toHaveAttribute("hidden");
     const layout = await page.evaluate(async () => {
       await document.fonts.ready;
       const buttons = [...document.querySelectorAll("#region-picker, #map-view-toggle")].filter((button) => button.getClientRects().length).map((button) => button.getBoundingClientRect());

@@ -103,7 +103,7 @@ export function renderNationalMap(svg, asset, model, { onSelect, onPreview } = {
   const anchors = { seoul: [155, 230], incheon: [100, 300], sejong: [130, 365], daejeon: [160, 415], gwangju: [120, 535], daegu: [580, 435], ulsan: [630, 515], busan: [575, 590] };
   // The middle of these regions is Seoul, a neighbour's label, Gwangju and an island that a label would cover.
   /** @type {Record<string, number[]>} */
-  const placed = { gyeonggi: [324, 300], gyeongbuk: [484, 394], jeonnam: [270, 577], jeju: [345, 715] };
+  const placed = { gyeonggi: [318, 300], gyeongbuk: [484, 394], jeonnam: [255, 577], jeju: [345, 715] };
   /** @type {ReturnType<typeof pathBounds>[]} */
   const boxes = [];
   const labels = svgElement("g");
