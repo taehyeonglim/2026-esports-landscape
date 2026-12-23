@@ -2,6 +2,30 @@
 
 Newest entries go first. Keep entries concise and link to durable artifacts.
 
+## 2026-12-23 — Claude Code — Correct the relief map's light in Safari
+
+**Outcome**
+
+- The relief map went live from `f53ab9c` at 23:28 KST. An independent review of all five pull requests then found that Safari, and so every iPhone, draws the light along coasts and borders at full strength. Regions look as if they had more documents than they do: Incheon, with 3, is nearly as bright as Busan, with 27.
+- WebKit ignores the request for a 2D canvas without transparency, so the faint strokes of that light lost their faintness on the way to the graphics processor. They are now painted on an opaque ground, which all browsers treat alike.
+- The colour test leaves out everything near an outline and had passed. A new test compares each region's mean lightness on the two maps, right up to the outlines, in all five browsers.
+- The phone screenshot of the release review now comes from WebKit. All five came from Chromium, where the fault does not show.
+
+**Verification**
+
+- The new test failed in WebKit only (Incheon 35 L* too bright on a desktop, 25 on a phone) and passes in all five browsers with the fix.
+- Every part of `npm run verify:release` passed: 70 unit, 135 Python, 6 static, 302 browser tests and 1 admin test, a reproducible build and unchanged data. The admin test failed once, while other tests loaded the computer, and passed four times out of four on its own. The local review server answers one connection at a time, so a spare connection that a browser opens and leaves idle holds up every request; this change does not touch it. Expected release `f161f5d24a3353093f574de586704c4aa5aae77667c158bea0072bd1da14ceb6` (65 assets).
+- Deployment of pull request four with [PR #41](https://github.com/taehyeonglim/2026-esports-landscape/pull/41): Astra approved 7/7 checks; [signed run 51354314208](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51354314208) succeeded; live release `06ef315be3a6da724306255e3e6e0891a5dbda41198e2304d493611d6badb1e8`; 32 live files match the merged commit.
+
+**Remaining work**
+
+- Merge, exact-main review, deployment and live readback of this change. Then pull request five, motion, with the other findings of that review.
+- Nobody has looked at the map on a real iPhone yet.
+
+**References**
+
+- [Relief map source and rules](../docs/relief-map.md)
+
 ## 2026-12-23 — Claude Code — Shorten what the release reviewer reads
 
 **Outcome**
