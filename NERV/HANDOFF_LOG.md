@@ -20,10 +20,13 @@ Newest entries go first. Keep entries concise and link to durable artifacts.
 - The new public file equals the former one without that field. Of the generated files only it and the published schema changed; `data/source-crosswalk.v1.json` kept its bytes.
 - The two new test assertions failed before the change. In scratch copies an extra field, a wrong source owner, a missing row, a repeated row and a repeated list in the site data each stopped the validator.
 - The complete local gate passed on the exported commit `9d0937b`: 378 browser tests in five browsers and on both maps, 74 unit, 135 Python, six built-site and one administrator test, type and size checks, and a reproducible build. Release `dc47acf6e7a95de0316f834a62011fec8b8d435d3c31437474eade77f245ebb3`.
+- [PR #45](https://github.com/taehyeonglim/2026-esports-landscape/pull/45) merged as `fc94935839c18d7a76db2f6b18db5c9e73f66fd3`. Astra approved 7/7 checks without blockers; [push CI 51446350010](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51446350010) and [signed run 51448185357](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51448185357) succeeded; deployed at 07:20 KST with the release of the local gate.
+- On the live site the public data has no `raw_source_crosswalk`, the separate file is unchanged, and the research page opens it from its new link in Chrome and in Safari's engine at phone size. 33 files match the merged commit, and region selection, list, detail and browser back work on both maps.
 
 **Remaining work**
 
-- Release assessment, signed deployment and live readback follow the merge.
+- The published schema no longer describes a crosswalk row; the contract page and the validator do. A schema of its own for that file is open.
+- The open points of the previous entry stay open, except the decision on `raw_source_crosswalk`, which this change settles.
 
 **References**
 
