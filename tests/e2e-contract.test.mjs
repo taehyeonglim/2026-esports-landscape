@@ -46,7 +46,7 @@ test("public DOM exposes the map-first workspace with one national map and respo
   assert.match(html, /시·도 공식 순서로 비교합니다/);
   for (const selector of ["national-map", "map-readout", "region-shortcuts", "map-context", "snapshot", "selected", "editorial-insights", "featured-stories", "load-more"]) assert.match(html, new RegExp(`id="${selector}"`));
   assert.doesNotMatch(html, /id="region-map"|id="region-lens"|class="story-break"/);
-  assert.match(html, /assets\/esports-landscape-mark\.png/);
+  assert.match(html, /<img src="assets\/icon-192\.png" width="192"/, "the 30px header mark must not download the 1024px original");
   assert.match(html, /rel="icon"[^>]+assets\/favicon-32\.png/);
   assert.match(html, /href="https:\/\/github\.com\/taehyeonglim"/);
   assert.match(html, />Taehyeong Lim<\/a>/);

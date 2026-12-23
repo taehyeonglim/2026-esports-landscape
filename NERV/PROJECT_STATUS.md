@@ -1,8 +1,8 @@
 # Project status
 
-- Last updated: **2026-10-04 KST**; maintainer handoff: **Codex**.
+- Last updated: **2026-12-23 KST**; maintainer handoff: **Claude Code**.
 - Canonical branch: **main**. Latest deployed public implementation: **f3f44a9653ca2bab62561297bb75877249f50c60**, the social thumbnail from [PR #35](https://github.com/taehyeonglim/2026-esports-landscape/pull/35). Data remains the owner-approved October refresh from PR #26.
-- This NERV closeout records completed implementation delivery and changes no public release assets. Refer to Git for its containing main commit.
+- **In progress (owner-approved 2026-12-23): real-time relief map and development foundation**, delivered as five small pull requests: (1) type and size checks, (2) development-tool updates, (3) restore Dokdo on the national map, (4) WebGL2 relief map over the existing SVG, (5) motion. Data, filters, URLs, archival geometry and the release gates stay as they are. Each entry in the log records what has shipped.
 
 ## Product and data
 
@@ -19,6 +19,12 @@
 - Every archival operational status remains `needs_review`. Approval covers the stated evidence changes, not ongoing operation. This is targeted official-source catch-up, not a nationwide census or complete re-verification of the prior 75 cases.
 - Added two exact-host [site evidence publishers](../config/site-evidence-publishers.v1.json); the protected snapshot registry remains at 18 education authorities. Human confirmation, PII screening, source ownership and prior-hash controls remain active.
 - Workbench default/review dates now use `Asia/Seoul`; valid Korean review dates are no longer rejected as future dates near the UTC boundary. Extraction and validation logs report the full approved projection.
+
+## Development checks
+
+- `npm run typecheck` checks every `src/*.js` module against `src/types.d.ts` with TypeScript 7.1.2. Annotations are JSDoc, so published files remain byte copies of the source.
+- `npm run check:budgets` limits what each built page downloads for its first view and the size of the release-review evidence. Limits: [performance budgets](../config/performance-budgets.v1.json). Both checks are part of `verify:release`.
+- Homebrew moved the Mac's default `python3` to 3.15.3 on 2026-12-11, without `jsonschema`. `npm run test:operations` now picks an installed Python 3.11+ that has it and stops if none does; the global Python installations were not changed.
 
 ## Verified release and delivery
 
@@ -50,7 +56,7 @@
 
 ## Workspace note
 
-Preserve all **22 untracked numbered copies** in the original workspace, including `data/site.v3 2.json`, `migrations/v2-to-v3 2.json`, 13 extra GeoJSON files and other copies. Their producer is unverified. None were deleted or committed.
+Preserve the untracked numbered copies in the original workspace. On 2026-12-23 five remain under `data/` (`resource-coverage.v3 2.json`, `schema.v3 2.json`, `site.v3 2.json`, `site.v3 3.json`, `sources.v3 2.json`), beside numbered copies of the generated `dist/`; the October count was 22. What produced or removed them is unverified; the December session neither changed nor committed any.
 
 Do not run in-place extraction in the original workspace: cleanup can remove extra GeoJSON files. This task uses an isolated worktree; the installed coordinator uses its own clone outside the synchronized Documents folder.
 

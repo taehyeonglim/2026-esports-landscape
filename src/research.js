@@ -1,3 +1,4 @@
+/** @import { CaseSite, CategoryCount, DataGap, Entry, NegativeEvidence, Region, Site, SiteNote, TypologyAxis } from "./types.js" */
 import { caseSite, isReferenceRecord } from "./record-scope.js";
 import { normalizeSchoolLevel } from "./school-level.js";
 const dataUrl = new URL("../data/site.v3.json", import.meta.url);
@@ -18,6 +19,7 @@ const RENDER_TARGETS = [
   "#boundary-license",
 ];
 
+/** @param {string} tag @param {unknown} [text] @param {string | null} [className] */
 function element(tag, text, className) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -25,20 +27,24 @@ function element(tag, text, className) {
   return node;
 }
 
+/** @param {ParentNode} parent @param {string} tag @param {unknown} text @param {string} [className] */
 function appendText(parent, tag, text, className) {
   const node = element(tag, text, className);
   parent.append(node);
   return node;
 }
 
+/** @param {SiteNote} note */
 function displayNote(note) {
   return typeof note === "string" ? note : note?.note ?? "";
 }
 
+/** @param {Region[]} regions @param {string} id */
 function regionName(regions, id) {
   return regions.find((region) => region.id === id)?.short_name ?? "미기록";
 }
 
+/** @param {CaseSite} data @param {ParentNode} target */
 function renderFacts(data, target) {
   const statusCounts = Object.fromEntries([...OPERATIONAL_STATUS_VALUES].map((status) => [status, data.entries.filter((entry) => entry.operational_status === status).length]));
   const resourceCounts = Object.fromEntries([...RESOURCE_TYPE_VALUES].map((type) => [type, data.entries.filter((entry) => entry.resource_type === type).length]));
@@ -61,9 +67,10 @@ function renderFacts(data, target) {
   }
 }
 
+/** @param {Site} data */
 export function currentTypology(data) {
   data = caseSite(data);
-  const count = (entries, key) => {
+  const count = (/** @type {Entry[]} */ entries, /** @type {"category" | "school_level"} */ key) => {
     const counts = new Map();
     for (const entry of entries) {
       const label = (key === "school_level" ? normalizeSchoolLevel(entry[key]) : entry[key]) || "미기록";
@@ -73,7 +80,7 @@ export function currentTypology(data) {
       .map(([label, total]) => `${label} ${total}건`);
   };
   const represented = new Set(data.entries.map(entry => entry.region_id));
-  const scope = value => data.entries.filter(entry => entry.scope === value).length;
+  const scope = (/** @type {string} */ value) => data.entries.filter(entry => entry.scope === value).length;
   const busan = data.entries.filter(entry => entry.region_id === "busan");
   return data.typology_axes.map(axis => {
     let values;
@@ -99,6 +106,7 @@ export function currentTypology(data) {
   });
 }
 
+/** @param {TypologyAxis[]} axes @param {ParentNode} target */
 function renderTypology(axes, target) {
   for (const axis of axes ?? []) {
     const item = element("li", null, "axis");
@@ -111,6 +119,7 @@ function renderTypology(axes, target) {
   }
 }
 
+/** @param {CategoryCount[]} coverage @param {ParentNode} target */
 function renderCoverage(coverage, target) {
   const highest = Math.max(1, ...(coverage ?? []).map((item) => Number(item.count) || 0));
   for (const item of coverage ?? []) {
@@ -126,14 +135,15 @@ function renderCoverage(coverage, target) {
   }
 }
 
-function renderRecords(records, regions, kind, target) {
+/** @param {(NegativeEvidence | DataGap)[]} records @param {Region[]} regions @param {ParentNode} target */
+function renderRecords(records, regions, target) {
   for (const record of records ?? []) {
     const item = element("li");
     const article = element("article", null, "record");
-    const title = kind === "gap" ? record.gap : record.finding;
+    const title = "gap" in record ? record.gap : record.finding;
     appendText(article, "h3", `${regionName(regions, record.region_id)} · ${record.school_level ?? "미기록"}`);
     appendText(article, "p", title);
-    if (kind === "gap") appendText(article, "p", `다음 확인: ${record.next_check ?? "미기록"}`);
+    if ("gap" in record) appendText(article, "p", `다음 확인: ${record.next_check ?? "미기록"}`);
     else appendText(article, "p", `검색 범위: ${record.query ?? "미기록"}`);
     appendText(article, "small", `접근일 ${record.date_accessed ?? "미기록"} · 신뢰도 ${record.confidence ?? "미기록"}`);
     item.append(article);
@@ -141,6 +151,7 @@ function renderRecords(records, regions, kind, target) {
   }
 }
 
+/** @param {SiteNote[]} notes @param {ParentNode} target */
 function renderNotes(notes, target) {
   for (const note of notes ?? []) {
     const text = displayNote(note);
@@ -154,6 +165,7 @@ function renderNotes(notes, target) {
   }
 }
 
+/** @param {Site} data @param {Node} coordinate @param {Node} license */
 function renderSpatialMetadata(data, coordinate, license) {
   coordinate.textContent = data.meta.coord_source;
   const licenses = [...new Set(data.regions.map((region) => region.boundary_license).filter(Boolean))];
@@ -161,14 +173,17 @@ function renderSpatialMetadata(data, coordinate, license) {
   license.textContent = [sources.join("; "), licenses.join("; ")].filter(Boolean).join(" · ");
 }
 
+/** @param {unknown} condition @param {string} message @returns {asserts condition} */
 function requireInvariant(condition, message) {
   if (!condition) throw new TypeError(`Invalid research data: ${message}`);
 }
 
+/** @param {unknown} value @param {string} message */
 function requireString(value, message) {
   requireInvariant(typeof value === "string" && value.trim() !== "", message);
 }
 
+/** @param {unknown} value @param {string} message */
 function requireStringArray(value, message, { allowEmpty = false } = {}) {
   requireInvariant(
     Array.isArray(value)
@@ -184,6 +199,7 @@ const RESOURCE_TYPE_VALUES = new Set(["school", "event", "facility", "other"]);
 const SOURCE_VERIFICATION_VALUES = new Set(["needs_review", "verified", "rejected"]);
 
 
+/** @param {Site} data */
 export function validateResearchData(data) {
   requireInvariant(data && typeof data === "object" && !Array.isArray(data), "payload");
   requireInvariant(data.schema_version === EXPECTED_SCHEMA_VERSION, "schema_version");
@@ -241,7 +257,7 @@ export function validateResearchData(data) {
     requireInvariant(SOURCE_VERIFICATION_VALUES.has(source.verification_status), `source verification for ${source.id}`);
     requireInvariant(entryIds.has(source.entry_id), `source owner for ${source.id}`);
     const owner = data.entries.find((entry) => entry.id === source.entry_id);
-    requireInvariant(owner.source_ids.includes(source.id), `source reverse ownership for ${source.id}`);
+    requireInvariant(owner?.source_ids.includes(source.id), `source reverse ownership for ${source.id}`);
   }
   requireInvariant(sourceIds.size === data.sources.length, "unique source id and entry reference");
   const coverageCategories = new Set();
@@ -259,13 +275,13 @@ export function validateResearchData(data) {
   for (const record of data.negative_evidence) {
     requireString(record?.id, "negative evidence id");
     requireInvariant(regionIds.has(record.region_id), `negative evidence region for ${record?.id}`);
-    for (const key of ["school_level", "query", "source", "finding", "date_accessed"]) requireString(record?.[key], `negative evidence ${key} for ${record?.id}`);
+    for (const key of /** @type {const} */ (["school_level", "query", "source", "finding", "date_accessed"])) requireString(record?.[key], `negative evidence ${key} for ${record?.id}`);
     requireInvariant(CONFIDENCE_VALUES.has(record.confidence), `negative evidence confidence for ${record?.id}`);
   }
   for (const record of data.data_gaps) {
     requireString(record?.id, "data gap id");
     requireInvariant(regionIds.has(record.region_id), `data gap region for ${record?.id}`);
-    for (const key of ["category", "school_level", "gap", "next_check", "date_accessed"]) requireString(record?.[key], `data gap ${key} for ${record?.id}`);
+    for (const key of /** @type {const} */ (["category", "school_level", "gap", "next_check", "date_accessed"])) requireString(record?.[key], `data gap ${key} for ${record?.id}`);
     requireStringArray(record.evidence_ids, `data gap evidence for ${record?.id}`, { allowEmpty: true });
   }
   for (const note of data.site_notes) {
@@ -299,10 +315,10 @@ function renderTargets() {
   }));
 }
 
-export function renderResearch(data) {
-  validateResearchData(data);
-  const references = data.entries.filter(isReferenceRecord);
-  data = caseSite(data);
+/** @param {Site} site */
+export function renderResearch(site) {
+  const references = validateResearchData(site).entries.filter(isReferenceRecord);
+  const data = caseSite(site);
   const targets = renderTargets();
   const fragments = Object.fromEntries(RENDER_TARGETS.map((selector) => [selector, document.createDocumentFragment()]));
   renderFacts(data, fragments["#dataset-facts"]);
@@ -317,8 +333,8 @@ export function renderResearch(data) {
   }
   renderTypology(currentTypology(data), fragments["#typology-axes"]);
   renderCoverage(data.coverage_by_category, fragments["#coverage-by-category"]);
-  renderRecords(data.negative_evidence, data.regions, "negative", fragments["#negative-evidence"]);
-  renderRecords(data.data_gaps, data.regions, "gap", fragments["#data-gaps"]);
+  renderRecords(data.negative_evidence, data.regions, fragments["#negative-evidence"]);
+  renderRecords(data.data_gaps, data.regions, fragments["#data-gaps"]);
   renderNotes(data.site_notes, fragments["#site-notes"]);
   renderSpatialMetadata(data, fragments["#coordinate-source"], fragments["#boundary-license"]);
   for (const selector of RENDER_TARGETS) targets[selector].replaceChildren(fragments[selector]);
@@ -326,14 +342,14 @@ export function renderResearch(data) {
 
 function showFailure() {
   for (const selector of RENDER_TARGETS) document.querySelector(selector)?.replaceChildren();
-  const alert = document.querySelector("#research-load-error");
+  const alert = /** @type {HTMLElement | null} */ (document.querySelector("#research-load-error"));
   if (alert) alert.hidden = false;
 }
 
 async function boot() {
   try {
     renderResearch(await loadResearch());
-    const alert = document.querySelector("#research-load-error");
+    const alert = /** @type {HTMLElement | null} */ (document.querySelector("#research-load-error"));
     if (alert) alert.hidden = true;
   } catch (error) {
     console.error("Research data loading or rendering failed:", error);

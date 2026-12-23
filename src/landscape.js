@@ -1,14 +1,19 @@
+/** @import { Entry, Landscape, NationalMap, Region, RegionSummary } from "./types.js" */
+
 const DENSITY_LEVELS = 5;
 
+/** @param {unknown[]} value @param {string} label */
 function requireArray(value, label) {
   if (!Array.isArray(value)) throw new TypeError(`${label} must be an array.`);
   return value;
 }
 
+/** @param {Entry} left @param {Entry} right */
 function recentFirst(left, right) {
   return String(right.year || "").localeCompare(String(left.year || ""), "ko") || left.name.localeCompare(right.name, "ko");
 }
 
+/** @param {Entry[]} entries @param {Region[]} regions @param {{ maximum?: number }} [scale] @returns {Landscape} */
 export function landscapeModel(entries, regions, { maximum: scaleMaximum } = {}) {
   requireArray(entries, "entries");
   requireArray(regions, "regions");
@@ -23,6 +28,7 @@ export function landscapeModel(entries, regions, { maximum: scaleMaximum } = {})
       name: region.name,
       shortName: region.short_name || region.name,
       total: regionEntries.length,
+      density: 0,
       categoryTotals,
       entries: regionEntries,
       featured: regionEntries.slice(0, 3),
@@ -42,20 +48,26 @@ export function landscapeModel(entries, regions, { maximum: scaleMaximum } = {})
   return { regions: models, byId, total, maximum, step, nationalCategoryTotals, topRegions };
 }
 
+/** @template {keyof SVGElementTagNameMap} K @param {K} name */
 function svgElement(name) {
   return document.createElementNS("http://www.w3.org/2000/svg", name);
 }
 
+/** @param {string} path */
 function pathBounds(path) {
   // The v1 asset contains polygon M/L/Z paths. Computing bounds from its vertices
   // also works when a direct link initially hides the map on a compact screen.
-  if (/[^MLZ\d.,\s-]/i.test(path)) throw new TypeError("Unsupported map polygon path.");
-  const values = path.match(/-?\d+(?:\.\d+)?/g).map(Number);
+  const values = path.match(/-?\d+(?:\.\d+)?/g)?.map(Number);
+  if (!values || /[^MLZ\d.,\s-]/i.test(path)) throw new TypeError("Unsupported map polygon path.");
   const xs = values.filter((_, i) => i % 2 === 0);
   const ys = values.filter((_, i) => i % 2 === 1);
   return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
 }
 
+/**
+ * @param {SVGSVGElement} svg @param {NationalMap} asset @param {Landscape} model
+ * @param {{ onSelect?: (regionId: string) => void, onPreview?: (regionId: string) => void }} [handlers]
+ */
 export function renderNationalMap(svg, asset, model, { onSelect, onPreview } = {}) {
   if (!asset || asset.schema_version !== 1 || !Array.isArray(asset.regions) || asset.regions.length !== model.regions.length) {
     throw new TypeError("National map asset must cover every landscape region.");
@@ -87,40 +99,42 @@ export function renderNationalMap(svg, asset, model, { onSelect, onPreview } = {
   svg.replaceChildren(group);
   // Layout anchors for metro labels, not venue coordinates. Leader lines connect
   // the text to the existing administrative shape; all regions have button alternatives.
+  /** @type {Record<string, number[]>} */
   const anchors = { seoul: [155, 230], incheon: [100, 300], sejong: [130, 365], daejeon: [160, 415], gwangju: [120, 535], daegu: [580, 435], ulsan: [630, 515], busan: [575, 590] };
-  const bounds = new Map(asset.regions.map(shape => [shape.id, pathBounds(shape.path)]));
-  const boxes = [...bounds.values()];
+  /** @type {ReturnType<typeof pathBounds>[]} */
+  const boxes = [];
   const labels = svgElement("g");
   labels.setAttribute("aria-hidden", "true");
   labels.classList.add("map-labels");
-  for (const path of group.children) {
-    const region = model.byId.get(path.dataset.region);
-    const box = bounds.get(region.id);
+  for (const shape of asset.regions) {
+    const region = /** @type {RegionSummary} */ (model.byId.get(shape.id));
+    const box = pathBounds(shape.path);
+    boxes.push(box);
     const center = [(box.left + box.right) / 2, (box.top + box.bottom) / 2];
     const [x, y] = anchors[region.id] || (region.id === "gyeonggi" ? [center[0] + 35, center[1] + 35] : center);
     if (anchors[region.id]) {
       const line = svgElement("line");
-      ["x1", "y1", "x2", "y2"].forEach((key, i) => line.setAttribute(key, [...center, x, y][i]));
+      ["x1", "y1", "x2", "y2"].forEach((key, i) => line.setAttribute(key, String([...center, x, y][i])));
       labels.append(line);
     }
     boxes.push({ left: x - 75, right: x + 75, top: y - 30, bottom: y + 30 });
     const label = svgElement("text");
-    label.setAttribute("x", x);
-    label.setAttribute("y", y);
+    label.setAttribute("x", String(x));
+    label.setAttribute("y", String(y));
     label.dataset.regionLabel = region.id;
     const count = svgElement("tspan");
     count.classList.add("map-label-count");
     count.setAttribute("dx", "4");
-    count.textContent = region.total;
+    count.textContent = String(region.total);
     label.append(`${region.shortName} `, count);
     const target = svgElement("g");
     target.dataset.regionLabelTarget = region.id;
     target.classList.add("map-label-target");
     const hit = svgElement("rect");
-    hit.setAttribute("x", x - 65);
-    hit.setAttribute("y", y - 25);
-    hit.setAttribute("width", 130);
-    hit.setAttribute("height", 50);
+    hit.setAttribute("x", String(x - 65));
+    hit.setAttribute("y", String(y - 25));
+    hit.setAttribute("width", "130");
+    hit.setAttribute("height", "50");
     target.append(hit, label);
     target.addEventListener("click", () => onSelect?.(region.id));
     labels.append(target);
@@ -134,24 +148,27 @@ export function renderNationalMap(svg, asset, model, { onSelect, onPreview } = {
 
 }
 
+/** @param {SVGSVGElement} svg @param {string | null} selectedRegion @param {Landscape} [model] */
 export function updateNationalMap(svg, selectedRegion, model) {
-  svg.querySelectorAll("[data-region]").forEach((path) => {
-    const selected = path.dataset.region === selectedRegion;
+  /** @type {NodeListOf<SVGPathElement>} */ (svg.querySelectorAll("[data-region]")).forEach((path) => {
+    const id = path.dataset.region ?? "";
+    const selected = id === selectedRegion;
     path.classList.toggle("is-selected", selected);
     path.setAttribute("aria-pressed", String(selected));
-    const region = model?.byId.get(path.dataset.region);
+    const region = model?.byId.get(id);
     if (region) {
       path.dataset.density = String(region.density);
       path.setAttribute("aria-label", `${region.name}, 현재 조건의 공개자료 ${region.total}건`);
     }
   });
-  if (model) svg.querySelectorAll("[data-region-label]").forEach(label => {
-    const region = model.byId.get(label.dataset.regionLabel);
-    label.querySelector(".map-label-count").textContent = region.total;
+  if (model) /** @type {NodeListOf<SVGTextElement>} */ (svg.querySelectorAll("[data-region-label]")).forEach(label => {
+    const region = /** @type {RegionSummary} */ (model.byId.get(label.dataset.regionLabel ?? ""));
+    /** @type {SVGTSpanElement} */ (label.querySelector(".map-label-count")).textContent = String(region.total);
     label.classList.toggle("is-selected", region.id === selectedRegion);
   });
 }
 
+/** @param {HTMLElement} container @param {Landscape} model */
 export function renderMapLegend(container, model) {
   container.replaceChildren(...Array.from({ length: DENSITY_LEVELS + 1 }, (_, level) => {
     const item = document.createElement("span");
@@ -163,6 +180,7 @@ export function renderMapLegend(container, model) {
   }));
 }
 
+/** @param {HTMLElement} container @param {RegionSummary | null} [region] */
 export function renderMapReadout(container, region) {
   container.replaceChildren();
   const eyebrow = document.createElement("span");
@@ -176,10 +194,11 @@ export function renderMapReadout(container, region) {
   container.append(eyebrow, title, note);
 }
 
+/** @param {HTMLElement} container @param {Landscape} model @param {string | null} selectedRegion @param {(regionId: string) => void} onSelect */
 export function renderRegionShortcuts(container, model, selectedRegion, onSelect) {
   if (container.children.length === model.regions.length) {
-    for (const button of container.children) {
-      const region = model.byId.get(button.dataset.regionShortcut);
+    for (const button of /** @type {HTMLCollectionOf<HTMLButtonElement>} */ (container.children)) {
+      const region = /** @type {RegionSummary} */ (model.byId.get(button.dataset.regionShortcut ?? ""));
       button.textContent = `${region.shortName} ${region.total}`;
       button.setAttribute("aria-pressed", String(region.id === selectedRegion));
     }
@@ -196,6 +215,7 @@ export function renderRegionShortcuts(container, model, selectedRegion, onSelect
   }));
 }
 
+/** @param {HTMLElement} parent @param {string} tag @param {string} className @param {string} text */
 function appendText(parent, tag, className, text) {
   const element = document.createElement(tag);
   element.className = className;
@@ -204,6 +224,10 @@ function appendText(parent, tag, className, text) {
   return element;
 }
 
+/**
+ * @param {HTMLElement} container @param {Landscape} model @param {string | null} selectedRegion
+ * @param {{ onCategory?: (regionId: string | null, category: string) => void, onEntry?: (id: string) => void, onRegion?: (id: string) => void }} [handlers]
+ */
 export function renderRegionLens(container, model, selectedRegion, { onCategory, onEntry, onRegion } = {}) {
   const region = selectedRegion ? model.byId.get(selectedRegion) : null;
   container.replaceChildren();

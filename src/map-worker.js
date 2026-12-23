@@ -1,10 +1,12 @@
 import { regionGeoUrl, validateRegionGeoJson } from "./region-loader.js";
 import { projectGeoJson } from "./projection.js";
 
+/** @param {unknown} error */
 function errorMessage(error) {
   return error instanceof Error ? error.message : String(error);
 }
 
+/** @param {unknown} error */
 function fail(error) {
   return { ok: false, error: errorMessage(error) };
 }
@@ -15,7 +17,7 @@ self.addEventListener("message", async (event) => {
   if (handled) return;
   handled = true;
   const { baseUrl, origin, regionId, requestId } = event.data || {};
-  const respond = (payload) => {
+  const respond = (/** @type {object} */ payload) => {
     self.postMessage({ ...payload, requestId });
     self.close();
   };

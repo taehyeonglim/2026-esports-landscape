@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "measurement": "First-view bytes of each built page. Text files count gzipped; fonts and images count as stored. Review evidence counts the bundle that automation/astra-release.py sends, which stops at 1800000 bytes.",
+  "pages": {
+    "index.html": {
+      "data": ["data/site.v3.json", "data/national-map.v1.json"],
+      "max_bytes": { "document": 4500, "scripts": 34000, "styles": 9900, "fonts": 600000, "images": 28000, "data": 114000 }
+    },
+    "research/index.html": {
+      "data": ["data/site.v3.json"],
+      "max_bytes": { "document": 3000, "scripts": 7600, "styles": 4600, "fonts": 600000, "images": 28000, "data": 80000 }
+    }
+  },
+  "review_evidence": {
+    "max_bytes": 1700000,
+    "log_bytes": 200000,
+    "files": [
+      "index.html", "research/index.html", "data/site.v3.json",
+      ".github/workflows/pages.yml", "docs/astra-release.md", "tests/browser.e2e.mjs", "tests/e2e-contract.test.mjs",
+      "scripts/validate-data.mjs", "scripts/review-overlay.mjs", "scripts/verify-release.mjs"
+    ],
+    "patterns": ["src/*.js", "styles/*.css", "scripts/astra-*.mjs", "automation/*.py"]
+  }
+}

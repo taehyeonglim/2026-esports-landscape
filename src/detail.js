@@ -1,12 +1,15 @@
+/** @import { CaseEntry, Source } from "./types.js" */
 import { reviewState, REVIEW_LABELS } from "./review-status.js";
 import { CONFIDENCE_LABELS, OPERATIONAL_STATUS_LABELS, SCOPE_LABELS, SOURCE_LABELS, TYPE_LABELS } from "./cards.js";
 const SOURCE_VERIFICATION_LABELS = Object.freeze({ needs_review: "확인 필요", verified: "검증됨", rejected: "제외됨" });
 
+/** @param {unknown} item */
 function value(item, fallback = "미확인") {
   if (Array.isArray(item)) return item.length ? item.join(", ") : fallback;
   return item == null || item === "" ? fallback : String(item);
 }
 
+/** @param {unknown} raw */
 function safeHttpUrl(raw) {
   try {
     const url = new URL(String(raw));
@@ -16,6 +19,7 @@ function safeHttpUrl(raw) {
   }
 }
 
+/** @param {string} label @param {unknown} item */
 function field(label, item) {
   const wrapper = document.createElement("div");
   const term = document.createElement("dt");
@@ -26,6 +30,7 @@ function field(label, item) {
   return wrapper;
 }
 
+/** @param {HTMLElement} container @param {CaseEntry} entry @param {Source[]} [sources] */
 export function renderDetail(container, entry, sources = []) {
   const heading = document.createElement("h2");
   heading.id = "detail-heading";
@@ -76,7 +81,7 @@ export function renderDetail(container, entry, sources = []) {
       raw.textContent = source.raw;
       const links = document.createElement("ul");
       links.className = "source-links";
-      const safeUrls = source.urls.map(safeHttpUrl).filter(Boolean);
+      const safeUrls = source.urls.map(safeHttpUrl).filter((url) => url !== null);
       if (safeUrls.length === 0) {
         const noLink = document.createElement("li");
         noLink.textContent = "안전한 웹 출처 링크가 등록되지 않았습니다.";
@@ -106,7 +111,7 @@ export function renderDetail(container, entry, sources = []) {
   const facts = document.createElement("dl");
   facts.className = "detail-facts";
   const checked = entry.status_checked_at || "최근 확인일 미확인";
-  [
+  /** @type {[string, unknown][]} */ ([
     ["세부 유형", entry.subtype], ["유형 설명", entry.subtype_note], ["근거 검토", REVIEW_LABELS[reviewState(entry)]],
     ["최근 검토 시도", entry.operational_review?.checked_at], ["다음 검토일", entry.operational_review?.next_review_at],
     ["출처 ID", sources.map(source => source.id)],
@@ -115,7 +120,7 @@ export function renderDetail(container, entry, sources = []) {
     ["주소", entry.address], ["연도", entry.year], ["종목", entry.games], ["신뢰도", entry.confidence == null ? "미확인" : CONFIDENCE_LABELS[entry.confidence]],
     ["상태", OPERATIONAL_STATUS_LABELS[entry.operational_status]], ["최근 확인일", checked], ["출처 유형", SOURCE_LABELS[entry.source_kind]],
     ["상태 근거", entry.status_provenance || "독립 검증 근거 미확인"], ["상태 검토 사유", entry.review?.reason],
-  ].forEach(([label, item]) => facts.append(field(label, item)));
+  ]).forEach(([label, item]) => facts.append(field(label, item)));
   metadataDetails.append(metadataSummary, facts);
   container.replaceChildren(heading, summary, status, notes, limits, sourceHeading, list, metadataDetails);
   return heading;

@@ -1,10 +1,14 @@
+/** @import { FeatureCollection, GeoJson, MapLoadState } from "./types.js" */
+
 const REGION_ID = /^[a-z0-9][a-z0-9-]*$/u;
 
+/** @param {unknown} regionId */
 function requireRegionId(regionId) {
   if (typeof regionId !== "string" || !REGION_ID.test(regionId)) throw new TypeError("Invalid region id");
   return regionId;
 }
 
+/** @param {unknown} baseUrl */
 function requireBaseUrl(baseUrl) {
   if (typeof baseUrl !== "string" || baseUrl.length === 0 || baseUrl.startsWith("//")) {
     throw new TypeError("Base URL must be an absolute path or HTTP(S) URL");
@@ -13,12 +17,14 @@ function requireBaseUrl(baseUrl) {
   throw new TypeError("Base URL must be an absolute path or HTTP(S) URL");
 }
 
+/** @param {string | URL} value @param {string} label */
 function httpUrl(value, label) {
   const url = new URL(value);
   if (url.protocol !== "http:" && url.protocol !== "https:") throw new TypeError(`${label} must use HTTP(S)`);
   return url;
 }
 
+/** @param {unknown} baseUrl @param {unknown} regionId @param {string | null} [origin] */
 export function regionGeoUrl(baseUrl, regionId, origin) {
   const region = requireRegionId(regionId);
   const base = requireBaseUrl(baseUrl);
@@ -34,27 +40,32 @@ export function regionGeoUrl(baseUrl, regionId, origin) {
   return url.href;
 }
 
+/** @param {unknown} error */
 function errorMessage(error) {
   return error instanceof Error ? error.message : String(error);
 }
 
+/** @param {unknown} position */
 function validatePosition(position) {
   if (!Array.isArray(position) || position.length < 2 || !position.every(Number.isFinite)) throw new TypeError("GeoJSON coordinates must be finite positions");
 }
 
+/** @param {number[][]} ring */
 function validateRing(ring) {
   if (!Array.isArray(ring) || ring.length < 4) throw new TypeError("GeoJSON polygon rings must contain at least four positions");
   ring.forEach(validatePosition);
   const first = ring[0];
-  const last = ring.at(-1);
+  const last = ring[ring.length - 1];
   if (first[0] !== last[0] || first[1] !== last[1]) throw new TypeError("GeoJSON polygon rings must be closed");
 }
 
+/** @param {number[][][]} coordinates */
 function validatePolygon(coordinates) {
   if (!Array.isArray(coordinates) || coordinates.length === 0) throw new TypeError("GeoJSON Polygon must contain rings");
   coordinates.forEach(validateRing);
 }
 
+/** @param {GeoJson} geometry */
 function validateGeometry(geometry) {
   if (!geometry || typeof geometry !== "object") throw new TypeError("GeoJSON geometry is required");
   if (geometry.type === "Polygon") return validatePolygon(geometry.coordinates);
@@ -66,6 +77,7 @@ function validateGeometry(geometry) {
   throw new TypeError("GeoJSON geometry must be Polygon or MultiPolygon");
 }
 
+/** @param {FeatureCollection} geojson */
 export function validateRegionGeoJson(geojson) {
   if (!geojson || typeof geojson !== "object" || geojson.type !== "FeatureCollection" || !Array.isArray(geojson.features) || geojson.features.length === 0) {
     throw new TypeError("GeoJSON response must be a non-empty FeatureCollection");
@@ -79,15 +91,19 @@ export function validateRegionGeoJson(geojson) {
 
 /** Stale-safe, cache-backed GeoJSON loader. It has no dependency on rendering. */
 export class RegionLoader {
+  /** @param {{ baseUrl?: string, fetchImpl?: typeof fetch, origin?: string }} [options] */
   constructor({ baseUrl, fetchImpl, origin } = {}) {
     const fetcher = fetchImpl ?? globalThis.fetch?.bind(globalThis);
     if (typeof fetcher !== "function") throw new TypeError("fetchImpl is required");
     this.baseUrl = baseUrl;
     this.fetchImpl = fetcher;
     this.origin = origin;
+    /** @type {Map<string, FeatureCollection>} */
     this.cache = new Map();
+    /** @type {AbortController | null} */
     this.controller = null;
     this.generation = 0;
+    /** @type {MapLoadState} */
     this.state = { status: "idle", region: null, error: null, generation: 0 };
   }
 
@@ -95,6 +111,7 @@ export class RegionLoader {
     return { ...this.state };
   }
 
+  /** @param {string} [regionId] */
   clear(regionId) {
     if (regionId == null) this.cache.clear();
     else this.cache.delete(requireRegionId(regionId));
@@ -109,6 +126,7 @@ export class RegionLoader {
     }
   }
 
+  /** @param {string} regionId */
   async load(regionId) {
     const region = requireRegionId(regionId);
     const url = regionGeoUrl(this.baseUrl, region, this.origin);
@@ -132,7 +150,7 @@ export class RegionLoader {
       return geojson;
     } catch (error) {
       if (generation !== this.generation) return null;
-      if (error?.name === "AbortError") {
+      if (error instanceof Error && error.name === "AbortError") {
         this.state = { status: "idle", region, error: null, generation };
         return null;
       }

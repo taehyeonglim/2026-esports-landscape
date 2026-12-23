@@ -5,6 +5,7 @@ const ALIASES = new Map([
   ["대학", "대"], ["대학교", "대"],
 ]);
 
+/** @param {unknown} value */
 export function normalizeSchoolLevel(value) {
   const text = String(value ?? "").normalize("NFKC").trim();
   return ALIASES.get(text) ?? text;
