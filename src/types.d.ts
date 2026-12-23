@@ -225,7 +225,11 @@ export interface Landscape {
 export interface NationalMap {
   schema_version: number;
   view_box: string;
+  /** Turns longitude and latitude into the coordinates of `path`, for data laid over the outlines. */
+  projection: Pick<Projection, "minX" | "maxY" | "scale" | "offsetX" | "offsetY">;
   regions: { id: string; path: string }[];
+  /** Names of places too small to recognise from their outline. */
+  places: { name: string; region_id: string; x: number; y: number }[];
 }
 
 export interface Polygon { type: "Polygon"; coordinates: number[][][] }

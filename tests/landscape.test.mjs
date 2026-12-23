@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { landscapeModel } from "../src/landscape.js";
+import { geometryPath, projectPosition } from "../src/projection.js";
 import { initialPane, panelMode } from "../src/explorer-view.js";
 import { createAppState } from "../src/state.js";
 import { filterEntries } from "../src/search.js";
@@ -33,6 +34,22 @@ test("national map is a compact exact 17-region runtime asset", () => {
   assert.deepEqual(new Set(nationalMap.regions.map((region) => region.id)), new Set(site.regions.map((region) => region.id)));
   assert.ok(Buffer.byteLength(JSON.stringify(nationalMap)) <= 150_000);
   for (const region of nationalMap.regions) assert.match(region.path, /^M/);
+});
+
+test("national map keeps both Dokdo islets in Gyeongbuk at their source coordinates", async () => {
+  const source = JSON.parse(await readFile(new URL("../geo/regions/gyeongbuk.geojson", import.meta.url), "utf8"));
+  const islets = source.features.flatMap(({ geometry }) => geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates)
+    .filter(([outline]) => outline.every(([longitude]) => longitude > 131.5));
+  assert.equal(islets.length, 2);
+  const { path } = nationalMap.regions.find(({ id }) => id === "gyeongbuk");
+  for (const coordinates of islets) assert.ok(path.includes(geometryPath({ type: "Polygon", coordinates }, nationalMap.projection)));
+
+  const [dokdo, ...others] = nationalMap.places;
+  assert.deepEqual([dokdo.name, dokdo.region_id, others.length], ["독도", "gyeongbuk", 0]);
+  const [x, y] = projectPosition([131.867, 37.241], nationalMap.projection);
+  assert.ok(Math.hypot(dokdo.x - x, dokdo.y - y) < 0.5);
+  const [, , width, height] = nationalMap.view_box.split(" ").map(Number);
+  assert.ok(dokdo.x < width && dokdo.y < height);
 });
 
 test("landscape model fails closed when entries escape the region partition", () => {

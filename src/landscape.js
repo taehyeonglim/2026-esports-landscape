@@ -101,6 +101,9 @@ export function renderNationalMap(svg, asset, model, { onSelect, onPreview } = {
   // the text to the existing administrative shape; all regions have button alternatives.
   /** @type {Record<string, number[]>} */
   const anchors = { seoul: [155, 230], incheon: [100, 300], sejong: [130, 365], daejeon: [160, 415], gwangju: [120, 535], daegu: [580, 435], ulsan: [630, 515], busan: [575, 590] };
+  // Gyeonggi's outline is centred on Seoul and Gyeongbuk's reaches Dokdo, so their labels have a place of their own.
+  /** @type {Record<string, number[]>} */
+  const inland = { gyeonggi: [324.45, 300.6], gyeongbuk: [484, 394] };
   /** @type {ReturnType<typeof pathBounds>[]} */
   const boxes = [];
   const labels = svgElement("g");
@@ -111,7 +114,7 @@ export function renderNationalMap(svg, asset, model, { onSelect, onPreview } = {
     const box = pathBounds(shape.path);
     boxes.push(box);
     const center = [(box.left + box.right) / 2, (box.top + box.bottom) / 2];
-    const [x, y] = anchors[region.id] || (region.id === "gyeonggi" ? [center[0] + 35, center[1] + 35] : center);
+    const [x, y] = anchors[region.id] || inland[region.id] || center;
     if (anchors[region.id]) {
       const line = svgElement("line");
       ["x1", "y1", "x2", "y2"].forEach((key, i) => line.setAttribute(key, String([...center, x, y][i])));
@@ -139,6 +142,29 @@ export function renderNationalMap(svg, asset, model, { onSelect, onPreview } = {
     target.addEventListener("click", () => onSelect?.(region.id));
     labels.append(target);
   }
+  for (const place of asset.places) {
+    const target = svgElement("g");
+    target.classList.add("map-label-target");
+    target.dataset.placeRegion = place.region_id;
+    const hit = svgElement("rect");
+    hit.setAttribute("x", String(place.x - 70));
+    hit.setAttribute("y", String(place.y - 25));
+    hit.setAttribute("width", "80");
+    hit.setAttribute("height", "50");
+    const label = svgElement("text");
+    label.classList.add("map-place-label");
+    label.setAttribute("x", String(place.x - 12));
+    label.setAttribute("y", String(place.y));
+    label.dataset.placeLabel = place.name;
+    label.textContent = place.name;
+    const dot = svgElement("path");
+    dot.classList.add("map-place-dot");
+    dot.setAttribute("d", `M${place.x} ${place.y}h0`);
+    target.append(hit, label, dot);
+    target.addEventListener("click", () => onSelect?.(place.region_id));
+    labels.append(target);
+    boxes.push({ left: place.x - 70, right: place.x + 10, top: place.y - 30, bottom: place.y + 30 });
+  }
   svg.append(labels);
   // Include label hit areas and leader endpoints, even when the map is hidden.
   // SVG aspect fitting then responds naturally to every panel/viewport resize.
@@ -160,6 +186,9 @@ export function updateNationalMap(svg, selectedRegion, model) {
       path.dataset.density = String(region.density);
       path.setAttribute("aria-label", `${region.name}, 현재 조건의 공개자료 ${region.total}건`);
     }
+  });
+  /** @type {NodeListOf<SVGGElement>} */ (svg.querySelectorAll("[data-place-region]")).forEach((place) => {
+    place.classList.toggle("is-selected", place.dataset.placeRegion === selectedRegion);
   });
   if (model) /** @type {NodeListOf<SVGTextElement>} */ (svg.querySelectorAll("[data-region-label]")).forEach(label => {
     const region = /** @type {RegionSummary} */ (model.byId.get(label.dataset.regionLabel ?? ""));

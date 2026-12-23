@@ -813,6 +813,8 @@ async function start() {
     populateSelect(elements.status, optionValues("status").map((value) => ({ value, label: OPERATIONAL_STATUS_LABELS[value] })));
 
     state = decodeUrl(location.search, { allowed: allowed(), entries });
+    // Text typed before the data arrived is a search, not something to clear.
+    if (elements.search.value) state = appReducer(state, actions.setQuery(elements.search.value));
     pane = initialPane(state);
     if (encodeUrl(state, { allowed: allowed(), entries }) !== location.search) updateUrl("replace");
     bindEvents();

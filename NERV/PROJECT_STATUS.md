@@ -1,8 +1,8 @@
 # Project status
 
 - Last updated: **2026-12-23 KST**; maintainer handoff: **Claude Code**.
-- Canonical branch: **main**. Latest deployed public implementation: **f3f44a9653ca2bab62561297bb75877249f50c60**, the social thumbnail from [PR #35](https://github.com/taehyeonglim/2026-esports-landscape/pull/35). Data remains the owner-approved October refresh from PR #26.
-- **In progress (owner-approved 2026-12-23): real-time relief map and development foundation**, delivered as five small pull requests: (1) type and size checks, (2) development-tool updates, (3) restore Dokdo on the national map, (4) WebGL2 relief map over the existing SVG, (5) motion. Data, filters, URLs, archival geometry and the release gates stay as they are. Each entry in the log records what has shipped.
+- Canonical branch: **main**. Latest deployed public implementation: **e983ae18ac261005090df3f1958307d6448bddd0** from [PR #38](https://github.com/taehyeonglim/2026-esports-landscape/pull/38). Data remains the owner-approved October refresh from PR #26.
+- **In progress (owner-approved 2026-12-23): real-time relief map and development foundation**, delivered as five small pull requests: (1) type and size checks, (2) development-tool updates, (3) restore Dokdo on the national map, (4) WebGL2 relief map over the existing SVG, (5) motion. Data, filters, URLs, archival geometry and the release gates stay as they are. The first two are live; the third is this change. Each entry in the log records what has shipped.
 
 ## Product and data
 
@@ -12,6 +12,7 @@
 - Map labels use self-hosted Korean **Pretendard Medium (500)** with a thin 2px halo, tighter spacing and separately styled regular/tabular counts. The prior Pretendard Std font has no Hangul glyphs; the new unmodified upstream subset covers all 17 region names. Other page typography is unchanged; [font source, checksum and license](../styles/fonts/SOURCES.txt).
 - School-level choices, comparisons, state/shared URLs and research totals use [one alias mapping](../src/school-level.js). `고` and `고등학교` now include all **13 high-school cases (7 original + 6 newer)**; mixed/audience/unknown labels remain distinct. Raw archival values and source lineage are unchanged.
 - Selected map regions retain density fill, including zero matches, with dashed outlines and lime labels. SVG fitting includes labels/leader lines. Panel close, detail return and viewport changes preserve filters, list position, expansion and focus; direct URLs open the intended panel.
+- The national map now includes **both Dokdo islets** at their source position, with a dot and the name 독도. It belongs to Gyeongbuk: its count, colour and selection follow that region. The other 16 outlines are byte-identical; the asset also records its projection.
 - Archival graph: **243 records / 17 regions / 246 sources**, data cutoff **2026-10-04**. Immutable 230-record baseline and five legacy additions remain intact.
 - Public case search/comparison/map summaries: **83 cases / 86 case sources**. All **160 legacy regional display references** remain excluded and separated in the research appendix; no reference is reintroduced or duplicated.
 - Geographic typology: **36 regional cases**, **23 coordinate-eligible cases**, **13 regional cases without coordinates**, two nationwide/adjacent and 45 unknown scopes. Map summaries count documents, not activity rankings or venue pins.
@@ -28,15 +29,11 @@
 
 ## Verified release and delivery
 
-- Social thumbnail committed **1608d71**, pushed and merged as **f3f44a9** through [PR #35](https://github.com/taehyeonglim/2026-esports-landscape/pull/35). Local main synchronized with origin/main; merged implementation branch removed locally/remotely.
-- Complete verification passed locally, in the independent review checkout and in Actions: **48 JavaScript, 135 Python, six static contracts, 170 public-browser and one administrator scenario**, deterministic extraction and reproducible release hashes.
-- Both built HTML heads were independently parsed without JavaScript; page identity, absolute image URL, alternative text and real PNG dimensions/checksum match. The build includes the **2,133,422-byte** image. Manual **600×315 and 320×168** previews confirm readable title/year and unclipped composition.
-- Genuine exact-source Astra review of **f3f44a9**: **approved, 7/7 checks, no blockers**. This is release assessment, not factual certification or human usability approval.
-- [Push CI 37172060781](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/37172060781) succeeded; deployment skipped as designed. [Signed run 37172209392](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/37172209392): build, release gate and Pages deploy all **succeeded** on 2026-10-04 KST. The trusted coordinator recorded `deployed`.
-- Live release: `8c720f770470a4d01513c7662fa0bfae03e5e4ed3c88fdbfe16255765d968359` (**63 assets**). Public-asset comparison to the prior release changes exactly **three files**: the new PNG and two HTML heads; interactive scripts, styles, data and geometry retain their hashes.
-- Independent crawler-style live readback matched **five exact asset hashes**: both HTML documents, the PNG, public data and national geometry. Both pages serve correct share metadata without JavaScript; the public image returns `image/png` and its declared 1730×909 dimensions. This verifies server delivery, not each platform’s cached card rendering.
-- No implementation delivery blocker remains. This NERV-only follow-up changes no reviewed public artifact; its CI is separate from the completed implementation release. Existing operating-status and data-review backlog is unchanged.
-- Previous typography and school-level correction delivery remains recorded in [the handoff log](HANDOFF_LOG.md). Its genuine first rejection was resolved by the alias fix before the approved release; no gate was bypassed. The latest prior same-artifact [signed run 37170786415](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/37170786415) succeeded on **a2fc24d**.
+- [PR #37](https://github.com/taehyeonglim/2026-esports-landscape/pull/37) (type and size checks) and [PR #38](https://github.com/taehyeonglim/2026-esports-landscape/pull/38) (tool updates) are merged and were deployed together from **e983ae1** on 2026-12-23 KST.
+- Genuine exact-source Astra review of **e983ae1**: **approved, 7/7 checks, no blockers**. This is release assessment, not factual certification or human usability approval. [Push CI 51326684110](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51326684110) and [signed run 51330369403](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51330369403) succeeded; the coordinator recorded `deployed`. It was the first use of this path since 2026-10-04.
+- Live release: `4e2db218348c92173cfb06550b62286fafb78a55d3a625a1c9407bb5186d35a6` (**63 assets**). Live readback: **30 files** (both pages, all scripts, main styles, public data, national geometry and images) match the manifest and the merged commit; region selection, list, detail and browser back work without console errors.
+- The social thumbnail and its share metadata remain as delivered in [PR #35](https://github.com/taehyeonglim/2026-esports-landscape/pull/35); previews by each platform are not independently certified.
+- Earlier deliveries, including the one genuine rejection and its fix, are recorded in [the handoff log](HANDOFF_LOG.md); no gate was bypassed.
 
 ## Automatic release operation
 

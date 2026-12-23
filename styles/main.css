@@ -160,7 +160,7 @@ input:hover, select:hover { border-color: var(--cyan); }
 .national-map-stage { position: relative; isolation: isolate; min-height: 0; overflow: hidden; }
 .national-map-stage::before { content: ""; position: absolute; z-index: -1; top: 5%; bottom: 5%; left: 50%; transform: translateX(-50%); aspect-ratio: 1; border: 1px solid #42d9f320; border-radius: 50%; pointer-events: none; }
 #national-map { position: absolute; inset: 0; width: 100%; height: 100%; }
-.national-region { fill: var(--map-1); stroke: var(--muted); stroke-width: 1.2; vector-effect: non-scaling-stroke; cursor: pointer; transition: stroke var(--speed-fast), stroke-width var(--speed-fast); }
+.national-region { fill: var(--map-1); stroke: var(--muted); stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; cursor: pointer; transition: stroke var(--speed-fast), stroke-width var(--speed-fast); }
 [data-density="0"] { fill: var(--map-empty); background: var(--map-empty); }
 [data-density="1"] { fill: var(--map-1); background: var(--map-1); }
 [data-density="2"] { fill: var(--map-2); background: var(--map-2); }
@@ -172,6 +172,10 @@ input:hover, select:hover { border-color: var(--cyan); }
 .map-labels { pointer-events: none; }
 .map-label-target rect { pointer-events: all; cursor: pointer; fill: transparent; }
 .map-labels text { fill: var(--ink); font: 500 27px var(--font-map); letter-spacing: -.025em; text-anchor: middle; dominant-baseline: central; stroke: var(--bg-0); stroke-width: 2px; paint-order: stroke; stroke-linejoin: round; }
+.map-labels .map-place-label { fill: var(--muted); text-anchor: end; }
+.map-place-dot { stroke: var(--muted); stroke-width: 4px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.map-label-target.is-selected .map-place-label { fill: var(--lime); }
+.map-label-target.is-selected .map-place-dot { stroke: var(--lime); }
 .map-label-count { fill: var(--muted); font: 400 24px var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .map-labels line { stroke: var(--muted); stroke-width: 1.5; }
 .map-labels text.is-selected, .map-labels text.is-selected .map-label-count { fill: var(--lime); }
