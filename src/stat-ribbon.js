@@ -1,8 +1,12 @@
+/** @import { Site } from "./types.js" */
+
+/** @param {unknown[]} value @param {string} label */
 function requireArray(value, label) {
   if (!Array.isArray(value)) throw new TypeError(`${label} must be an array.`);
   return value;
 }
 
+/** @param {Site} site @returns {{ value: number, label: "ENTRIES" | "REGIONS" | "SOURCES" }[]} */
 export function statRibbonModel(site) {
   return [
     { value: requireArray(site?.entries, "entries").length, label: "ENTRIES" },
@@ -11,6 +15,7 @@ export function statRibbonModel(site) {
   ];
 }
 
+/** @param {HTMLElement} container @param {Site} site */
 export function renderStatRibbon(container, site) {
   container.replaceChildren(...statRibbonModel(site).map(({ value, label }) => {
     const item = document.createElement("span");

@@ -88,7 +88,7 @@ const publicFiles = [
 ].sort();
 
 const requiredRootInputs = ['index.html', 'package.json', 'package-lock.json', 'pyproject.toml', 'requirements.lock'];
-const optionalRootInputs = ['playwright.config.mjs', 'playwright.admin.config.mjs'];
+const optionalRootInputs = ['playwright.config.mjs', 'playwright.admin.config.mjs', 'tsconfig.json'];
 const inputPaths = [...new Set([
   ...requiredRootInputs,
   ...(await Promise.all(optionalRootInputs.map(async path => await exists(join(ROOT, path)) ? path : null))).filter(Boolean),

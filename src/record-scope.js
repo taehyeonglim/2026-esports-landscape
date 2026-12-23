@@ -1,7 +1,12 @@
+/** @import { CaseSite, Entry, Site } from "./types.js" */
+
 // Legacy regional display anchors are reference material, not independently supported cases.
 // Preserve their IDs in the archival dataset; exclude the entire family from case aggregates.
+/** @param {Pick<Entry, "id">} entry */
 export const isReferenceRecord = entry => String(entry.id ?? '').startsWith('visible-regional-');
+/** @param {Entry[]} entries */
 export const caseEntries = entries => entries.filter(entry => !isReferenceRecord(entry));
+/** @param {Site} site @returns {CaseSite} */
 export function caseSite(site) {
   const entries = caseEntries(site.entries);
   const ids = new Set(entries.map(entry => entry.id));

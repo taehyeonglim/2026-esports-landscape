@@ -2,6 +2,28 @@
 
 Newest entries go first. Keep entries concise and link to durable artifacts.
 
+## 2026-12-23 — Claude Code — Type and size checks before the relief map
+
+**Outcome**
+
+- First of five approved pull requests. All 18 browser modules now pass a strict TypeScript check (675 findings resolved with JSDoc, no emitted files). The check also exposed a line that tried to hide the SVG map through a property SVG elements do not have; the stylesheet already hides it, so the line was removed.
+- Added first-view and review-evidence size limits. The first measurement showed the 30px header mark downloading a 477KB, 1024px PNG. Both pages now use the existing 192px icon (25KB), so the first view is about 449KB lighter with no visible change.
+- The release gate would have failed on this Mac: the default `python3` no longer has `jsonschema`. The operations suite now selects a suitable installed interpreter or stops.
+
+**Verification**
+
+- Local gate parts all passed: type check, extraction and validation without diffs, **56 JavaScript, 135 Python, six static, 170 public-browser and one administrator test**, size limits and reproducible hashes.
+- Candidate release `780e6b56132f18f6ec52e6c74ffb4c05a4f62ecb35155162571b2e67cc3a7d32` (**63 assets**).
+
+**Remaining work**
+
+- Merge, exact-main Astra review, signed deployment and live readback; the next entry records the result. Then pull requests two to five.
+
+**References**
+
+- [Performance budgets](../config/performance-budgets.v1.json)
+- [Shared types](../src/types.d.ts)
+
 ## 2026-10-04 — Codex — Deliver the esports social thumbnail to Pages
 
 **Outcome**

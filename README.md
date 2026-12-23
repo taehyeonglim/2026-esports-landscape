@@ -259,19 +259,26 @@ python3 -m http.server 4177 --directory dist
 | `npm run extract` | v2 기준 데이터에서 v3 공개 데이터를 추출 |
 | `npm run validate` | 데이터 구조, 참조, 지역 파일 및 공개 계약 검증 |
 | `npm run build` | 검증 후 정적 사이트를 `dist/`에 생성 |
+| `npm run typecheck` | 브라우저 모듈의 타입 검사(파일은 만들지 않음) |
 | `npm test` | JavaScript 단위 테스트 실행 |
 | `npm run test:e2e` | 빌드 및 정적 계약 E2E 테스트 실행 |
+| `npm run check:budgets` | 빌드된 첫 화면과 릴리스 심사 자료의 용량 상한 검사 |
 | `npm run test:browser` | 데스크톱·모바일 Playwright 테스트 실행 |
 | `npm run discovery:bootstrap` | 현재 공개 출처를 기존 확인 자료로 등록 |
 | `npm run discovery:run` | 신규 출처 후보 수집 및 중복 제거 실행 |
 | `npm run test:discovery` | 주간 수집·검토 계약 테스트 실행 |
 | `npm run verify:release` | 추출부터 브라우저 및 릴리스 검증까지 전체 실행 |
 
-Python 테스트는 다음과 같이 실행합니다.
+Python 테스트는 다음과 같이 실행합니다. `python3`에 `jsonschema`가 없으면 설치된 다른 Python 3.11 이상을 찾아 쓰고, 하나도 없으면 멈춥니다.
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests/python -p 'test_*.py'
+npm run test:operations
 ```
+
+### 타입과 용량 상한
+
+- `src/*.js`는 JSDoc 주석으로 타입을 적고 `src/types.d.ts`의 공통 정의를 씁니다. TypeScript는 검사만 하므로 배포 파일은 원본과 바이트까지 같습니다.
+- 첫 화면이 내려받는 스크립트·스타일·글꼴·이미지·데이터의 상한은 `config/performance-budgets.v1.json`에 있습니다. 상한을 넘으면 `verify:release`가 멈춥니다. 필요한 증가라면 이유를 PR에 적고 상한을 함께 고칩니다.
 
 전체 릴리스 검증은 데이터 재추출을 포함합니다. 실행 전에 작업 트리가 깨끗한지 확인하고, 생성 결과가 의도한 입력과 동일한지 검토하십시오.
 

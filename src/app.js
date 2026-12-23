@@ -1,3 +1,4 @@
+/** @import { Action, AppElements, AppState, CaseEntry, CaseSite, Entry, Landscape, Matrix, NationalMap, Region, Site, Source } from "./types.js" */
 import { caseSite } from "./record-scope.js";
 import { REVIEW_LABELS } from "./review-status.js";
 import { actions, appReducer, createAppState, normalizeMulti } from "./state.js";
@@ -12,7 +13,9 @@ import { landscapeModel, renderMapLegend, renderMapReadout, renderNationalMap, r
 import { initialPane, panelMode } from "./explorer-view.js";
 
 const baseUrl = new URL("./", document.baseURI).href;
+/** @type {(id: string) => any} AppElements gives each lookup its element type. */
 const byId = (id) => document.getElementById(id);
+/** @type {Readonly<AppElements>} */
 const elements = Object.freeze({
   region: byId("region-select"),
   search: byId("entry-search"),
@@ -29,7 +32,7 @@ const elements = Object.freeze({
   loadMore: byId("load-more"),
   live: byId("live-status"),
   activeFilters: byId("active-filters"),
-  categoryActions: document.querySelector(".category-actions"),
+  categoryActions: /** @type {HTMLElement} */ (document.querySelector(".category-actions")),
   detail: byId("detail-panel"),
   detailContent: byId("detail-content"),
   back: byId("detail-back"),
@@ -41,14 +44,14 @@ const elements = Object.freeze({
   compareTab: byId("compare-tab"),
   browseView: byId("browse-view"),
   compareView: byId("compare-view"),
-  tabs: document.querySelector(".workspace-tabs"),
+  tabs: /** @type {HTMLElement} */ (document.querySelector(".workspace-tabs")),
   matrix: byId("compare-matrix"),
   filterPanel: byId("filter-panel"),
   filterTrigger: byId("mobile-filter-trigger"),
   filterCount: byId("mobile-filter-count"),
   filterClose: byId("filter-panel-close"),
   filterResult: byId("filter-panel-result"),
-  advancedFilters: document.querySelector(".advanced-filters"),
+  advancedFilters: /** @type {HTMLDetailsElement} */ (document.querySelector(".advanced-filters")),
   statRibbon: byId("stat-ribbon"),
   editorialInsights: byId("editorial-insights"),
   featuredStories: byId("featured-stories"),
@@ -70,24 +73,37 @@ const PAGE_SIZE = 12;
 const mobileQuery = matchMedia("(max-width: 1023px)");
 const shortQuery = matchMedia("(max-height: 540px)");
 let state = createAppState();
+/** @type {CaseSite} */
 let data;
+/** @type {CaseEntry[]} */
 let entries = [];
+/** @type {Landscape} */
 let landscape;
+/** @type {Matrix} */
 let comparisonModel;
 let matrixRendered = false;
 let filterModalActive = false;
 let detailModalActive = false;
+/** @type {Map<string | null, CaseEntry>} */
 let entryById = new Map();
-let sourcesByEntry = new Map();
-let searchTimer = null;
+/** @type {ReturnType<typeof setTimeout> | undefined} */
+let searchTimer;
 let visibleCount = PAGE_SIZE;
+/** @type {string | null} */
 let lastEntryTriggerId = null;
+/** @type {"list" | "map"} */
 let pane = "map";
 let expanded = false;
+/** @type {AppState | null} */
 let filterDraft = null;
 let mapMaximum = 1;
+/** @type {{ top: number, page: number, count: number, expanded: boolean } | null} */
 let resultPosition = null;
+/** @type {string | null} */
 let renderedDetailId = null;
+
+/** Nearest ancestor of a delegated event's target. @param {Event} event @param {string} selector @returns {HTMLElement | null} */
+const closest = (event, selector) => /** @type {Element} */ (event.target).closest(selector);
 
 function populateStaticSelects() {
   populateSelect(elements.typeFilter, Object.entries(TYPE_LABELS).map(([value, label]) => ({ value, label })));
@@ -96,27 +112,33 @@ function populateStaticSelects() {
 }
 
 class DataRequestError extends Error {
+  /** @param {string} message @param {unknown} [cause] */
   constructor(message, cause) { super(message, { cause }); this.name = "DataRequestError"; }
 }
 
 class DataJsonError extends Error {
+  /** @param {string} message @param {unknown} [cause] */
   constructor(message, cause) { super(message, { cause }); this.name = "DataJsonError"; }
 }
 
 class DataIntegrityError extends Error {
+  /** @param {string} message */
   constructor(message) { super(message); this.name = "DataIntegrityError"; }
 }
 
+/** @param {any} value @param {string} label */
 function requireRecord(value, label) {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new DataIntegrityError(`${label} must be an object.`);
   return value;
 }
 
+/** @param {unknown} value @param {string} label */
 function requireId(value, label) {
   if (typeof value !== "string" || value.trim() === "") throw new DataIntegrityError(`${label} must have a non-empty id.`);
   return value;
 }
 
+/** @param {unknown[]} records @param {string} label @returns {Set<string>} */
 function uniqueIds(records, label) {
   const ids = new Set();
   records.forEach((record, index) => {
@@ -127,7 +149,9 @@ function uniqueIds(records, label) {
   return ids;
 }
 
+/** @param {unknown} payload */
 function validatePublicData(payload) {
+  /** @type {Site} */
   const site = requireRecord(payload, "site.v3.json");
   if (site.schema_version !== 3) throw new DataIntegrityError("schema_version must be 3.");
   if (!Array.isArray(site.entries) || site.entries.length < 230 || site.meta?.entry_count !== site.entries.length) throw new DataIntegrityError("entries must match the published entry count and retain the 230-entry baseline.");
@@ -188,12 +212,13 @@ function validatePublicData(payload) {
     }
     if (!["needs_review", "verified", "rejected"].includes(source.verification_status)) throw new DataIntegrityError(`sources[${index}] requires a supported verification status.`);
     if (!entryIds.has(source.entry_id)) throw new DataIntegrityError(`sources[${index}] references an unknown entry.`);
-    if (!site.entries.find((entry) => entry.id === source.entry_id).source_ids.includes(source.id)) throw new DataIntegrityError(`sources[${index}] is not linked by its entry.`);
+    if (!site.entries.find((entry) => entry.id === source.entry_id)?.source_ids.includes(source.id)) throw new DataIntegrityError(`sources[${index}] is not linked by its entry.`);
   });
   if (sourceIds.size !== site.sources.length) throw new DataIntegrityError("sources must have unique ids.");
   return site;
 }
 
+/** @param {string} value */
 function renderDataUpdatedAt(value) {
   const [year, month, day] = value.split("-");
   elements.dataUpdatedAt.textContent = `자료 반영일 ${year}.${month}.${day}`;
@@ -216,13 +241,16 @@ async function loadPublicData() {
   }
 }
 
+/** @returns {Promise<NationalMap>} */
 async function loadNationalMap() {
   const response = await fetch(new URL("data/national-map.v1.json", baseUrl), { headers: { Accept: "application/json" } });
   if (!response.ok) throw new DataRequestError(`National map request failed (${response.status}).`);
   return response.json();
 }
 
+/** @param {unknown} error */
 function reportStartError(error) {
+  /** @type {Record<string, string>} */
   const messageByType = {
     DataRequestError: "데이터 요청에 실패했습니다. 잠시 후 다시 시도해 주세요.",
     DataJsonError: "데이터 응답을 읽을 수 없습니다. 잠시 후 다시 시도해 주세요.",
@@ -230,7 +258,7 @@ function reportStartError(error) {
   };
   const message = document.createElement("p");
   message.className = "empty-state data-error";
-  message.textContent = messageByType[error?.name] || "화면을 표시하는 중 오류가 발생했습니다.";
+  message.textContent = messageByType[error instanceof Error ? error.name : ""] || "화면을 표시하는 중 오류가 발생했습니다.";
   elements.cards.replaceChildren(message);
   const retry = document.createElement("button");
   retry.type = "button";
@@ -255,6 +283,7 @@ function reportStartError(error) {
   console.error("Public data startup error:", error);
 }
 
+/** @param {HTMLSelectElement} select @param {{ value: string, label: string }[]} values */
 function populateSelect(select, values) {
   select.append(...values.map(({ value, label }) => {
     const option = document.createElement("option");
@@ -264,10 +293,11 @@ function populateSelect(select, values) {
   }));
 }
 
+/** @param {"category" | "schoolLevel" | "status"} key */
 function optionValues(key) {
-  const aliases = { category: "category", schoolLevel: "school_level", scope: "scope", status: "operational_status" };
   if (key === "schoolLevel") return normalizeMulti(entries.map(entry => entry.school_level).filter(Boolean), key);
-  return [...new Set(entries.map((entry) => entry[aliases[key]]).filter(Boolean).map(String))].sort((a, b) => a.localeCompare(b, "ko"));
+  const field = key === "status" ? "operational_status" : key;
+  return [...new Set(entries.map((entry) => entry[field]).filter(Boolean).map(String))].sort((a, b) => a.localeCompare(b, "ko"));
 }
 
 function allowed() {
@@ -291,10 +321,11 @@ function updateUrl(mode = "push") {
   else history.pushState(null, "", url);
 }
 
+/** @param {Action} action */
 function dispatch(action, historyMode = "push") {
   if (searchTimer) {
     clearTimeout(searchTimer);
-    searchTimer = null;
+    searchTimer = undefined;
     if (!["SET_QUERY", "HYDRATE", "RESET_FILTERS"].includes(action.type)) state = appReducer(state, actions.setQuery(elements.search.value));
   }
   if (action.type !== "SET_ENTRY" && !(action.type === "HYDRATE" && action.state.entry)) visibleCount = PAGE_SIZE;
@@ -305,6 +336,7 @@ function dispatch(action, historyMode = "push") {
   render();
 }
 
+/** @param {AppState} [filters] */
 function sheetFilterCount(filters = state) {
   return filters.category.length
     + filters.schoolLevel.length
@@ -357,6 +389,7 @@ function positionWorkspace() {
   elements.workspace.scrollIntoView({ block: "start", behavior: "instant" });
 }
 
+/** @param {"list" | "map"} nextPane */
 function selectPane(nextPane) {
   if (nextPane === "map" && state.entry) {
     state = appReducer(state, actions.setEntry(null));
@@ -383,6 +416,7 @@ function renderWorkspaceView() {
   }
 }
 
+/** @param {Entry} [entry] */
 function syncDetailSurface(entry) {
   elements.browsePanel.hidden = Boolean(entry) && !mobileQuery.matches;
   if (!entry) {
@@ -413,13 +447,14 @@ function renderFilterControls() {
   elements.status.value = filters.status[0] || "";
   elements.scope.value = filters.scope[0] || "";
   elements.sort.value = filters.sort || "";
-  elements.categoryActions.querySelectorAll("[data-category-chip]").forEach((chip) => {
+  /** @type {NodeListOf<HTMLElement>} */ (elements.categoryActions.querySelectorAll("[data-category-chip]")).forEach((chip) => {
     chip.setAttribute("aria-pressed", String(chip.dataset.categoryChip === (filters.category[0] || "")));
   });
 
   elements.filterResult.textContent = `${filterEntries(entries, filters).length}건 결과 보기`;
 }
 
+/** @param {Action} action */
 function changeDraft(action) {
   if (!filterDraft) return;
   filterDraft = appReducer(filterDraft, action);
@@ -443,14 +478,14 @@ function render() {
   if (!elements.loadMore.hidden) elements.loadMore.textContent = `사례 ${Math.min(PAGE_SIZE, filtered.length - limit)}개 더 보기`;
   elements.filterCount.textContent = String(sheetFilterCount());
   elements.paneCount.textContent = `${filtered.length}건`;
-  elements.showList.firstChild.textContent = activeFilterDescriptors().length ? "결과 보기 " : "전체 사례 보기 ";
+  /** @type {ChildNode} */ (elements.showList.firstChild).textContent = activeFilterDescriptors().length ? "결과 보기 " : "전체 사례 보기 ";
   renderActiveFilters();
   renderWorkspaceView();
   renderPane();
 
   const entry = entryById.get(state.entry);
   if (entry && renderedDetailId !== entry.id) {
-    renderDetail(elements.detailContent, entry, sourcesByEntry.get(entry.id) || []);
+    renderDetail(elements.detailContent, entry, entry.search_sources);
     elements.detail.scrollTop = 0;
   }
   renderedDetailId = entry?.id || null;
@@ -459,11 +494,18 @@ function render() {
   if (landscape) {
     landscape = landscapeModel(filterEntries(entries, { ...state, region: null }), data.regions, { maximum: mapMaximum });
     updateNationalMap(elements.nationalMap, state.region, landscape);
-    const selected = landscape.byId.get(state.region);
-    byId("national-map-heading").textContent = selected ? `${selected.name} · ${selected.total}건` : "지역을 선택하세요";
-    renderMapReadout(elements.mapReadout, state.region ? landscape.byId.get(state.region) : null);
-    renderRegionShortcuts(elements.regionShortcuts, landscape, state.region, selectLandscapeRegion);
+    renderMapSelection();
   }
+}
+
+/** The case summary of the selected region, if any. */
+const selectedSummary = () => state.region ? landscape.byId.get(state.region) : undefined;
+
+function renderMapSelection() {
+  const selected = selectedSummary();
+  byId("national-map-heading").textContent = selected ? `${selected.name} · ${selected.total}건` : "지역을 선택하세요";
+  renderMapReadout(elements.mapReadout, selected);
+  renderRegionShortcuts(elements.regionShortcuts, landscape, state.region, selectLandscapeRegion);
 }
 
 function resultsHeading({ scroll = true } = {}) {
@@ -478,11 +520,12 @@ function focusDetail() {
   byId("detail-heading")?.focus({ preventScroll: true });
 }
 
+/** @param {string} id */
 function openEntry(id) {
   resultPosition = { top: elements.browsePanel.scrollTop, page: window.scrollY, count: visibleCount, expanded };
   lastEntryTriggerId = id;
   clearTimeout(searchTimer);
-  searchTimer = null;
+  searchTimer = undefined;
   const pendingQuery = elements.search.value;
   if (state.entry !== id || state.query !== pendingQuery) {
     dispatch(actions.hydrate({ ...state, view: "browse", query: pendingQuery, entry: id }));
@@ -490,6 +533,7 @@ function openEntry(id) {
   focusDetail();
 }
 
+/** @param {string | null} entryId */
 function restoreEntryFocus(entryId) {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     if (resultPosition) {
@@ -511,18 +555,21 @@ function closeDetail() {
   restoreEntryFocus(closingEntryId);
 }
 
+/** @param {{ regionId?: string | null, category?: string | null }} [target] */
 function moveToResults({ regionId = null, category = null } = {}) {
   closeFilterPanel({ restoreFocus: false });
   dispatch(actions.hydrate({ view: "browse", region: regionId, category: category ? [category] : [] }));
   resultsHeading();
 }
 
+/** @param {string | null} regionId */
 function selectLandscapeRegion(regionId) {
   elements.regionPicker.open = elements.mapContext.classList.contains("map-unavailable");
   dispatch(actions.setRegion(regionId));
   resultsHeading();
 }
 
+/** @param {string} id */
 function openFeaturedEntry(id) {
   resultPosition = null;
   lastEntryTriggerId = id;
@@ -530,6 +577,7 @@ function openFeaturedEntry(id) {
   focusDetail();
 }
 
+/** @param {string} view */
 function selectView(view) {
   if (state.view === view) return;
   dispatch(actions.setView(view));
@@ -540,7 +588,7 @@ function openFilterPanel() {
   if (filterModalActive) return;
   if (searchTimer) {
     clearTimeout(searchTimer);
-    searchTimer = null;
+    searchTimer = undefined;
     dispatch(actions.setQuery(elements.search.value), "replace");
   }
   filterDraft = createAppState(state);
@@ -571,7 +619,9 @@ function syncResponsiveUi() {
   else if (mapFocused && elements.explorer.dataset.panel === "expanded") byId("results-heading").focus({ preventScroll: true });
 }
 
+/** @param {string} key */
 function clearActiveFilter(key) {
+  /** @type {Record<string, () => Action>} */
   const actionsByKey = {
     query: () => actions.setQuery(""),
     region: () => actions.setRegion(null),
@@ -588,7 +638,7 @@ function clearActiveFilter(key) {
 }
 
 function bindEvents() {
-  elements.region.addEventListener("change", (event) => selectLandscapeRegion(event.target.value || null));
+  elements.region.addEventListener("change", () => selectLandscapeRegion(elements.region.value || null));
   elements.showMap.addEventListener("click", () => selectPane("map"));
   elements.showList.addEventListener("click", () => selectPane("list"));
   elements.expandResults.addEventListener("click", () => {
@@ -605,49 +655,47 @@ function bindEvents() {
   });
   byId("map-reset-region").addEventListener("click", () => selectLandscapeRegion(null));
   elements.clearResults.addEventListener("click", () => dispatch(actions.resetFilters(), "replace"));
-  elements.search.addEventListener("input", (event) => {
-    const query = event.target.value;
+  elements.search.addEventListener("input", () => {
+    const query = elements.search.value;
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
-      searchTimer = null;
+      searchTimer = undefined;
       dispatch(actions.setQuery(query), "replace");
     }, 150);
   });
-  elements.typeFilter.addEventListener("change", (event) => changeDraft(actions.setType(event.target.value || null)));
+  elements.typeFilter.addEventListener("change", () => changeDraft(actions.setType(elements.typeFilter.value || null)));
   elements.categoryActions.addEventListener("click", (event) => {
-    const chip = event.target.closest("[data-category-chip]");
-    if (!chip) return;
-    const value = chip.dataset.categoryChip;
+    const value = closest(event, "[data-category-chip]")?.dataset.categoryChip;
+    if (!value || !filterDraft) return;
     changeDraft(actions.setFilter("category", filterDraft.category[0] === value ? [] : [value]));
   });
-  elements.schoolLevel.addEventListener("change", (event) => changeDraft(actions.setFilter("schoolLevel", event.target.value ? [event.target.value] : [])));
-  elements.reviewState.addEventListener("change", event => changeDraft(actions.setFilter("reviewState", event.target.value ? [event.target.value] : [])));
-  elements.status.addEventListener("change", (event) => changeDraft(actions.setFilter("status", event.target.value ? [event.target.value] : [])));
-  elements.scope.addEventListener("change", (event) => changeDraft(actions.setFilter("scope", event.target.value ? [event.target.value] : [])));
-  elements.sort.addEventListener("change", (event) => changeDraft(actions.setSort(event.target.value || null)));
+  for (const field of /** @type {const} */ (["schoolLevel", "reviewState", "status", "scope"])) {
+    elements[field].addEventListener("change", () => changeDraft(actions.setFilter(field, elements[field].value ? [elements[field].value] : [])));
+  }
+  elements.sort.addEventListener("change", () => changeDraft(actions.setSort(elements.sort.value || null)));
   elements.reset.addEventListener("click", () => changeDraft(actions.resetFilters()));
   elements.activeFilters.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-clear-filter]");
-    if (button) clearActiveFilter(button.dataset.clearFilter);
+    const key = closest(event, "[data-clear-filter]")?.dataset.clearFilter;
+    if (key) clearActiveFilter(key);
   });
   elements.loadMore.addEventListener("click", () => {
     visibleCount += PAGE_SIZE;
     render();
   });
   elements.cards.addEventListener("click", (event) => {
-    const clear = event.target.closest("[data-empty-clear]");
+    const clear = closest(event, "[data-empty-clear]")?.dataset.emptyClear;
     if (clear) {
-      if (clear.dataset.emptyClear === "all") dispatch(actions.resetFilters(), "replace");
-      else clearActiveFilter(clear.dataset.emptyClear);
+      if (clear === "all") dispatch(actions.resetFilters(), "replace");
+      else clearActiveFilter(clear);
       resultsHeading();
       return;
     }
-    const card = event.target.closest("[data-entry-id]");
-    if (card) openEntry(card.dataset.entryId);
+    const id = closest(event, "[data-entry-id]")?.dataset.entryId;
+    if (id) openEntry(id);
   });
   elements.featuredStories?.addEventListener("click", (event) => {
-    const feature = event.target.closest("[data-feature-entry]");
-    if (feature) openFeaturedEntry(feature.dataset.featureEntry);
+    const id = closest(event, "[data-feature-entry]")?.dataset.featureEntry;
+    if (id) openFeaturedEntry(id);
   });
   elements.back.addEventListener("click", closeDetail);
   elements.detail.addEventListener("cancel", (event) => {
@@ -655,8 +703,8 @@ function bindEvents() {
     closeDetail();
   });
   elements.tabs.addEventListener("click", (event) => {
-    const tab = event.target.closest("[role=tab]");
-    if (tab) selectView(tab.dataset.view);
+    const view = closest(event, "[role=tab]")?.dataset.view;
+    if (view) selectView(view);
   });
   elements.tabs.addEventListener("keydown", (event) => {
     const order = ["browse", "compare"];
@@ -665,7 +713,7 @@ function bindEvents() {
     if (["ArrowRight", "ArrowDown"].includes(event.key)) next = order[(current + 1) % order.length];
     if (["ArrowLeft", "ArrowUp"].includes(event.key)) next = order[(current - 1 + order.length) % order.length];
     if (event.key === "Home") next = order[0];
-    if (event.key === "End") next = order.at(-1);
+    if (event.key === "End") next = order[order.length - 1];
     if (!next) return;
     event.preventDefault();
     selectView(next);
@@ -674,6 +722,7 @@ function bindEvents() {
   elements.filterClose.addEventListener("click", () => closeFilterPanel());
   byId("filter-panel-cancel").addEventListener("click", () => closeFilterPanel());
   elements.filterResult.addEventListener("click", () => {
+    if (!filterDraft) return;
     const applied = { ...filterDraft, entry: null };
     closeFilterPanel({ restoreFocus: false });
     dispatch(actions.hydrate(applied));
@@ -693,7 +742,7 @@ function bindEvents() {
     closeFilterPanel({ restoreFocus: false });
     const previousEntry = state.entry;
     clearTimeout(searchTimer);
-    searchTimer = null;
+    searchTimer = undefined;
     state = decodeUrl(location.search, { allowed: allowed(), entries });
     pane = initialPane(state);
     if (previousEntry && !state.entry && resultPosition) expanded = resultPosition.expanded;
@@ -714,18 +763,14 @@ async function initializeNationalMap() {
       onSelect: selectLandscapeRegion,
       onPreview: (regionId) => renderMapReadout(elements.mapReadout, landscape.byId.get(regionId)),
     });
-    elements.nationalMap.addEventListener("pointerleave", () => renderMapReadout(elements.mapReadout, state.region ? landscape.byId.get(state.region) : null));
+    elements.nationalMap.addEventListener("pointerleave", () => renderMapReadout(elements.mapReadout, selectedSummary()));
     elements.nationalMap.addEventListener("focusout", (event) => {
-      if (!elements.nationalMap.contains(event.relatedTarget)) renderMapReadout(elements.mapReadout, state.region ? landscape.byId.get(state.region) : null);
+      if (!elements.nationalMap.contains(/** @type {Node | null} */ (event.relatedTarget))) renderMapReadout(elements.mapReadout, selectedSummary());
     });
     updateNationalMap(elements.nationalMap, state.region, landscape);
-    const selected = landscape.byId.get(state.region);
-    byId("national-map-heading").textContent = selected ? `${selected.name} · ${selected.total}건` : "지역을 선택하세요";
-    renderMapReadout(elements.mapReadout, state.region ? landscape.byId.get(state.region) : null);
-    renderRegionShortcuts(elements.regionShortcuts, landscape, state.region, selectLandscapeRegion);
+    renderMapSelection();
   } catch (error) {
     console.error("National landscape map unavailable:", error);
-    elements.nationalMap.hidden = true;
     elements.mapContext.classList.add("map-unavailable");
     byId("map-error").hidden = false;
     elements.regionPicker.open = true;
@@ -741,11 +786,12 @@ async function start() {
     const regionIndex = new Map(data.regions.map((region) => [region.id, region]));
     const sourceIndex = new Map(data.sources.map((source) => [source.id, source]));
     entries = data.entries.map((entry) => {
-      const entrySources = entry.source_ids.map((id) => sourceIndex.get(id));
-      return { ...entry, region_name: regionIndex.get(entry.region_id).name, source_kind: entrySources[0].kind, search_sources: entrySources };
+      // validatePublicData has already proved that every reference resolves.
+      const region = /** @type {Region} */ (regionIndex.get(entry.region_id));
+      const entrySources = entry.source_ids.map((id) => /** @type {Source} */ (sourceIndex.get(id)));
+      return { ...entry, region_name: region.name, source_kind: entrySources[0].kind, search_sources: entrySources };
     });
     entryById = new Map(entries.map((entry) => [entry.id, entry]));
-    sourcesByEntry = new Map(entries.map((entry) => [entry.id, entry.source_ids.map((id) => sourceIndex.get(id))]));
     landscape = landscapeModel(entries, data.regions);
     mapMaximum = landscape.maximum;
     renderMapLegend(elements.mapLegend, landscape);
