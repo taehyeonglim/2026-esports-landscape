@@ -138,7 +138,6 @@ async function generate(output) {
     resource_map: { schema_version: resourceMap.schema_version, status: resourceMap.status, owner_roles: resourceMap.owner_roles, approved_by: resourceMap.approved_by, approved_at: resourceMap.approved_at, input: 'data/resource-map.v1.json', sha256: sha256(resourceMapText) },
     entries,
     sources,
-    raw_source_crosswalk: crosswalk,
   };
   const published = process.argv.includes('--base-only') ? v3 : applyReviews(v3, JSON.parse(await readFile(join(ROOT, 'data/approved-reviews.v1.json'), 'utf8')));
   const coverage = { schema_version: 1, total_entries: published.entries.length, covered_entries: published.entries.length, entries: published.entries.map(entry => ({ id: entry.id, category: entry.category, resource_type: entry.resource_type })) };

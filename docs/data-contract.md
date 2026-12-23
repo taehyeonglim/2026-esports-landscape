@@ -16,6 +16,8 @@ The dashboard has already externalized its baseline. This contract does **not** 
 | `entries[]` | `entries[]` | Preserve all 230 legacy rows and stable IDs; append only reviewed `data/additions.v1.json` records, then attach v3 lineage/evidence fields. |
 | entry `evidence_ids` / source text | normalized evidence and source references | Every publishable claim must resolve to retained evidence and source IDs. |
 
+`data/source-crosswalk.v1.json` is the only published copy of the source crosswalk. It holds one row for each baseline record and legacy addition: `entry_id`, `raw_source`, `source_ids`, and `tokens`, the text and URL parts of the original source with the source ID that each part maps to. Until 2026-12-24 `data/site.v3.json` repeated the same rows as the required field `raw_source_crosswalk`. The owner approved its removal because no page read it and it took 15% of what the release reviewer can read. A consumer of that field reads `crosswalk` from the separate file; every other v3 field is unchanged, so the version stays 3.
+
 A public immutable snapshot adds its `snapshot_id`, `schema_hash`, `policy_hash`, `revision`, and `epoch`; its manifest hashes every published byte. The mutable `data/site.v3.json` is not itself a publication receipt.
 
 ## Record identity and lifecycle

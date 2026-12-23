@@ -205,6 +205,16 @@ test("resource and source contracts cover approved entries while migration prese
   assert.ok(migrationDocument.entries.every((row) => entryIds.has(row.entry_id) && row.changes.every((change) => change.op === "add" && change.old === null)));
 });
 
+test("the source crosswalk is published once, in its own file, and matches the site's sources", () => {
+  assert.equal(Object.hasOwn(data, "raw_source_crosswalk"), false, "site.v3.json must not repeat data/source-crosswalk.v1.json");
+  const sources = new Map(data.sources.map((source) => [source.id, source]));
+  for (const row of crosswalkDocument.crosswalk) {
+    assert.equal(row.source_ids.length, 1, `${row.entry_id} must keep one original source`);
+    const source = sources.get(row.source_ids[0]);
+    assert.deepEqual([source?.entry_id, source?.raw], [row.entry_id, row.raw_source], `${row.entry_id} must match its published source`);
+  }
+});
+
 test("research validator fails closed on source ownership, confidence, and collection corruption", () => {
   const wrongOwner = structuredClone(data);
   wrongOwner.sources[0].entry_id = wrongOwner.entries[1].id;
