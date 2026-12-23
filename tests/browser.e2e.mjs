@@ -608,6 +608,51 @@ test("fullscreen canvas fits all map geometry and labels before and after the de
   }
 });
 
+test("Dokdo is drawn and named at its own place while the Gyeongbuk label stays on the mainland", async ({ page }, testInfo) => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 664 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/index.html");
+    const place = page.locator("#national-map [data-place-label]");
+    await expect(place).toHaveText("독도");
+    const layout = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const map = document.querySelector("#national-map");
+      const box = (selector) => map.querySelector(selector).getBoundingClientRect();
+      const [stage, dokdo] = [document.querySelector(".national-map-stage").getBoundingClientRect(), box("[data-place-label]")];
+      const texts = [...map.querySelectorAll("text")];
+      const overlaps = texts.flatMap((a, i) => texts.slice(i + 1).filter((b) => {
+        const [p, q] = [a.getBoundingClientRect(), b.getBoundingClientRect()];
+        return p.left < q.right && q.left < p.right && p.top < q.bottom && q.top < p.bottom;
+      }).map((b) => `${a.textContent}/${b.textContent}`));
+      // The mainland is the first ring of the outline; Ulleungdo and Dokdo follow it.
+      const mainland = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      const region = map.querySelector('[data-region="gyeongbuk"]');
+      mainland.setAttribute("d", `${region.getAttribute("d").split("Z")[0]}Z`);
+      region.after(mainland);
+      const label = map.querySelector('[data-region-label="gyeongbuk"]');
+      const centre = Object.assign(map.createSVGPoint(), { x: Number(label.getAttribute("x")), y: Number(label.getAttribute("y")) });
+      const inland = mainland.isPointInFill(centre);
+      mainland.remove();
+      // The islets are under a pixel wide, so a dot of constant size marks them.
+      const dot = map.querySelector(".map-place-dot");
+      const { strokeWidth, strokeLinecap, vectorEffect } = getComputedStyle(dot);
+      const { x, y } = dot.getPointAtLength(0);
+      return {
+        overlaps, inland, contained: dokdo.left >= stage.left && dokdo.right <= stage.right, eastOfUlsan: dokdo.left > box('[data-region-label="ulsan"]').right,
+        dot: [Math.round(x), Math.round(y), strokeWidth, strokeLinecap, vectorEffect],
+      };
+    });
+    expect(layout).toEqual({ overlaps: [], inland: true, contained: true, eastOfUlsan: true, dot: [805, 303, "4px", "round", "non-scaling-stroke"] });
+    await page.screenshot({ path: testInfo.outputPath(`dokdo-${viewport.width}.png`) });
+  }
+  await expect(page.locator("#national-map [data-region-label]")).toHaveCount(17);
+  const dokdo = page.locator("#national-map .map-label-target:has([data-place-label])");
+  await expect(dokdo).not.toHaveClass(/is-selected/);
+  await dokdo.click();
+  await expect(page.locator("#region-select")).toHaveValue("gyeongbuk");
+  await expect(dokdo).toHaveClass(/is-selected/);
+});
+
 test("mobile sheet keeps the map interactive, expands, restores detail position and survives rotation", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 664 });
   await page.goto("/index.html");
