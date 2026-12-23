@@ -1,8 +1,8 @@
 # Project status
 
 - Last updated: **2026-12-23 KST**; maintainer handoff: **Claude Code**.
-- Canonical branch: **main**. Latest deployed public implementation: **e983ae18ac261005090df3f1958307d6448bddd0** from [PR #38](https://github.com/taehyeonglim/2026-esports-landscape/pull/38). Data remains the owner-approved October refresh from PR #26.
-- **In progress (owner-approved 2026-12-23): real-time relief map and development foundation**, delivered as five small pull requests: (1) type and size checks, (2) development-tool updates, (3) restore Dokdo on the national map, (4) WebGL2 relief map over the existing SVG, (5) motion. Data, filters, URLs, archival geometry and the release gates stay as they are. The first two are live; the third is this change. Each entry in the log records what has shipped.
+- Canonical branch: **main**. Latest deployed public implementation: **ffcc3d2250d40420752bdc6cf097c6fda4c4d1fb** from [PR #39](https://github.com/taehyeonglim/2026-esports-landscape/pull/39). Data remains the owner-approved October refresh from PR #26.
+- **In progress (owner-approved 2026-12-23): real-time relief map and development foundation**, delivered as five small pull requests: (1) type and size checks, (2) development-tool updates, (3) restore Dokdo on the national map, (4) WebGL2 relief map over the existing SVG, (5) motion. Data, filters, URLs, archival geometry and the release gates stay as they are. The first three are live; the fourth is this change. Each entry in the log records what has shipped.
 
 ## Product and data
 
@@ -13,6 +13,8 @@
 - School-level choices, comparisons, state/shared URLs and research totals use [one alias mapping](../src/school-level.js). `고` and `고등학교` now include all **13 high-school cases (7 original + 6 newer)**; mixed/audience/unknown labels remain distinct. Raw archival values and source lineage are unchanged.
 - Selected map regions retain density fill, including zero matches, with dashed outlines and lime labels. SVG fitting includes labels/leader lines. Panel close, detail return and viewport changes preserve filters, list position, expansion and focus; direct URLs open the intended panel.
 - The national map now includes **both Dokdo islets** at their source position, with a dot and the name 독도. It belongs to Gyeongbuk: its count, colour and selection follow that region. The other 16 outlines are byte-identical; the asset also records its projection.
+- The home map is drawn as **real terrain with WebGL2** under the unchanged SVG map, which keeps names, clicks, keyboard use and accessible names. Height is NOAA ETOPO 2022 elevation; colour is only the number of public documents, and shading never reaches a neighbouring count colour. A button switches to the flat map. Devices without WebGL2 or a graphics processor, forced colours, data saving and any error get the flat map. [Decision](../adr/0004-relief-map.md), [source, commands and rules](../docs/relief-map.md).
+- Map buttons no longer cover region names or Jeju, Incheon's leader line reaches Incheon, and a sideways phone scrolls to a map of usable size (it was 6px tall).
 - Archival graph: **243 records / 17 regions / 246 sources**, data cutoff **2026-10-04**. Immutable 230-record baseline and five legacy additions remain intact.
 - Public case search/comparison/map summaries: **83 cases / 86 case sources**. All **160 legacy regional display references** remain excluded and separated in the research appendix; no reference is reintroduced or duplicated.
 - Geographic typology: **36 regional cases**, **23 coordinate-eligible cases**, **13 regional cases without coordinates**, two nationwide/adjacent and 45 unknown scopes. Map summaries count documents, not activity rankings or venue pins.
@@ -24,14 +26,15 @@
 ## Development checks
 
 - `npm run typecheck` checks every `src/*.js` module against `src/types.d.ts` with TypeScript 7.1.2. Annotations are JSDoc, so published files remain byte copies of the source.
-- `npm run check:budgets` limits what each built page downloads for its first view and the size of the release-review evidence. Limits: [performance budgets](../config/performance-budgets.v1.json). Both checks are part of `verify:release`.
+- `npm run check:budgets` limits what each built page downloads for its first view, what the relief map adds after it, and the size of the release-review evidence. Limits: [performance budgets](../config/performance-budgets.v1.json). Both checks are part of `verify:release`.
+- Browser tests store a choice of map, so that a graphics processor never decides what they test: every scenario runs on the flat map in five browsers and on the relief map in Chromium. Relief scenarios run in all five. Firefox on GitHub's Linux runners has no WebGL2 and skips most of them; the local gate runs them.
 - Homebrew moved the Mac's default `python3` to 3.15.3 on 2026-12-11, without `jsonschema`. `npm run test:operations` now picks an installed Python 3.11+ that has it and stops if none does; the global Python installations were not changed.
 
 ## Verified release and delivery
 
-- [PR #37](https://github.com/taehyeonglim/2026-esports-landscape/pull/37) (type and size checks) and [PR #38](https://github.com/taehyeonglim/2026-esports-landscape/pull/38) (tool updates) are merged and were deployed together from **e983ae1** on 2026-12-23 KST.
-- Genuine exact-source Astra review of **e983ae1**: **approved, 7/7 checks, no blockers**. This is release assessment, not factual certification or human usability approval. [Push CI 51326684110](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51326684110) and [signed run 51330369403](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51330369403) succeeded; the coordinator recorded `deployed`. It was the first use of this path since 2026-10-04.
-- Live release: `4e2db218348c92173cfb06550b62286fafb78a55d3a625a1c9407bb5186d35a6` (**63 assets**). Live readback: **30 files** (both pages, all scripts, main styles, public data, national geometry and images) match the manifest and the merged commit; region selection, list, detail and browser back work without console errors.
+- [PR #39](https://github.com/taehyeonglim/2026-esports-landscape/pull/39) (Dokdo on the national map) is merged and was deployed from **ffcc3d2** on 2026-12-23 KST, after [PR #37](https://github.com/taehyeonglim/2026-esports-landscape/pull/37) (type and size checks) and [PR #38](https://github.com/taehyeonglim/2026-esports-landscape/pull/38) (tool updates) earlier that day.
+- Genuine exact-source Astra review of **ffcc3d2**: **approved, 7/7 checks, no blockers**. This is release assessment, not factual certification or human usability approval. [Push CI 51333931406](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51333931406) and [signed run 51335430846](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51335430846) succeeded; the coordinator recorded `deployed`.
+- Live release: `b50acd7b59f636f4a88bc2e7a32e8dd23ea22c923f8e960e20386ec78f44d450` (**63 assets**). Live readback: **30 files** (both pages, all scripts, main styles, public data, national geometry and images) match the manifest and the merged commit; Dokdo is on the map, and region selection, list, detail and browser back work without console errors.
 - The social thumbnail and its share metadata remain as delivered in [PR #35](https://github.com/taehyeonglim/2026-esports-landscape/pull/35); previews by each platform are not independently certified.
 - Earlier deliveries, including the one genuine rejection and its fix, are recorded in [the handoff log](HANDOFF_LOG.md); no gate was bypassed.
 

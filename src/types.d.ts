@@ -232,6 +232,20 @@ export interface NationalMap {
   places: { name: string; region_id: string; x: number; y: number }[];
 }
 
+export interface ViewBox { x: number; y: number; width: number; height: number }
+export interface MapArea { left: number; top: number; width: number; height: number }
+/** What the choice between the relief map and the flat one depends on. */
+export interface MapCondition {
+  available: boolean;
+  forcedColours: boolean;
+  choice: string | null;
+  saveData: boolean;
+  moreContrast: boolean;
+  slow: boolean;
+}
+/** One straight piece of a region's outline, in map units, with the area inside that whole ring. */
+export interface MapEdge { region: string; ax: number; ay: number; bx: number; by: number; area: number }
+
 export interface Polygon { type: "Polygon"; coordinates: number[][][] }
 export interface MultiPolygon { type: "MultiPolygon"; coordinates: number[][][][] }
 export interface Feature { type: "Feature"; geometry: GeoJson }

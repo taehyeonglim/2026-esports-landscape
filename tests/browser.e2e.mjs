@@ -26,6 +26,13 @@ for (const task of fixture.tasks) {
   if (createHash("sha256").update(task.expected_source_url).digest("hex") !== task.expected_source_url_sha256) throw new Error(`AC01 source hash mismatch: ${task.id}`);
 }
 
+// Without this check a scenario of the relief project could pass on the flat map.
+test.afterEach(async ({ page }, testInfo) => {
+  const map = page.locator(".national-map-stage");
+  if (testInfo.project.name !== "relief-chromium" || await page.locator(".national-region").count() !== 17 || !await map.isVisible()) return;
+  await expect(map).toHaveAttribute("data-map-mode", "relief", { timeout: 30_000 });
+});
+
 async function openTask(page, task) {
   await page.goto("/index.html");
   await page.locator("#entry-search").fill(task.target_name);
@@ -622,6 +629,37 @@ test("fullscreen canvas fits all map geometry and labels before and after the de
     await page.reload();
     await expect(page.locator("#results-surface")).toBeVisible();
   }
+});
+
+test("the map keeps a usable size and no button covers a region's label or Jeju on any screen", async ({ page }) => {
+  const problems = [];
+  for (const [width, height, address] of [
+    [1440, 900, "/index.html"], [1440, 900, "/index.html?region=busan"],
+    [1024, 768, "/index.html"], [1024, 768, "/index.html?region=busan"],
+    [768, 1024, "/index.html"], [768, 1024, "/index.html?region=busan"],
+    [390, 844, "/index.html"], [390, 844, "/index.html?region=busan"],
+    [390, 664, "/index.html"], [390, 664, "/index.html?region=busan"],
+    [320, 640, "/index.html"], [844, 390, "/index.html"], [667, 375, "/index.html"],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(address);
+    await expect(page.locator(".national-region")).toHaveCount(17);
+    await expect(page.locator("#map-view-toggle")).not.toHaveAttribute("hidden");
+    const layout = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const buttons = [...document.querySelectorAll("#region-picker, #map-view-toggle")].filter((button) => button.getClientRects().length).map((button) => button.getBoundingClientRect());
+      const covered = [...document.querySelectorAll('#national-map text, #national-map [data-region="jeju"]')].filter((shape) => {
+        const box = shape.getBoundingClientRect();
+        return buttons.some((button) => button.left < box.right && box.left < button.right && button.top < box.bottom && box.top < button.bottom);
+      });
+      const map = document.querySelector("#national-map");
+      return { covered: covered.map((shape) => shape.dataset.region ?? shape.textContent), scale: map.getScreenCTM().a };
+    });
+    // Beside an open list on a phone the map is only a preview.
+    const smallest = width < 1024 && address.includes("region") ? 0.17 : 0.27;
+    if (layout.covered.length || layout.scale < smallest) problems.push(`${width}x${height} ${address}: covered [${layout.covered}], scale ${layout.scale.toFixed(3)}`);
+  }
+  expect(problems).toEqual([]);
 });
 
 test("Dokdo is drawn and named at its own place while the Gyeongbuk label stays on the mainland", async ({ page }, testInfo) => {

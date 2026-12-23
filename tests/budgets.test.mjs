@@ -46,7 +46,27 @@ test("a page weighs everything its first view downloads, once", async () => {
       fonts: "font-bytes".length,
       images: "logo-bytes!".length,
       data: gzip(files["data/site.json"]),
+      later_scripts: 0,
+      later_images: 0,
     });
+  });
+});
+
+test("code and images that arrive after the first view are weighed apart from it", async () => {
+  const files = {
+    "index.html": `<script type="module" src="src/page.js"></script>`,
+    "src/page.js": `import "./a.js";\n/** @type {typeof import("./types.js")} */\nexport const later = () => import("./later.js");\n`,
+    "src/a.js": "export const a = 1;\n",
+    "src/later.js": `import "./a.js";\nimport "./b.js";\nexport const load = () => Promise.all([import("./deeper.js")]);\n`,
+    "src/b.js": "export const b = 1;\n",
+    "src/deeper.js": "export const deeper = 1;\n",
+    "assets/terrain.png": "terrain-bytes",
+  };
+  await site(files, async (root) => {
+    const weight = await pageWeight(root, "index.html", [], ["assets/terrain.png"]);
+    assert.equal(weight.scripts, gzip(files["src/page.js"]) + gzip(files["src/a.js"]));
+    assert.equal(weight.later_scripts, gzip(files["src/later.js"]) + gzip(files["src/b.js"]) + gzip(files["src/deeper.js"]));
+    assert.equal(weight.later_images, "terrain-bytes".length);
   });
 });
 

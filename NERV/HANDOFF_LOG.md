@@ -2,6 +2,33 @@
 
 Newest entries go first. Keep entries concise and link to durable artifacts.
 
+## 2026-12-23 — Claude Code — Draw the national map as relief from real terrain
+
+**Outcome**
+
+- Fourth of five approved pull requests. The home map now shows real terrain, drawn in the browser with WebGL2 under the existing SVG map. Height is NOAA ETOPO 2022 elevation, exaggerated; colour is only the number of public documents. The page says so and names the source. The SVG map keeps names, clicks, keyboard use and accessible names, so search, filters, shared addresses and screen readers work as before.
+- Shading cannot be read as a difference in counts: no shade reaches a neighbouring count colour, and regions of one count step are equally bright on average. Tests check this on every terrain cell and on real pixels in Chromium, Firefox and WebKit.
+- A button switches between relief and flat, and the browser remembers the choice; the address does not change. The flat map remains without WebGL2 or a graphics processor, with forced colours or data saving, and whenever a file or the graphics driver fails. It gives way only after a first frame that really shows land.
+- No library was added. The relief map costs a visitor about 11KB of code and 230KB of terrain images, requested only when the relief map is to be shown. Two new limits keep it there.
+- Map layout, on both maps: buttons no longer cover region names or Jeju, Incheon's leader line reaches Incheon instead of the open sea, and Jeju's name stands beside the island. On a sideways phone the map was 6px tall; the page now scrolls to one of usable size.
+- Release-review screenshots show the relief map and fail if it does not appear.
+
+**Verification**
+
+- Type check, **70 JavaScript, 135 Python, six static, 297 public-browser and one administrator test**, size limits, extraction without diffs and reproducible hashes passed. All 37 existing scenarios run on the flat map in five browsers and on the relief map in Chromium; 15 relief scenarios run in five browsers. Candidate release `1a71722bb0e8d4534e8eade5805fa3f7f1902d12f7af0f774c5f0f29e803c9f8` (**68 assets**).
+- In the full local run one test, the one for slow devices, ran out of time on the busy Mac. Software rendering now gets more time in tests; that test then passed 20 of 20 repeats.
+- The complete gate passed on GitHub's Linux runners from a temporary branch before the merge ([run 51340196309](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51340196309)). Firefox has no WebGL2 there, so 13 of its relief scenarios are skipped; they ran locally.
+- Deployment of pull request three: Astra approved 7/7 checks; [signed run 51335430846](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51335430846) succeeded; live release `b50acd7b59f636f4a88bc2e7a32e8dd23ea22c923f8e960e20386ec78f44d450`; 30 live files match the merged commit.
+
+**Remaining work**
+
+- Merge, exact-main review, deployment and live readback of this change. Then pull request five, motion.
+- Smoothness on a real phone has not been measured.
+
+**References**
+
+- [ADR 0004](../adr/0004-relief-map.md), [relief map source and rules](../docs/relief-map.md)
+
 ## 2026-12-23 — Claude Code — Restore Dokdo, keep early searches and record the first two deployments
 
 **Outcome**
