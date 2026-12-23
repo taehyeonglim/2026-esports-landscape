@@ -6,7 +6,7 @@ const port = checkoutPort(new URL(".", import.meta.url));
 
 export default defineConfig({
   testDir: "./tests",
-  testMatch: "**/browser.e2e.mjs",
+  testMatch: ["**/browser.e2e.mjs", "**/relief.e2e.mjs"],
   timeout: 60_000,
   expect: { timeout: 10_000 },
   fullyParallel: false,
