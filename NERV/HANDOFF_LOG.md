@@ -2,6 +2,29 @@
 
 Newest entries go first. Keep entries concise and link to durable artifacts.
 
+## 2026-12-24 — Claude Code — Movement deployed and upgrade closed
+
+**Outcome**
+
+- The movement on the relief map is live, which completes the upgrade that the owner approved on 2026-12-23.
+
+**Verification**
+
+- [PR #43](https://github.com/taehyeonglim/2026-esports-landscape/pull/43) merged as `962ce0c01f8606e00d93dec36cebf779535080f0`. Astra approved 7/7 checks without blockers; [push CI 51368272804](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51368272804) and [signed run 51372027527](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51372027527) succeeded; deployed at 00:57 KST.
+- **33 files** (both pages, all scripts, main styles, public data, national geometry and images) match the manifest and the merged commit; on both maps, region selection, list, detail and browser back work without errors. In Safari's engine no region is more than about 7 steps of lightness brighter than on the flat map.
+- On the live site, pages that were opened and left alone played the introduction once by themselves in Chrome, Firefox and Safari's engine, the last also at phone size. In Chrome on this Mac's graphics processor it took 1.5 seconds, and a press on the map during it only ended it; the mouse, choosing a region and the button each moved the map; no frame was drawn after a movement ended; reduced motion and a shared address had no introduction.
+
+**Remaining work**
+
+- Owner decision before the next larger data refresh: whether the public data drops `raw_source_crosswalk`, which no page reads. Without that room the review input takes about five more cases.
+- Smoothness on real phones is unmeasured.
+- For up to ten minutes after a deployment a browser can combine new and cached older files, because GitHub Pages lets each file be reused that long.
+- The loopback workbench stops while a browser holds an idle connection to it.
+
+**References**
+
+- [Relief map source and rules](../docs/relief-map.md), [decision](../adr/0004-relief-map.md), [project status](PROJECT_STATUS.md)
+
 ## 2026-12-24 — Claude Code — Movement on the relief map
 
 **Outcome**
