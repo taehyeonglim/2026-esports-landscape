@@ -1,5 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
+import { checkoutPort } from "./scripts/checkout-port.mjs";
+
+const port = checkoutPort(new URL(".", import.meta.url));
+
 export default defineConfig({
   testDir: "./tests",
   testMatch: "**/browser.e2e.mjs",
@@ -10,7 +14,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   workers: 1,
   use: {
-    baseURL: "http://127.0.0.1:4177",
+    baseURL: `http://127.0.0.1:${port}`,
     headless: true,
     locale: "ko-KR",
   },
@@ -22,9 +26,9 @@ export default defineConfig({
     { name: "ios-webkit", use: { ...devices["iPhone 13"], browserName: "webkit" } },
   ],
   webServer: {
-    command: "python3 -m http.server 4177 --directory dist",
-    url: "http://127.0.0.1:4177/index.html",
-    reuseExistingServer: !process.env.CI,
+    command: `python3 -m http.server ${port} --directory dist`,
+    url: `http://127.0.0.1:${port}/index.html`,
+    reuseExistingServer: false,
     timeout: 30_000,
   },
 });
