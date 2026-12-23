@@ -142,6 +142,8 @@ test("the flat map comes first and relief files are requested only when they are
 test("the button switches between the two maps and remembers the choice outside the address", async ({ page, browserName }) => {
   await open(page, "flat", "/index.html?region=busan&q=e");
   await needsWebGL2(page, browserName);
+  // On a phone the button waits behind the open list.
+  if (!await toggle(page).isVisible()) await page.locator("#show-map").click();
   const address = page.url();
   await expect(stage(page)).not.toHaveAttribute("data-map-mode");
   const flat = page.locator('.national-region[data-region="busan"]');
