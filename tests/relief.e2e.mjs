@@ -110,6 +110,19 @@ const colours = mapColours((await read("styles/tokens.css")).toString());
 const shade = decodeGray(await read("assets/national-relief-shade.v1.png"));
 const perUnit = shade.width / RELIEF_AREA.width;
 
+/** Mean lightness of each region on screen, right up to its outlines. A few spots would not do: relief has dark slopes. */
+async function regionLightness(page) {
+  const places = Array.from(rasterize(map.regions, 1), (id, cell) => ({ id, cell })).filter(({ id, cell }) => id && cell % 2 === 0);
+  const seen = await screenColours(page, places.map(({ cell }) => [RELIEF_AREA.left + cell % RELIEF_AREA.width + 0.5, RELIEF_AREA.top + Math.floor(cell / RELIEF_AREA.width) + 0.5]));
+  const sums = map.regions.map(() => ({ light: 0, places: 0 }));
+  for (const [index, colour] of seen.entries()) {
+    const sum = sums[places[index].id - 1];
+    sum.light += lightness(colour.map((channel) => channel / 255));
+    sum.places += 1;
+  }
+  return Object.fromEntries(sums.map(({ light, places }, index) => [map.regions[index].id, light / places]));
+}
+
 /** Places inland, away from the light along outlines, with the shade stored there. One in every 7 by 7 cells. */
 const samples = (() => {
   const region = rasterize(map.regions, perUnit);
@@ -197,39 +210,33 @@ test("light along outlines makes no region look brighter than on the flat map", 
   await open(page, "flat");
   await needsWebGL2(page, browserName);
   await usesFlat(page);
-  // Right up to the outlines, unlike the test above. A region that looks brighter seems to have more documents.
-  const places = Array.from(rasterize(map.regions, 1), (id, cell) => ({ id, cell })).filter(({ id, cell }) => id && cell % 2 === 0);
-  const regionLightness = async () => {
-    const seen = await screenColours(page, places.map(({ cell }) => [RELIEF_AREA.left + cell % RELIEF_AREA.width + 0.5, RELIEF_AREA.top + Math.floor(cell / RELIEF_AREA.width) + 0.5]));
-    const sums = map.regions.map(() => ({ light: 0, places: 0 }));
-    for (const [index, colour] of seen.entries()) {
-      const sum = sums[places[index].id - 1];
-      sum.light += lightness(colour.map((channel) => channel / 255));
-      sum.places += 1;
-    }
-    return sums.map(({ light, places }) => light / places);
-  };
-  const flat = await regionLightness();
+  // A region that looks brighter seems to have more documents.
+  const flat = await regionLightness(page);
   await toggle(page).click();
   await usesRelief(page);
-  const relief = await regionLightness();
-  const brighter = map.regions.map(({ id }, index) => ({ id, by: Math.round(relief[index] - flat[index]) }));
+  const relief = await regionLightness(page);
+  const brighter = map.regions.map(({ id }) => ({ id, by: Math.round(relief[id] - flat[id]) }));
   // Two steps of the count scale are at least 10 apart. Darker is fine: on a phone the flat map's own outlines fill much of a small region.
   expect(brighter.filter(({ by }) => by >= 10)).toEqual([]);
 });
 
-test("without a stored choice every browser shows one complete map, relief or flat", async ({ page }) => {
+// The page times its first frames to choose a map. A fixed clock keeps this computer's speed from deciding what is tested.
+for (const [device, frame] of [["fast", 0], ["slow", 1000]]) test(`without a stored choice a ${device} device shows one complete map`, async ({ page }) => {
+  await page.addInitScript((frame) => {
+    let time = 0;
+    performance.now = () => time += frame;
+  }, frame);
   await open(page);
-  // The button appears once the page has settled on one of the two.
+  // The button appears once the page has settled on one of the two. Even a fast device gets the flat map where WebGL2 is missing or declined.
   await expect(toggle(page)).toBeVisible(settling);
   const relief = await stage(page).getAttribute("data-map-mode") === "relief";
+  if (device === "slow") expect(relief).toBe(false);
   await expect(toggle(page)).toHaveText(relief ? "평면 지도로 보기" : "입체 지도로 보기");
   await expect(page.locator("#relief-note")).toBeVisible({ visible: relief && await page.locator(".map-note").isVisible() });
   // Busan is the only region in the brightest step; Gangwon is in the darkest one with cases.
-  const around = (x, y) => [-12, -4, 4, 12].flatMap((dy) => [-12, -4, 4, 12].map((dx) => [x + dx, y + dy]));
-  const seen = (await screenColours(page, [[506, 518], ...around(430, 260), ...around(640, 330)])).map((colour) => lightness(colour.map((channel) => channel / 255)));
-  const mean = (values) => values.reduce((sum, value) => sum + value, 0) / values.length;
-  const [busan, gangwon, sea] = [seen[0], mean(seen.slice(1, 17)), mean(seen.slice(17))];
+  const { busan, gangwon } = await regionLightness(page);
+  const spots = [-12, -4, 4, 12].flatMap((dy) => [-12, -4, 4, 12].map((dx) => [640 + dx, 330 + dy]));
+  const sea = Math.max(...(await screenColours(page, spots)).map((colour) => lightness(colour.map((channel) => channel / 255))));
   expect(busan).toBeGreaterThan(gangwon + 20);
   expect(gangwon).toBeGreaterThan(sea + 6);
 });

@@ -2,6 +2,26 @@
 
 Newest entries go first. Keep entries concise and link to durable artifacts.
 
+## 2026-12-24 — Claude Code — The default map is tested at a fixed speed
+
+**Outcome**
+
+- The test of the map that a visitor without a stored choice gets no longer depends on the speed of the computer. A fixed clock makes the device fast or slow, so every run checks both outcomes in all five browsers. The published files stay the same.
+- That test had stopped the automatic release of the handoff notes in [PR #46](https://github.com/taehyeonglim/2026-esports-landscape/pull/46). The page was right. The test measured 16 spots in Gangwon, and on the relief map in desktop Chromium they lie on dark slopes: 4.6 steps of lightness above the sea instead of the 6 that it asks for. Without a graphics processor Chromium is usually judged slow and gets the flat map, which had hidden this. The test now measures whole regions.
+
+**Verification**
+
+- With the clock fixed to fast, the former test failed every time with exactly the numbers of the release run. The new one passed 80 of 80 runs, with at least 10 steps between Gangwon and the sea, and failed in all ten variants when the land was hidden.
+- The complete local gate passed on the exported commit `e48a60e`: 383 browser, 74 unit, 135 Python, six built-site and one administrator test, type and size checks, and a reproducible build. The release stays `dc47acf6e7a95de0316f834a62011fec8b8d435d3c31437474eade77f245ebb3`, which is live since 07:20 KST.
+
+**Remaining work**
+
+- The open points of the entries below stay open.
+
+**References**
+
+- [Relief map source and rules](../docs/relief-map.md), [project status](PROJECT_STATUS.md)
+
 ## 2026-12-24 — Claude Code — Source crosswalk published once
 
 **Outcome**
