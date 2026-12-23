@@ -13,5 +13,5 @@
     "noUnusedLocals": true,
     "noEmit": true
   },
-  "include": ["src/*.js", "src/*.d.ts"]
+  "include": ["src/*.js", "src/*.d.ts", "scripts/projection.mjs"]
 }

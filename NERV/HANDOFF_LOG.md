@@ -2,6 +2,30 @@
 
 Newest entries go first. Keep entries concise and link to durable artifacts.
 
+## 2026-12-23 — Claude Code — Shorten what the release reviewer reads
+
+**Outcome**
+
+- The relief map (pull request four, `976c793`) is merged but not live yet. Its automatic review ended in `error` before any judgement: `codex exec` refuses input above 1,048,576 characters, and the runner sent 1,083,372. Nothing was rejected or published; the live site stayed on `ffcc3d2`.
+- The size check added in pull request one missed this. It compared bytes with the runner's own 1.8 MB stop, which lies beyond the reader's limit. It now counts characters, the reviewer's instructions and room for the test log against the reader's limit.
+- The runner sends less and the evidence stays complete. The browser report names each scenario once with what happened in every browser, instead of one line per browser. Output of passing Python tests is no longer printed; one such line said "Astra rejected release" and came from a test.
+- `src/` holds only code that a page loads, and a unit test keeps it so. `src/region-loader.js` and `src/map-worker.js` are deleted with their three tests: no page has loaded them since the redesign of 2026-07-19. `src/projection.js`, which only builds the map, is now `scripts/projection.mjs`.
+
+**Verification**
+
+- `npm run verify:release` passed: type check, **70 JavaScript, 135 Python, six static, 297 public-browser and one administrator test**, limits, extraction without diffs and reproducible hashes. Candidate release `06ef315be3a6da724306255e3e6e0891a5dbda41198e2304d493611d6badb1e8` (**65 assets**).
+- With this log the runner sends about **1,021,500** characters. The report was also tried on failing, flaky, skipped and not-run tests.
+- The runner drops the test server's request log only when it stands on lines of its own, and the shorter report broke that. The request log is now off.
+
+**Remaining work**
+
+- Merge, exact-main review, deployment and live readback of the relief map. Then pull request five, motion.
+- Room for data growth: `raw_source_crosswalk` in `data/site.v3.json` (162,000 characters, 14KB of every first visit) repeats `data/source-crosswalk.v1.json` exactly, and no page reads it. Dropping it changes the v3 data contract, so the owner has to decide.
+
+**References**
+
+- [Astra automation](../docs/astra-release.md), [performance budgets](../config/performance-budgets.v1.json)
+
 ## 2026-12-23 — Claude Code — Draw the national map as relief from real terrain
 
 **Outcome**

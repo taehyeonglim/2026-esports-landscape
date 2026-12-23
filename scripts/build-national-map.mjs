@@ -5,7 +5,7 @@ import { basename, join } from "node:path";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 
-import { createProjection, geometryBounds, geometryPath, projectPosition } from "../src/projection.js";
+import { createProjection, geometryBounds, geometryPath, projectPosition } from "./projection.mjs";
 
 const run = promisify(execFile);
 const root = fileURLToPath(new URL("..", import.meta.url));

@@ -1,4 +1,4 @@
-/** @import { GeoJson, Projection, ProjectionOptions } from "./types.js" */
+/** @import { GeoJson, Projection, ProjectionOptions } from "../src/types.js" */
 
 export const PROJECTION_WIDTH = 860;
 export const PROJECTION_HEIGHT = 680;
@@ -136,10 +136,4 @@ export function geometryPath(geometry, projection = createProjection(geometry)) 
   if (geometry.type === "FeatureCollection") return geometry.features.map((feature) => geometryPath(feature, projection)).join("");
   if (geometry.type === "Polygon") return geometry.coordinates.map((ring) => ringPath(ring, projection)).join("");
   return geometry.coordinates.flatMap((polygon) => polygon.map((ring) => ringPath(ring, projection))).join("");
-}
-
-/** @param {GeoJson} geometry @param {ProjectionOptions | null} [options] */
-export function projectGeoJson(geometry, options) {
-  const projection = createProjection(geometry, options);
-  return { projection, path: geometryPath(geometry, projection) };
 }

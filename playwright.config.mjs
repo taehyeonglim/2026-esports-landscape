@@ -16,6 +16,7 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   workers: 1,
+  reporter: [["dot"], ["./scripts/scenario-reporter.mjs"]],
   use: {
     baseURL,
     headless: true,
@@ -37,5 +38,7 @@ export default defineConfig({
     url: `${baseURL}/index.html`,
     reuseExistingServer: false,
     timeout: 30_000,
+    // One line per request, thousands in all. The release runner cannot drop them once they share a line with a result.
+    stderr: "ignore",
   },
 });

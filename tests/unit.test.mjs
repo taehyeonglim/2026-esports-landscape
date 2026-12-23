@@ -3,8 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { createProjection, geometryPath, projectPosition } from "../src/projection.js";
-import { RegionLoader, regionGeoUrl, validateRegionGeoJson } from "../src/region-loader.js";
+import { createProjection, geometryPath, projectPosition } from "../scripts/projection.mjs";
 import { filterEntries, matchesQuery, parseSearchTerms } from "../src/search.js";
 import { actions, appReducer, createAppState, selectors } from "../src/state.js";
 import { canonicalUrl, decodeUrl, encodeUrl } from "../src/url-codec.js";
@@ -127,31 +126,6 @@ test("projection rejects finite coordinates whose arithmetic would overflow", ()
   assert.throws(() => createProjection(huge), /finite projection range/);
 });
 
-test("region loader uses deployment base, caches successful GeoJSON, and reports failure", async () => {
-  assert.equal(regionGeoUrl("/2026-esports-landscape/", "busan"), "/2026-esports-landscape/geo/regions/busan.geojson");
-  assert.throws(() => regionGeoUrl("/", "../busan"), /Invalid region id/);
-  let requests = 0;
-  const validGeoJson = {
-    type: "FeatureCollection",
-    features: [{
-      type: "Feature",
-      properties: {},
-      geometry: { type: "Polygon", coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] },
-    }],
-  };
-  const loader = new RegionLoader({ baseUrl: "/2026-esports-landscape/", fetchImpl: async () => {
-    requests += 1;
-    return { ok: true, json: async () => validGeoJson };
-  } });
-  await loader.load("busan");
-  await loader.load("busan");
-  assert.equal(requests, 1);
-  assert.equal(loader.getState().status, "ready");
-  const failing = new RegionLoader({ baseUrl: "/", fetchImpl: async () => ({ ok: false, status: 404 }) });
-  await assert.rejects(failing.load("seoul"), /404/);
-  assert.equal(failing.getState().status, "error");
-});
-
 test("search applies explicit stable sort modes without promoting empty ranks", () => {
   const entries = [
     { id: "b", name: "나", year: 2024, sort: null },
@@ -171,28 +145,6 @@ test("explicit sorts use canonical entry id as their deterministic tie-breaker",
   assert.deepEqual(filterEntries(entries, { sort: "name-asc" }).map((entry) => entry.id), ["a", "b"]);
   assert.deepEqual(filterEntries(entries, { sort: "year-desc" }).map((entry) => entry.id), ["a", "b"]);
   assert.deepEqual(filterEntries(entries, {}).map((entry) => entry.id), ["b", "a"]);
-});
-
-test("region loader rejects unsafe bases, missing ids, and malformed GeoJSON before ready", async () => {
-  assert.throws(() => regionGeoUrl("//evil.example/base/", "busan"), /absolute path or HTTP/);
-  assert.throws(() => regionGeoUrl("/", null), /region id/);
-  assert.throws(() => regionGeoUrl("https://evil.example/base/", "busan", "https://example.test"), /current origin/);
-  assert.throws(() => validateRegionGeoJson({ type: "FeatureCollection", features: [] }), /non-empty FeatureCollection/);
-  const malformed = new RegionLoader({
-    baseUrl: "/2026-esports-landscape/",
-    fetchImpl: async () => ({ ok: true, json: async () => ({ type: "FeatureCollection", features: [] }) }),
-  });
-  await assert.rejects(malformed.load("busan"), /non-empty FeatureCollection/);
-  assert.equal(malformed.getState().status, "error");
-});
-
-test("current-generation AbortError returns the loader to idle", async () => {
-  const aborted = new RegionLoader({
-    baseUrl: "/2026-esports-landscape/",
-    fetchImpl: async () => { throw new DOMException("cancelled", "AbortError"); },
-  });
-  assert.equal(await aborted.load("busan"), null);
-  assert.equal(aborted.getState().status, "idle");
 });
 
 test("v3 public-data contract preserves the baseline and has exact published coverage", () => {
