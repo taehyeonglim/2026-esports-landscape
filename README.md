@@ -223,7 +223,7 @@ PYTHONPATH=src python3 -m esports_data.cli admin --reviewer owner-reviewer
 
 ### 요구 사항
 
-- Node.js와 npm
+- Node.js 22.12 이상과 npm
 - Python 3.11 이상
 - 전체 브라우저 테스트를 실행할 경우 Playwright 지원 환경
 
