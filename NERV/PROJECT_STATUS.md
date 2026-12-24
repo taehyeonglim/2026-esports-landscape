@@ -1,7 +1,7 @@
 # Project status
 
 - Last updated: **2026-12-24 KST**. Maintainer handoff from **Codex**.
-- Canonical branch: **main** at **34e3b48** ([PR #47](https://github.com/taehyeonglim/2026-esports-landscape/pull/47)). [PR #16](https://github.com/taehyeonglim/2026-esports-landscape/pull/16) integrates the owner-approved December refresh on that base. Counts below describe the proposed tree until signed deployment is verified.
+- Canonical branch: **main**. The latest deployed public source is **071c73a4f48bf7fc3959a6c90282d9efb50cf1fa** from [PR #16](https://github.com/taehyeonglim/2026-esports-landscape/pull/16). The December data has been verified live.
 - **Completed (owner-approved 2026-12-23): real-time relief map and development foundation**, fully live since 2026-12-24: type and size checks, development-tool updates, Dokdo on the national map, a WebGL2 relief map over the existing SVG, and its movement. A shorter review input and a correction of the relief's light in Safari came with it. Data, filters, URLs, archival geometry and the release gates stayed as they were.
 
 ## Product and data
@@ -35,8 +35,10 @@
 
 ## Verified release and delivery
 
-- [PR #47](https://github.com/taehyeonglim/2026-esports-landscape/pull/47) stabilized default map testing. Its [push CI](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51458528075) and [signed run](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51460410358) on **34e3b48** succeeded. The coordinator confirmed release `dc47acf6e7a95de0316f834a62011fec8b8d435d3c31437474eade77f245ebb3` at 08:22 KST.
-- The final local `npm run verify:release` passed with 74 unit, 136 Python, six built-site, 383 browser and one administrator test, type and size checks and a reproducible 66-asset build. The December data needs a distinct review, signed deployment and live readback after merge.
+- [PR #16](https://github.com/taehyeonglim/2026-esports-landscape/pull/16) merged as **071c73a**. The local gate and independent coordinator each passed 74 unit, 136 Python, six built-site, 383 browser and one administrator test, plus type, size and reproducibility checks.
+- [Push CI](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51506506790) succeeded. The sea-fade test passed on retry in desktop WebKit on push and iOS WebKit on the signed run. Five local repeats per project passed. Both Linux runs skipped 28 Firefox WebGL2 scenarios. Investigate that WebKit instability separately.
+- Astra approved all seven checks on **071c73a** without blockers. The [signed rebuild, release gate and deployment](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51508133489) succeeded. The coordinator recorded `deployed` at **13:30 KST** on 2026-12-24. Operating status and human-study approvals remain separate.
+- Live release `b56cdb91c02cb2443f207a02324d3130f602119078519b0e3bf02b329a14161e`. The manifest and all 66 files matched the verified build. Both desktop and mobile displayed the 27 reviewed details and their 29 new links. The research appendix and live data returned the December counts.
 - The social thumbnail and its share metadata remain as delivered in [PR #35](https://github.com/taehyeonglim/2026-esports-landscape/pull/35); previews by each platform are not independently certified.
 - Earlier deliveries, including the one genuine rejection and its fix, are recorded in [the handoff log](HANDOFF_LOG.md); no gate was bypassed.
 
