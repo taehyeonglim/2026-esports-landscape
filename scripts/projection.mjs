@@ -1,24 +1,30 @@
+/** @import { GeoJson, Projection, ProjectionOptions } from "../src/types.js" */
+
 export const PROJECTION_WIDTH = 860;
 export const PROJECTION_HEIGHT = 680;
 export const PROJECTION_PADDING = 26;
 
+/** @param {unknown} position */
 function validatePosition(position) {
   if (!Array.isArray(position) || position.length < 2 || !position.every(Number.isFinite)) throw new TypeError("Geometry coordinates must be finite positions");
 }
 
+/** @param {number[][]} ring */
 function validateRing(ring) {
   if (!Array.isArray(ring) || ring.length < 4) throw new TypeError("Polygon rings must contain at least four positions");
   ring.forEach(validatePosition);
   const first = ring[0];
-  const last = ring.at(-1);
+  const last = ring[ring.length - 1];
   if (first[0] !== last[0] || first[1] !== last[1]) throw new TypeError("Polygon rings must be closed");
 }
 
+/** @param {number[][][]} coordinates */
 function validatePolygon(coordinates) {
   if (!Array.isArray(coordinates) || coordinates.length === 0) throw new TypeError("Polygon must contain rings");
   coordinates.forEach(validateRing);
 }
 
+/** @param {GeoJson} geometry @returns {void} */
 function validateGeometry(geometry) {
   if (!geometry || typeof geometry !== "object") throw new TypeError("Geometry is required");
   if (geometry.type === "Feature") return validateGeometry(geometry.geometry);
@@ -39,6 +45,7 @@ function validateGeometry(geometry) {
   throw new TypeError("Geometry must be Polygon or MultiPolygon");
 }
 
+/** @param {GeoJson} geometry @returns {number[][]} */
 function positions(geometry) {
   if (geometry.type === "Feature") return positions(geometry.geometry);
   if (geometry.type === "FeatureCollection") return geometry.features.flatMap(positions);
@@ -46,6 +53,7 @@ function positions(geometry) {
   return geometry.coordinates.flat(2);
 }
 
+/** @param {GeoJson} geometry @returns {[number, number, number, number]} */
 export function geometryBounds(geometry) {
   validateGeometry(geometry);
   const coordinates = positions(geometry);
@@ -62,6 +70,7 @@ export function geometryBounds(geometry) {
   return [minX, minY, maxX, maxY];
 }
 
+/** @param {ProjectionOptions | null} [options] */
 function projectionOptions(options) {
   if (options == null) options = {};
   if (typeof options !== "object" || Array.isArray(options)) throw new TypeError("Projection options must be an object");
@@ -70,6 +79,7 @@ function projectionOptions(options) {
   return { width, height, padding };
 }
 
+/** @param {GeoJson} geometry @param {ProjectionOptions | null} [options] @returns {Projection} */
 export function createProjection(geometry, options) {
   const bounds = geometryBounds(geometry);
   const { width, height, padding } = projectionOptions(options);
@@ -88,10 +98,12 @@ export function createProjection(geometry, options) {
   return Object.freeze({ bounds: Object.freeze(bounds), width, height, padding, scale, offsetX, offsetY, minX, minY, maxY });
 }
 
+/** @param {number} value */
 function serialized(value) {
   return value.toFixed(1);
 }
 
+/** @param {number[]} position @param {Pick<Projection, "offsetX" | "offsetY" | "minX" | "maxY" | "scale">} projection */
 export function projectPosition(position, projection) {
   validatePosition(position);
   if (!projection || typeof projection !== "object" || ![projection.offsetX, projection.offsetY, projection.minX, projection.maxY, projection.scale].every(Number.isFinite) || projection.scale <= 0) {
@@ -105,6 +117,7 @@ export function projectPosition(position, projection) {
   return projected;
 }
 
+/** @param {number[][]} ring @param {Projection} projection */
 function ringPath(ring, projection) {
   validateRing(ring);
   const points = ring.map((position) => {
@@ -115,7 +128,7 @@ function ringPath(ring, projection) {
   return `${deduplicated.map((point, index) => `${index === 0 ? "M" : "L"}${point}`).join("")}Z`;
 }
 
-/** Creates an SVG path for validated Polygon, MultiPolygon, Feature, or FeatureCollection. */
+/** Creates an SVG path for validated Polygon, MultiPolygon, Feature, or FeatureCollection. @param {GeoJson} geometry @param {Projection} [projection] @returns {string} */
 export function geometryPath(geometry, projection = createProjection(geometry)) {
   validateGeometry(geometry);
   if (!projection) throw new TypeError("Valid projection is required");
@@ -123,9 +136,4 @@ export function geometryPath(geometry, projection = createProjection(geometry)) 
   if (geometry.type === "FeatureCollection") return geometry.features.map((feature) => geometryPath(feature, projection)).join("");
   if (geometry.type === "Polygon") return geometry.coordinates.map((ring) => ringPath(ring, projection)).join("");
   return geometry.coordinates.flatMap((polygon) => polygon.map((ring) => ringPath(ring, projection))).join("");
-}
-
-export function projectGeoJson(geometry, options) {
-  const projection = createProjection(geometry, options);
-  return { projection, path: geometryPath(geometry, projection) };
 }

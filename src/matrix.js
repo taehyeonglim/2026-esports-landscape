@@ -1,3 +1,5 @@
+/** @import { Entry, Matrix, MatrixRow, Region, SelectCases } from "./types.js" */
+
 export const CATEGORY_ORDER = Object.freeze([
   "교육청대회·사업",
   "지자체정책·조례",
@@ -9,12 +11,13 @@ export const CATEGORY_ORDER = Object.freeze([
   "언론보도",
 ]);
 
+/** @template T @param {T[]} value @param {string} label */
 function requireArray(value, label) {
   if (!Array.isArray(value)) throw new TypeError(`${label} must be an array.`);
   return value;
 }
 
-/** 알려진 정식 순서를 우선하고, 데이터에만 있는 카테고리는 뒤에 가나다순으로 붙인다. */
+/** 알려진 정식 순서를 우선하고, 데이터에만 있는 카테고리는 뒤에 가나다순으로 붙인다. @param {Entry[]} entries */
 export function categoryColumns(entries) {
   const present = new Set(requireArray(entries, "entries").map((entry) => String(entry.category)));
   const known = CATEGORY_ORDER.filter((category) => present.has(category));
@@ -23,6 +26,7 @@ export function categoryColumns(entries) {
   return [...known, ...unknown];
 }
 
+/** @param {Entry[]} entries @param {Region[]} regions @returns {Matrix} */
 export function matrixModel(entries, regions) {
   requireArray(entries, "entries");
   requireArray(regions, "regions");
@@ -54,16 +58,17 @@ export function matrixModel(entries, regions) {
 }
 
 const CATEGORY_COLORS = Object.freeze([
-  "#f4c64f",
-  "#52c7dc",
-  "#f07c67",
-  "#78c79b",
-  "#a995e8",
-  "#ef9abb",
-  "#79a7db",
-  "#b4c1cb",
+  "var(--category-1)",
+  "var(--category-2)",
+  "var(--category-3)",
+  "var(--category-4)",
+  "var(--category-5)",
+  "var(--category-6)",
+  "var(--category-7)",
+  "var(--category-8)",
 ]);
 
+/** @param {Matrix} model @param {SelectCases} onSelect */
 function renderExactTable(model, onSelect) {
   const table = document.createElement("table");
   table.className = "compare-matrix";
@@ -118,7 +123,8 @@ function renderExactTable(model, onSelect) {
         button.dataset.region = row.regionId;
         button.dataset.category = cell.category;
         button.textContent = String(cell.count);
-        button.setAttribute("aria-label", `${row.regionName} ${cell.category} ${cell.count}건 보기`);
+        // The visible label is the bare number; a space keeps it a separate word in the name.
+        button.setAttribute("aria-label", `${row.regionName} ${cell.category} ${cell.count} 건 보기`);
         button.addEventListener("click", () => onSelect({ regionId: row.regionId, category: cell.category }));
         td.append(button);
       } else {
@@ -157,6 +163,7 @@ function renderExactTable(model, onSelect) {
   return table;
 }
 
+/** @param {MatrixRow} row @param {number} maximum @param {string[]} colors @param {SelectCases} onSelect */
 function chartRow(row, maximum, colors, onSelect) {
   const article = document.createElement("div");
   article.className = "matrix-chart-row";
@@ -183,7 +190,7 @@ function chartRow(row, maximum, colors, onSelect) {
     segment.dataset.count = String(cell.count);
     segment.style.setProperty("--segment-width", `${(cell.count / maximum) * 100}%`);
     segment.style.setProperty("--category-color", colors[index]);
-    segment.setAttribute("aria-label", `${row.regionName} ${cell.category} ${cell.count}건 보기`);
+    segment.setAttribute("aria-label", `${row.regionName} ${cell.category} ${cell.count} 건 보기`);
     segment.title = `${cell.category} · ${cell.count}건`;
     if (cell.count / maximum >= 0.075) {
       const count = document.createElement("span");
@@ -203,6 +210,7 @@ function chartRow(row, maximum, colors, onSelect) {
   return article;
 }
 
+/** @param {HTMLElement} container @param {Matrix} model @param {SelectCases} onSelect */
 export function renderMatrix(container, model, onSelect) {
   const colors = model.categories.map((_, index) => CATEGORY_COLORS[index % CATEGORY_COLORS.length]);
   const maximum = Math.max(1, ...model.rows.map((row) => row.total));
@@ -231,14 +239,14 @@ export function renderMatrix(container, model, onSelect) {
     button.type = "button";
     button.dataset.category = column.category;
     button.style.setProperty("--category-color", colors[index]);
-    button.setAttribute("aria-label", `전 지역 ${column.category} ${column.count}건 보기`);
+    button.setAttribute("aria-label", `전 지역 ${column.category} ${column.count} 건 보기`);
     const swatch = document.createElement("i");
     swatch.setAttribute("aria-hidden", "true");
     const label = document.createElement("span");
     label.textContent = column.category;
     const count = document.createElement("strong");
     count.textContent = String(column.count);
-    button.append(swatch, label, count);
+    button.append(swatch, label, " ", count);
     button.addEventListener("click", () => onSelect({ category: column.category }));
     legend.append(button);
   }

@@ -35,18 +35,18 @@ test("built release has base-aware app, data, GeoJSON, and research surfaces", a
   assert.match(research, /new URL\("\.\.\/data\/site\.v3\.json", import\.meta\.url\)/);
 });
 
-test("public DOM exposes the search-first workspace before one national map and responsive detail panel", async () => {
+test("public DOM exposes the map-first workspace with one national map and responsive detail panel", async () => {
   const [html, app] = await Promise.all([read("index.html"), read("src/app.js")]);
   const cardsAt = html.indexOf('id="result-list"');
   const mapAt = html.indexOf('id="national-map"');
-  assert.ok(cardsAt >= 0 && mapAt > cardsAt, "entry cards must precede the map in DOM order");
+  assert.ok(mapAt >= 0 && cardsAt > mapAt, "national map must precede the case results in DOM order");
   for (const selector of ["workspace", "browse-tab", "compare-tab", "browse-view", "compare-view", "region-select", "entry-search", "filter-panel", "active-filters", "detail-panel", "detail-back", "live-status"]) assert.match(html, new RegExp(`id="${selector}"`));
   assert.match(html, /id="compare-matrix"/);
   assert.match(html, /role="tablist"/);
   assert.match(html, /시·도 공식 순서로 비교합니다/);
   for (const selector of ["national-map", "map-readout", "region-shortcuts", "map-context", "snapshot", "selected", "editorial-insights", "featured-stories", "load-more"]) assert.match(html, new RegExp(`id="${selector}"`));
   assert.doesNotMatch(html, /id="region-map"|id="region-lens"|class="story-break"/);
-  assert.match(html, /assets\/esports-landscape-mark\.png/);
+  assert.match(html, /<img src="assets\/icon-192\.png" width="192"/, "the 30px header mark must not download the 1024px original");
   assert.match(html, /rel="icon"[^>]+assets\/favicon-32\.png/);
   assert.match(html, /href="https:\/\/github\.com\/taehyeonglim"/);
   assert.match(html, />Taehyeong Lim<\/a>/);
@@ -66,7 +66,7 @@ test("landing copy presents data directly without editorial metaphors", async ()
   ]);
   const landingCopy = `${html}\n${editorial}\n${landscape}`;
   assert.doesNotMatch(landingCopy, /시작|흐름|장면|출발점|이어|놓인다|이동하세요|생태계|숫자가 현장/);
-  for (const statement of ["공개자료 235건", "공개자료 유형별 현황", "대표 사례", "원문 출처"]) {
+  for (const statement of ["공개자료 사례를 검색", "공개자료 유형별 현황", "대표 사례", "원문 출처"]) {
     assert.match(html, new RegExp(statement));
   }
   assert.match(editorial, /대회·행사 유형으로 분류된 공개자료입니다/);
@@ -80,6 +80,7 @@ test("release graph resolves local links, all 17 GeoJSON regions, and checked ma
   assert.match(research, /href="\.\.\/index\.html#workspace"/);
   assert.match(research, /rel="icon"[^>]+\.\.\/assets\/favicon-32\.png/);
   assert.match(research, /src="\.\.\/src\/research\.js"/);
+  assert.match(research, /href="\.\.\/data\/source-crosswalk\.v1\.json"/, "the only copy of the source crosswalk must be linked");
   assert.match(research, /id="research-load-error"[^>]*role="alert"/);
   assert.match(research, /<(?:ul)[^>]*id="(?:typology-axes|negative-evidence|data-gaps|site-notes)"/);
   assert.match(researchScript, /미기록/);
@@ -117,7 +118,7 @@ test("release graph resolves local links, all 17 GeoJSON regions, and checked ma
   }
   const expectedGeo = new Set(data.regions.map((region) => region.geojson_ref));
   assert.deepEqual(new Set([...paths].filter((entry) => entry.startsWith("geo/regions/"))), expectedGeo);
-  for (const required of ["index.html", "research/index.html", "src/research.js", "src/landscape.js", "styles/shell.css", "styles/research.css", "data/site.v3.json", "data/national-map.v1.json", "input-provenance.json"]) assert.ok(paths.has(required));
+  for (const required of ["index.html", "research/index.html", "src/research.js", "src/landscape.js", "styles/shell.css", "styles/research.css", "data/site.v3.json", "data/source-crosswalk.v1.json", "data/national-map.v1.json", "input-provenance.json"]) assert.ok(paths.has(required));
   assert.ok(!paths.has("release-manifest.json"), "self artifact must not affect release identity");
   assert.deepEqual(
     [...paths].sort(),
@@ -140,4 +141,9 @@ test("research deployment preserves one accessible failure surface and diagnosti
   assert.match(research, /catch \(error\)/);
   assert.match(research, /console\.error\("Research data loading or rendering failed:"/);
   assert.doesNotMatch(research, /review\?\./);
+});
+
+
+test("private workbench and approval inputs are absent from public artifacts", async () => {
+  for (const file of ['admin/index.html','admin/admin.js','artifacts/workbench/reviews.sqlite3','data/approved-reviews.v1.json','src/esports_data/admin.py']) await assert.rejects(access(new URL(file,root)));
 });

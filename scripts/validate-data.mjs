@@ -82,7 +82,7 @@ function applyMigration(base, changes, { idempotent = false } = {}) {
   return result;
 }
 
-const [first, second] = await Promise.all([mkdtemp(join(tmpdir(), 'esports-validate-')), mkdtemp(join(tmpdir(), 'esports-validate-'))]);
+const [first, second, baseOnly] = await Promise.all([mkdtemp(join(tmpdir(), 'esports-validate-')), mkdtemp(join(tmpdir(), 'esports-validate-')), mkdtemp(join(tmpdir(), 'esports-base-'))]);
 try {
   await run(process.execPath, ['scripts/extract-data.mjs', '--output', first], { cwd: ROOT });
   await run(process.execPath, ['scripts/extract-data.mjs', '--output', second], { cwd: ROOT });
@@ -90,14 +90,15 @@ try {
   equalGraph(firstGraph, await byteGraph(second), 'Independent extraction byte graph');
   equalGraph(firstGraph, await byteGraph(ROOT), 'Tracked generated output');
 
+  await run(process.execPath, ['scripts/extract-data.mjs', '--base-only', '--output', baseOnly], { cwd: ROOT });
   const [v2, v3, geoV2, additions, coverage, resourceMap, sourcesFile, crosswalkFile, migration, report, schemaText, copiedSchemaText] = await Promise.all([
     readJson(join(ROOT, 'baseline/v2/site.v2.json')),
-    readJson(join(ROOT, 'data/site.v3.json')),
+    readJson(join(baseOnly, 'data/site.v3.json')),
     readJson(join(ROOT, 'baseline/v2/region-geo.v2.json')),
     readJson(join(ROOT, 'data/additions.v1.json')),
-    readJson(join(ROOT, 'data/resource-coverage.v3.json')),
+    readJson(join(baseOnly, 'data/resource-coverage.v3.json')),
     readJson(join(ROOT, 'data/resource-map.v1.json')),
-    readJson(join(ROOT, 'data/sources.v3.json')),
+    readJson(join(baseOnly, 'data/sources.v3.json')),
     readJson(join(ROOT, 'data/source-crosswalk.v1.json')),
     readJson(join(ROOT, 'migrations/v2-to-v3.json')),
     readJson(join(ROOT, 'reports/source-normalization.json')),
@@ -108,6 +109,8 @@ try {
   const schema = JSON.parse(schemaText);
   const totalEntries = 230 + additions.entries.length;
   const validateSchema = new Ajv2020({ allErrors: true, strict: true, strictRequired: false }).compile(schema);
+  const published = await readJson(join(ROOT, 'data/site.v3.json'));
+  if (!validateSchema(published)) fail('Reviewed projection fails schema');
   if (!validateSchema(v3)) fail(`Published v3 fails JSON Schema: ${JSON.stringify(validateSchema.errors)}`);
   if (v3.schema_version !== 3 || v2.entries.length !== 230 || v3.entries.length !== totalEntries || v2.regions.length !== 17 || v3.regions.length !== 17) fail('Expected schema v3 to preserve the 230-entry baseline, publish all additions, and retain 17 regions.');
   for (const key of originalTopLevel) if (!(key in v3) || stableJson(v2[key]) !== stableJson(v3[key])) fail(`Original top-level collection changed: ${key}.`);
@@ -127,10 +130,9 @@ try {
   const coverageById = mapBy(coverage.entries, 'id', 'Coverage');
   const sourceById = mapBy(v3.sources, 'id', 'Embedded sources');
   const sourceFileById = mapBy(sourcesFile.sources, 'id', 'Published sources');
-  const crosswalkById = mapBy(v3.raw_source_crosswalk, 'entry_id', 'Embedded crosswalk');
-  const crosswalkFileById = mapBy(crosswalkFile.crosswalk, 'entry_id', 'Published crosswalk');
+  const crosswalkById = mapBy(crosswalkFile.crosswalk, 'entry_id', 'Published crosswalk');
   const migrationById = mapBy(migration.entries, 'entry_id', 'Migration');
-  if (sourcesFile.schema_version !== 1 || crosswalkFile.schema_version !== 1 || migration.schema_version !== 1 || migration.from_schema_version !== 2 || migration.to_schema_version !== 3 || v3.sources.length !== totalEntries || sourcesFile.sources.length !== totalEntries || v3.raw_source_crosswalk.length !== totalEntries || crosswalkFile.crosswalk.length !== totalEntries || migration.entries.length !== 230 || sourceById.size !== totalEntries || sourceFileById.size !== totalEntries || crosswalkById.size !== totalEntries || crosswalkFileById.size !== totalEntries || migrationById.size !== 230) fail('Source, crosswalk, or migration collection is incomplete.');
+  if (sourcesFile.schema_version !== 1 || crosswalkFile.schema_version !== 1 || migration.schema_version !== 1 || migration.from_schema_version !== 2 || migration.to_schema_version !== 3 || v3.sources.length !== totalEntries || sourcesFile.sources.length !== totalEntries || crosswalkFile.crosswalk.length !== totalEntries || migration.entries.length !== 230 || sourceById.size !== totalEntries || sourceFileById.size !== totalEntries || crosswalkById.size !== totalEntries || migrationById.size !== 230) fail('Source, crosswalk, or migration collection is incomplete.');
   for (const entry of v3.entries) {
     const original = v2ById.get(entry.id);
     const sourceEntry = original ?? additionById.get(entry.id);
@@ -140,9 +142,9 @@ try {
     if (!resourceTypes.includes(entry.resource_type) || entry.source_ids?.length !== 1 || entry.source_ids[0] !== `source-${entry.id}`) fail(`Invalid resource/source reference for ${entry.id}.`);
     const source = sourceById.get(entry.source_ids[0]);
     if (!source || stableJson(source) !== stableJson(sourceFileById.get(source.id)) || source.entry_id !== entry.id || source.raw !== (sourceEntry.source ?? '') || typeof source.raw !== 'string' || !source.raw.trim() || stableJson(source.urls) !== stableJson(urls(source.raw)) || source.verification_status !== 'needs_review' || source.checked_at !== null) fail(`Invalid normalized source for ${entry.id}.`);
-    const crosswalk = crosswalkById.get(entry.id);
     const expectedTokens = sourceTokens(source.raw).map((token, index) => ({ position: index, kind: token.kind, raw_token: token.value, disposition: 'mapped', source_id: source.id }));
-    if (expectedTokens.length === 0 || !crosswalk || stableJson(crosswalk) !== stableJson(crosswalkFileById.get(entry.id)) || crosswalk.raw_source !== source.raw || stableJson(crosswalk.source_ids) !== stableJson([source.id]) || stableJson(crosswalk.tokens) !== stableJson(expectedTokens)) fail(`Invalid source ownership/crosswalk for ${entry.id}.`);
+    const expectedRow = { entry_id: entry.id, raw_source: source.raw, source_ids: [source.id], tokens: expectedTokens };
+    if (expectedTokens.length === 0 || stableJson(crosswalkById.get(entry.id)) !== stableJson(expectedRow)) fail(`Invalid source ownership/crosswalk for ${entry.id}.`);
     if (entry.off_map !== !(entry.scope === 'regional' && entry.lat != null && entry.lng != null) || !['needs_review', 'current', 'ended'].includes(entry.operational_status) || entry.public_note !== publicNote(entry.operational_status)) fail(`Unsafe derived value for ${entry.id}.`);
     if (entry.operational_status === 'needs_review' && (entry.status_provenance !== null || entry.status_checked_at !== null)) fail(`Unverified status must retain null provenance for ${entry.id}.`);
     if (original) {
@@ -163,7 +165,7 @@ try {
       if (stableJson(once) !== stableJson(entry) || stableJson(twice) !== stableJson(once)) fail(`Migration application is not exact and idempotent for ${entry.id}.`);
     } else if (migrationById.has(entry.id)) fail(`Addition ${entry.id} must not be represented as a v2 migration.`);
   }
-  const tokenCount = v3.raw_source_crosswalk.reduce((count, row) => count + row.tokens.length, 0);
+  const tokenCount = crosswalkFile.crosswalk.reduce((count, row) => count + row.tokens.length, 0);
   if (report.schema_version !== 1 || report.raw_source_tokens !== tokenCount || report.mapped_source_tokens !== tokenCount || report.omitted_source_tokens !== 0 || stableJson(report.summary) !== stableJson({ entries: totalEntries, sources: totalEntries, crosswalk_rows: totalEntries, mapped_entries: totalEntries, omitted_entries: 0 })) fail('Source normalization token counts are incomplete.');
   const expectedRegions = v2.regions.map(region => region.id).sort();
   const regionFiles = (await readdir(join(ROOT, 'geo/regions'))).filter(name => name.endsWith('.geojson')).sort();
@@ -172,7 +174,7 @@ try {
     const geo = await readJson(join(ROOT, 'geo/regions', `${id}.geojson`));
     if (geo.type !== 'FeatureCollection' || stableJson(geo) !== stableJson(geoV2[id])) fail(`GeoJSON baseline mismatch for ${id}.`);
   }
-  console.log(`Data validation passed: deterministic ${totalEntries}-entry, 17-region graph with a preserved 230-entry baseline and additions layer.`);
+  console.log(`Data validation passed: deterministic ${published.entries.length}-entry, ${published.sources.length}-source, 17-region graph with a preserved 230-entry baseline, additions and approved reviews; ${crosswalkFile.crosswalk.length} source crosswalk rows in their own file.`);
 } finally {
-  await Promise.all([rm(first, { recursive: true, force: true }), rm(second, { recursive: true, force: true })]);
+  await Promise.all([rm(first, { recursive: true, force: true }), rm(second, { recursive: true, force: true }), rm(baseOnly, { recursive: true, force: true })]);
 }

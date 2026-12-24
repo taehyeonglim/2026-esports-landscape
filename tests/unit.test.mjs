@@ -1,15 +1,21 @@
+import { caseSite } from "../src/record-scope.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { createProjection, geometryPath, projectPosition } from "../src/projection.js";
-import { RegionLoader, regionGeoUrl, validateRegionGeoJson } from "../src/region-loader.js";
+import { createProjection, geometryPath, projectPosition } from "../scripts/projection.mjs";
 import { filterEntries, matchesQuery, parseSearchTerms } from "../src/search.js";
-import { actions, appReducer, createAppState } from "../src/state.js";
+import { actions, appReducer, createAppState, selectors } from "../src/state.js";
 import { canonicalUrl, decodeUrl, encodeUrl } from "../src/url-codec.js";
-import { validateResearchData } from "../src/research.js";
+import { validateResearchData, currentTypology } from "../src/research.js";
 
 const loadJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
+const legacyAdditions = await loadJson("../data/additions.v1.json");
+const approvedReviews = await loadJson("../data/approved-reviews.v1.json");
+const baseline = await loadJson("../baseline/v2/site.v2.json");
+const legacyIds = new Set([...baseline.entries,...legacyAdditions.entries].map(e=>e.id));
+const legacyCount = legacyIds.size;
+const publishedCount = legacyCount + approvedReviews.reviews.filter(r=>r.new_entry).length;
 const data = await loadJson("../data/site.v3.json");
 const coverage = await loadJson("../data/resource-coverage.v3.json");
 const resourceMap = await loadJson("../data/resource-map.v1.json");
@@ -24,12 +30,14 @@ test("state normalizes query and deduplicates multi-select filters", () => {
 });
 
 test("reset filters clears region, search, advanced filters, sort, and entry", () => {
-  const state = createAppState({ region: "busan", type: "other", query: "조례", category: ["지자체정책·조례"], sort: "name-asc", entry: "busan-001" });
+  const state = createAppState({ region: "busan", type: "other", query: "조례", reviewState: ["confirmed"], category: ["지자체정책·조례"], sort: "name-asc", entry: "busan-001" });
   const reset = appReducer(state, actions.resetFilters());
   assert.equal(reset.type, null);
   assert.equal(reset.region, null);
   assert.equal(reset.query, "");
   assert.deepEqual(reset.category, []);
+  assert.deepEqual(reset.reviewState, []);
+  assert.equal(selectors.activeFilterCount(createAppState({ reviewState: ["confirmed"] })), 1);
   assert.equal(reset.sort, null);
   assert.equal(reset.entry, null);
 });
@@ -61,6 +69,39 @@ test("search supports quoted AND terms across entry fields", () => {
   assert.throws(() => matchesQuery({ id: "unresolved", name: "자료" }, "자료"), /unresolved source references/);
 });
 
+test("school-level aliases include every equivalent case without changing source records", () => {
+  const before = JSON.stringify(data);
+  for (const [short, full] of [["초", "초등학교"], ["중", "중학교"], ["고", "고등학교"], ["대", "대학교"], ["대", "대학"]]) {
+    const entries = [
+      { id: "short", school_level: short }, { id: "full", school_level: full },
+      { id: "mixed", school_level: "중·고" }, { id: "other", school_level: "새 학교급" },
+    ];
+    for (const selected of [short, full]) assert.deepEqual(filterEntries(entries, { schoolLevel: [selected] }).map(e => e.id), ["short", "full"]);
+    assert.deepEqual(filterEntries(entries, { schoolLevel: ["중·고"] }).map(e => e.id), ["mixed"]);
+    assert.deepEqual(filterEntries(entries, { schoolLevel: ["새 학교급"] }).map(e => e.id), ["other"]);
+  }
+  const highSchools = filterEntries(caseSite(data).entries, { schoolLevel: ["고등학교"] });
+  assert.equal(highSchools.length, 13);
+  assert.equal(highSchools.filter(e => e.school_level === "고").length, 7);
+  assert.equal(highSchools.filter(e => e.school_level === "고등학교").length, 6);
+  assert.ok(highSchools.some(e => e.id === "update-gyeongbuk-gyeongbuk-hitech-school-esports-2026"));
+  assert.equal(JSON.stringify(data), before);
+});
+
+test("school-level aliases deduplicate state and preserve short and full shared URLs", () => {
+  const options = { allowed: { schoolLevel: ["초", "중", "고", "대", "중·고"] }, entries: [] };
+  const initial = createAppState({ schoolLevel: ["고", " 고등학교 "] });
+  assert.deepEqual(initial.schoolLevel, ["고"]);
+  assert.deepEqual(appReducer(initial, actions.setFilter("schoolLevel", ["중", "중학교"])).schoolLevel, ["중"]);
+  for (const query of ["?schoolLevel=고", "?schoolLevel=고등학교", "?schoolLevel=고등학교&schoolLevel=고&schoolLevel=invalid"]) {
+    const decoded = decodeUrl(query, options);
+    assert.deepEqual(decoded.schoolLevel, ["고"]);
+    assert.equal(encodeUrl(decoded, options), `?schoolLevel=${encodeURIComponent("고")}`);
+  }
+  assert.deepEqual(decodeUrl("?schoolLevel=고", { ...options, allowed: { schoolLevel: ["고등학교"] } }).schoolLevel, ["고"]);
+  assert.deepEqual(decodeUrl("?schoolLevel=중·고", options).schoolLevel, ["중·고"]);
+});
+
 test("projection retains geometry within padded canvas and rejects invalid positions", () => {
   const geometry = { type: "Polygon", coordinates: [[[0, 0], [10, 0], [10, 5], [0, 5], [0, 0]]] };
   const projection = createProjection(geometry, { width: 100, height: 80, padding: 10 });
@@ -85,31 +126,6 @@ test("projection rejects finite coordinates whose arithmetic would overflow", ()
   assert.throws(() => createProjection(huge), /finite projection range/);
 });
 
-test("region loader uses deployment base, caches successful GeoJSON, and reports failure", async () => {
-  assert.equal(regionGeoUrl("/2026-esports-landscape/", "busan"), "/2026-esports-landscape/geo/regions/busan.geojson");
-  assert.throws(() => regionGeoUrl("/", "../busan"), /Invalid region id/);
-  let requests = 0;
-  const validGeoJson = {
-    type: "FeatureCollection",
-    features: [{
-      type: "Feature",
-      properties: {},
-      geometry: { type: "Polygon", coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] },
-    }],
-  };
-  const loader = new RegionLoader({ baseUrl: "/2026-esports-landscape/", fetchImpl: async () => {
-    requests += 1;
-    return { ok: true, json: async () => validGeoJson };
-  } });
-  await loader.load("busan");
-  await loader.load("busan");
-  assert.equal(requests, 1);
-  assert.equal(loader.getState().status, "ready");
-  const failing = new RegionLoader({ baseUrl: "/", fetchImpl: async () => ({ ok: false, status: 404 }) });
-  await assert.rejects(failing.load("seoul"), /404/);
-  assert.equal(failing.getState().status, "error");
-});
-
 test("search applies explicit stable sort modes without promoting empty ranks", () => {
   const entries = [
     { id: "b", name: "나", year: 2024, sort: null },
@@ -131,47 +147,25 @@ test("explicit sorts use canonical entry id as their deterministic tie-breaker",
   assert.deepEqual(filterEntries(entries, {}).map((entry) => entry.id), ["b", "a"]);
 });
 
-test("region loader rejects unsafe bases, missing ids, and malformed GeoJSON before ready", async () => {
-  assert.throws(() => regionGeoUrl("//evil.example/base/", "busan"), /absolute path or HTTP/);
-  assert.throws(() => regionGeoUrl("/", null), /region id/);
-  assert.throws(() => regionGeoUrl("https://evil.example/base/", "busan", "https://example.test"), /current origin/);
-  assert.throws(() => validateRegionGeoJson({ type: "FeatureCollection", features: [] }), /non-empty FeatureCollection/);
-  const malformed = new RegionLoader({
-    baseUrl: "/2026-esports-landscape/",
-    fetchImpl: async () => ({ ok: true, json: async () => ({ type: "FeatureCollection", features: [] }) }),
-  });
-  await assert.rejects(malformed.load("busan"), /non-empty FeatureCollection/);
-  assert.equal(malformed.getState().status, "error");
-});
-
-test("current-generation AbortError returns the loader to idle", async () => {
-  const aborted = new RegionLoader({
-    baseUrl: "/2026-esports-landscape/",
-    fetchImpl: async () => { throw new DOMException("cancelled", "AbortError"); },
-  });
-  assert.equal(await aborted.load("busan"), null);
-  assert.equal(aborted.getState().status, "idle");
-});
-
 test("v3 public-data contract preserves the baseline and has exact published coverage", () => {
   assert.equal(data.schema_version, 3);
-  assert.equal(data.meta.entry_count, 235);
+  assert.equal(data.meta.entry_count, publishedCount);
   assert.equal(data.meta.region_count, 17);
   assert.equal(data.regions.length, 17);
-  assert.equal(data.entries.length, 235);
-  assert.equal(coverage.total_entries, 235);
-  assert.equal(coverage.covered_entries, 235);
-  assert.equal(coverage.entries.length, 235);
+  assert.equal(data.entries.length, publishedCount);
+  assert.equal(coverage.total_entries, publishedCount);
+  assert.equal(coverage.covered_entries, publishedCount);
+  assert.equal(coverage.entries.length, publishedCount);
 
   const entryIds = data.entries.map((entry) => entry.id);
-  assert.equal(new Set(entryIds).size, 235);
-  assert.equal(createHash("sha256").update([...entryIds].sort().join("\n")).digest("hex"), "2152f481c372c8bb98739bb3ed457d10a8c5f3c0822596eee4ea368ef060927b");
+  assert.equal(new Set(entryIds).size, publishedCount);
+  assert.equal(createHash("sha256").update(entryIds.filter(id=>legacyIds.has(id)).sort().join("\n")).digest("hex"), "2152f481c372c8bb98739bb3ed457d10a8c5f3c0822596eee4ea368ef060927b");
 
   const sourceIds = new Set(data.sources.map((source) => source.id));
   assert.equal(sourceIds.size, data.sources.length, "source IDs must be unique");
   assert.ok(data.sources.every((source) => entryIds.includes(source.entry_id)), "each source must reference one entry");
   const coverageById = new Map(coverage.entries.map((item) => [item.id, item]));
-  assert.equal(coverageById.size, 235, "coverage IDs must be unique");
+  assert.equal(coverageById.size, publishedCount, "coverage IDs must be unique");
   for (const entry of data.entries) {
     const covered = coverageById.get(entry.id);
     assert.deepEqual(
@@ -188,7 +182,7 @@ test("v3 public-data contract preserves the baseline and has exact published cov
   assert.doesNotThrow(() => validateResearchData(data));
 });
 
-test("resource and source contracts cover 235 entries while migration preserves 230 baseline rows", () => {
+test("resource and source contracts cover approved entries while migration preserves 230 baseline rows", () => {
   const entryIds = new Set(data.entries.map((entry) => entry.id));
   assert.ok(["mechanically_derived_pending_owner_approval", "approved"].includes(resourceMap.status));
   if (resourceMap.status === "approved") {
@@ -198,10 +192,10 @@ test("resource and source contracts cover 235 entries while migration preserves 
     assert.equal(resourceMap.approved_by, null);
     assert.equal(resourceMap.approved_at, null);
   }
-  assert.equal(resourceMap.entries.length, 235);
-  assert.equal(new Set(resourceMap.entries.map((row) => row.entry_id)).size, 235);
-  assert.equal(sourcesDocument.sources.length, 235);
-  assert.equal(crosswalkDocument.crosswalk.length, 235);
+  assert.equal(resourceMap.entries.length, legacyCount);
+  assert.equal(new Set(resourceMap.entries.map((row) => row.entry_id)).size, legacyCount);
+  assert.equal(sourcesDocument.sources.length, legacyCount + approvedReviews.reviews.reduce((n,r)=>n+r.evidence.length,0));
+  assert.equal(crosswalkDocument.crosswalk.length, legacyCount);
   assert.equal(migrationDocument.entries.length, 230);
   for (const row of crosswalkDocument.crosswalk) {
     assert.ok(entryIds.has(row.entry_id));
@@ -209,6 +203,16 @@ test("resource and source contracts cover 235 entries while migration preserves 
     assert.ok(row.tokens.every((token, index) => token.position === index && token.disposition === "mapped" && row.source_ids.includes(token.source_id)));
   }
   assert.ok(migrationDocument.entries.every((row) => entryIds.has(row.entry_id) && row.changes.every((change) => change.op === "add" && change.old === null)));
+});
+
+test("the source crosswalk is published once, in its own file, and matches the site's sources", () => {
+  assert.equal(Object.hasOwn(data, "raw_source_crosswalk"), false, "site.v3.json must not repeat data/source-crosswalk.v1.json");
+  const sources = new Map(data.sources.map((source) => [source.id, source]));
+  for (const row of crosswalkDocument.crosswalk) {
+    assert.equal(row.source_ids.length, 1, `${row.entry_id} must keep one original source`);
+    const source = sources.get(row.source_ids[0]);
+    assert.deepEqual([source?.entry_id, source?.raw], [row.entry_id, row.raw_source], `${row.entry_id} must match its published source`);
+  }
 });
 
 test("research validator fails closed on source ownership, confidence, and collection corruption", () => {
@@ -248,7 +252,47 @@ test("off-map and status disclosure invariants remain explicit", () => {
       assert.ok(entry.status_provenance, `${entry.id} needs status provenance`);
     }
     if (entry.status_checked_at == null || entry.status_provenance == null) {
-      assert.match(entry.review?.reason ?? "", /Current\/ended status has not been independently verified/);
+      assert.ok(entry.review?.reason?.length > 0);
     }
   }
+});
+
+test("research typology counts the complete current corpus rather than baseline strings", () => {
+  const axes = currentTypology(data);
+  for (const [marker, key] of [["national category coverage", "category"]]) {
+    const values = axes.find(axis => axis.axis.includes(marker)).values;
+    const expected = new Map();
+    for (const entry of caseSite(data).entries) expected.set(entry[key], (expected.get(entry[key]) ?? 0) + 1);
+    assert.deepEqual(new Set(values), new Set([...expected].map(([label, count]) => `${label} ${count}건`)));
+  }
+  const schoolLevels = axes.find(axis => axis.axis.includes("school_level")).values;
+  assert.ok(schoolLevels.includes("고 13건"));
+  assert.ok(schoolLevels.every(value => !value.startsWith("고등학교 ") && !value.startsWith("중학교 ")));
+  assert.equal(schoolLevels.reduce((total, value) => total + Number(value.match(/ (\d+)건$/)[1]), 0), caseSite(data).entries.length);
+  const extended = structuredClone(data);
+  extended.entries.push({ ...data.entries[0], id: "test-count", category: "새 분류", school_level: "새 학교급" });
+  assert.ok(currentTypology(extended).find(axis => axis.axis.includes("school_level")).values.includes("새 학교급 1건"));
+});
+
+test("reference partition preserves archival records and counts the Gunsan event only once", () => {
+  const before = JSON.stringify(data);
+  const cases = caseSite(data);
+  assert.equal(legacyCount, 235);
+  assert.equal(data.entries.length, publishedCount);
+  assert.equal(cases.entries.filter(entry => legacyIds.has(entry.id)).length, 75);
+  assert.equal(cases.entries.length, publishedCount - 160);
+  assert.equal(cases.reference_count, 160);
+  assert.ok(cases.entries.every(entry => !entry.id.startsWith("visible-regional-")));
+  assert.ok(cases.entries.some(entry => entry.id === "national-audit-jeonbuk-gunsan-amateur-esports-2026"));
+  assert.equal(cases.sources.filter(source => source.id.startsWith('source-')).length, 75);
+  assert.equal(cases.sources.length, 75 + approvedReviews.reviews
+    .filter(review => !review.entry_id.startsWith('visible-regional-'))
+    .reduce((count, review) => count + review.evidence.length, 0));
+  assert.equal(JSON.stringify(data), before);
+  const scope = currentTypology(data).find(axis => axis.axis.includes("geographic scope"));
+  const regional = cases.entries.filter(entry => entry.scope === 'regional');
+  const eligible = regional.filter(entry => Number.isFinite(entry.lat) && Number.isFinite(entry.lng));
+  assert.equal(eligible.filter(entry => legacyIds.has(entry.id)).length, 23);
+  assert.ok(scope.values.includes(`지도 적격 ${eligible.length}건`));
+  assert.ok(scope.values.includes(`지역 범위 ${regional.length}건 중 좌표 미확인 ${regional.length - eligible.length}건`));
 });

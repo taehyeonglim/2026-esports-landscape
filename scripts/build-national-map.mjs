@@ -5,12 +5,13 @@ import { basename, join } from "node:path";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 
-import { createProjection, geometryPath } from "../src/projection.js";
+import { createProjection, geometryBounds, geometryPath, projectPosition } from "./projection.mjs";
 
 const run = promisify(execFile);
 const root = fileURLToPath(new URL("..", import.meta.url));
 const regionsDirectory = join(root, "geo/regions");
 const outputPath = join(root, "data/national-map.v1.json");
+// Pinned in package.json: 0.7.86 is the newest release that reproduces the published outlines byte for byte.
 const mapshaper = join(root, "node_modules/.bin/mapshaper");
 const width = 720;
 const height = 900;
@@ -35,6 +36,17 @@ for (const file of regionFiles) {
   }
 }
 
+// The 4% simplification below drops Dokdo: each islet is under 500 metres wide. Its source outline is added
+// back after the projection is fixed, so no other coordinate moves.
+/** @type {import("../src/types.js").MultiPolygon} */
+const dokdo = {
+  type: "MultiPolygon",
+  coordinates: features.filter(({ properties }) => properties.region_id === "gyeongbuk")
+    .flatMap(({ geometry }) => geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates)
+    .filter(([outline]) => outline.every(([longitude]) => longitude > 131.5)),
+};
+if (dokdo.coordinates.length !== 2) throw new Error("Dokdo must keep both islets.");
+
 const temporary = await mkdtemp(join(tmpdir(), "esports-national-map-"));
 try {
   const combinedPath = join(temporary, "municipalities.geojson");
@@ -56,13 +68,19 @@ try {
   const regions = site.regions.map((region) => {
     const feature = byId.get(region.id);
     if (!feature) throw new Error(`Dissolved national map is missing ${region.id}.`);
-    return { id: region.id, name: region.name, short_name: region.short_name, path: geometryPath(feature, projection) };
+    const path = geometryPath(feature, projection) + (region.id === "gyeongbuk" ? geometryPath(dokdo, projection) : "");
+    return { id: region.id, name: region.name, short_name: region.short_name, path };
   });
+  const [west, south, east, north] = geometryBounds(dokdo);
+  const [x, y] = projectPosition([(west + east) / 2, (south + north) / 2], projection).map((value) => Number(value.toFixed(1)));
+  const { minX, maxY, scale, offsetX, offsetY } = projection;
   const payload = {
     schema_version: 1,
-    view_box: `0 0 ${width} ${height}`,
+    view_box: `0 0 ${Math.ceil(x + padding)} ${height}`,
+    projection: { minX, maxY, scale, offsetX, offsetY },
     source: "KOSTAT 2018 municipality GeoJSON, dissolved and simplified for interactive reference use",
     regions,
+    places: [{ name: "독도", region_id: "gyeongbuk", x, y }],
   };
   await writeFile(outputPath, `${JSON.stringify(payload)}\n`);
   const bytes = Buffer.byteLength(JSON.stringify(payload));

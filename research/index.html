@@ -1,11 +1,28 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="학교 e스포츠 지형도의 자료 계보, 방법, 한계와 공개자료 수집 범위를 설명합니다.">
   <title>연구 방법과 데이터 한계 | 학교 e스포츠 지형도 2026</title>
-  <meta name="theme-color" content="#0a1220">
+  <link rel="canonical" href="https://taehyeonglim.github.io/2026-esports-landscape/research/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="학교 e스포츠 지형도 2026">
+  <meta property="og:title" content="연구 방법과 데이터 한계 | 학교 e스포츠 지형도 2026">
+  <meta property="og:description" content="학교 e스포츠 지형도의 자료 계보, 방법, 한계와 공개자료 수집 범위를 설명합니다.">
+  <meta property="og:url" content="https://taehyeonglim.github.io/2026-esports-landscape/research/">
+  <meta property="og:image" content="https://taehyeonglim.github.io/2026-esports-landscape/assets/social-preview-2026.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1730">
+  <meta property="og:image:height" content="909">
+  <meta property="og:image:alt" content="학교 e스포츠 지형도 2026. 짙은 네이비 배경, 시안색으로 빛나는 입체 한국 지도와 라임색 연도.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="연구 방법과 데이터 한계 | 학교 e스포츠 지형도 2026">
+  <meta name="twitter:description" content="학교 e스포츠 지형도의 자료 계보, 방법, 한계와 공개자료 수집 범위를 설명합니다.">
+  <meta name="twitter:image" content="https://taehyeonglim.github.io/2026-esports-landscape/assets/social-preview-2026.png">
+  <meta name="twitter:image:alt" content="학교 e스포츠 지형도 2026. 짙은 네이비 배경, 시안색으로 빛나는 입체 한국 지도와 라임색 연도.">
+  <meta name="theme-color" content="#070b12">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
@@ -18,7 +35,7 @@
   <header class="site-shell-header">
     <nav class="site-nav" aria-label="주요 메뉴">
       <a class="wordmark" href="../index.html" aria-label="학교 e스포츠 지형도 홈">
-        <span class="wordmark-mark" aria-hidden="true"><img src="../assets/esports-landscape-mark.png" width="1024" height="1024" alt=""></span>
+        <span class="wordmark-mark" aria-hidden="true"><img src="../assets/icon-192.png" width="192" height="192" alt=""></span>
         <span>학교 e스포츠 지형도</span>
       </a>
       <div class="nav-links"><a href="../index.html#workspace">사례 탐색</a><a href="../index.html#snapshot">데이터 요약</a><a href="./" aria-current="page">연구 방법</a></div>
@@ -26,7 +43,7 @@
   </header>
   <section class="research-hero">
     <div class="header-inner">
-      <p class="eyebrow">Scholastic Esports Landscape</p>
+      <p class="eyebrow"><span class="season-tag">2026</span> SCHOLASTIC ESPORTS / RESEARCH</p>
       <h1>연구 방법과 데이터 한계</h1>
       <p class="lede">학교 e스포츠 지형도의 자료 계보와 해석 범위를 확인합니다.</p>
       <a class="back-link" href="../index.html#workspace">← 사례 탐색으로 돌아가기</a>
@@ -43,6 +60,7 @@
       <dl id="dataset-facts" class="fact-grid" aria-live="polite"></dl>
     </section>
     <section class="grid-section" aria-label="자료 구조와 범위">
+      <article class="panel"><h2>집계 범위</h2><p id="case-scope-summary">원본 보존 자료와 사례 집계를 분리합니다.</p><details><summary>사례 집계에서 제외한 참고 자료 보기</summary><ul id="reference-records" class="stack"></ul></details></article>
       <article class="panel"><h2>유형화 축</h2><ul id="typology-axes" class="stack"></ul></article>
       <article class="panel"><h2>카테고리별 공개자료</h2><p class="section-note">막대 길이는 해당 카테고리 건수를 최다 카테고리 건수로 나눈 상대 비율이며, 숫자가 실제 공개자료 건수입니다.</p><ul id="coverage-by-category" class="bar-list"></ul></article>
     </section>
@@ -60,7 +78,7 @@
       <article class="panel"><h2>데이터 공백과 다음 확인</h2><p class="section-note">확정하지 못한 주장과 재검증 경로를 명시합니다.</p><ul id="data-gaps" class="record-list"></ul></article>
     </section>
     <section class="panel" aria-labelledby="notes-title"><h2 id="notes-title">데이터셋 메모</h2><ul id="site-notes" class="notes-list"></ul></section>
-    <section class="panel provenance" aria-labelledby="provenance-title"><h2 id="provenance-title">데이터 계보와 원문 참조</h2><p>이 페이지는 배포 데이터의 구조와 한계를 읽기 쉽게 보여 줍니다. 원문 데이터와 공개 입력 기록은 아래에서 별도로 확인할 수 있습니다.</p><ul><li><a href="../data/site.v3.json">v3 canonical data</a></li><li><a href="../data/resource-coverage.v3.json">resource coverage</a></li><li><a href="../input-provenance.json">입력 provenance</a></li></ul></section>
+    <section class="panel provenance" aria-labelledby="provenance-title"><h2 id="provenance-title">데이터 계보와 원문 참조</h2><p>이 페이지는 배포 데이터의 구조와 한계를 읽기 쉽게 보여 줍니다. 원문 데이터와 공개 입력 기록은 아래에서 별도로 확인할 수 있습니다.</p><ul><li><a href="../data/site.v3.json">v3 canonical data</a></li><li><a href="../data/resource-coverage.v3.json">resource coverage</a></li><li><a href="../data/source-crosswalk.v1.json">기존 출처 대조 목록</a></li><li><a href="../input-provenance.json">입력 provenance</a></li></ul></section>
   </main>
   <footer class="site-footer">
     <div class="footer-identity"><strong>학교 e스포츠 지형도 2026</strong><p>공개자료에서 확인한 사례의 수집 범위와 해석 한계를 함께 공개합니다.</p></div>

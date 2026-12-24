@@ -1658,17 +1658,6 @@
       "url_sha256": "2b700fb282cf5834097112fca060934174651d1cd8a5b5c9aafc51613d97c55b"
     },
     {
-      "canonical_url": "https://docs.google.com/forms/d/1VGEsVflIfupsBMohw5n6Xni30V7D3kQql7x2GupAE68/edit?ouid=104983996290517523975&ths=true&usp=forms_home",
-      "discovered_at": "2026-11-09",
-      "discovered_via": "kespa-school-notices",
-      "event_sha256": null,
-      "id": "candidate-2b96c20d1acec1f0",
-      "possible_duplicate": false,
-      "status": "needs_review",
-      "title_sha256": "29855a4420d870173006b04f96ecd3c3837bd72d0e3da1262d39206bb77714e6",
-      "url_sha256": "2b96c20d1acec1f0481d8812b727780557b3bc75f9cc8da638b866beaec843f4"
-    },
-    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBYVEdKb1NKZVlDRTJ0Njl2Vjl1bTVWSWU0TkNkcDgxZU41MG53R196Ukg1N2s0UDY4UEgwQ0Q2NTkxNURVTzlQSFByQWRLVkxLb1VVbGhieTE?oc=5",
       "discovered_at": "2026-11-30",
       "discovered_via": "news-major-esports",
@@ -3188,6 +3177,20 @@
       "url_sha256": "51685ea91f7d6e0610ece8acd5b404ca92e420d0595487b0393a6acd48312fcf"
     },
     {
+      "canonical_url": "https://www.inu.ac.kr/bbs/inu/2611/430031/artclView.do",
+      "discovered_at": "2026-10-04",
+      "discovered_via": "manual-inu-public",
+      "entry_id": "national-completion-gwangju-gicon-esports",
+      "event_sha256": null,
+      "id": "candidate-51a72ef3e4eee6de",
+      "possible_duplicate": false,
+      "reason_code": "OFFICIAL_EVIDENCE",
+      "reviewed_at": "2026-10-04",
+      "status": "accepted",
+      "title_sha256": null,
+      "url_sha256": "51a72ef3e4eee6de1c04accadadba1a5a788bb8d8f750a927c87118be1dbc20a"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5PVmd1RmM1RUNJTTh3Q2diZFJMUFpuMUotQ09fVVM2U19ZMnRVVFhNYTR0Rk9CWjVMR3B5c0xNUjg2MmRULXJ0MWJOSFNuUjRvVWJxanQ4RDBKNUtYM0ZIYko1TTJ0SnU3clhqN0VNNFFNUQ?oc=5",
       "discovered_at": "2026-11-16",
       "discovered_via": "news-club-esports",
@@ -3299,13 +3302,13 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1090",
-      "discovered_at": "2026-11-09",
+      "discovered_at": "2026-10-04",
       "discovered_via": "kespa-school-notices",
       "event_sha256": null,
       "id": "candidate-53b32382ca7aa668",
       "possible_duplicate": false,
       "status": "needs_review",
-      "title_sha256": "fa4da3c6b92f0e7e2c6c74d7c9635e12b33827e69e2e5fe1f1bcfa7e38ca9649",
+      "title_sha256": null,
       "url_sha256": "53b32382ca7aa66809433a7022bade8dfd5a9b10c22a59187413b9a9232cc172"
     },
     {
@@ -4135,6 +4138,20 @@
       "status": "needs_review",
       "title_sha256": "53bed7b0947ea9595d844c1647134b59454798356fbc0302b54e29a1d801ff4d",
       "url_sha256": "68c4d6b2e6dae1750628c3b13622ef65d863fbde77eea99f7340bd1167abd62b"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1123",
+      "discovered_at": "2026-10-04",
+      "discovered_via": "kespa-school-notices",
+      "entry_id": "update-gyeongbuk-gyeongbuk-hitech-school-esports-2026",
+      "event_sha256": null,
+      "id": "candidate-68ea650ceb7db32d",
+      "possible_duplicate": false,
+      "reason_code": "OFFICIAL_EVIDENCE",
+      "reviewed_at": "2026-10-04",
+      "status": "accepted",
+      "title_sha256": null,
+      "url_sha256": "68ea650ceb7db32df5ec21468a8ff3d4497417d11d5df64a045b05fecafff6d8"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBYR3NRNkZNanNHUGkyOU5KRFNQdjRJZk5XdXNkWTNBZjRBSmVJNHB0bld1eENSbktOcWIwWWg5SjVqYXdFTm91QjRaOUpHSmtuR1Yzaw?oc=5",
@@ -5234,13 +5251,16 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1082",
-      "discovered_at": "2026-11-09",
+      "discovered_at": "2026-10-04",
       "discovered_via": "kespa-school-notices",
+      "entry_id": "busan-012",
       "event_sha256": null,
       "id": "candidate-8573e21a89605a6a",
       "possible_duplicate": false,
-      "status": "needs_review",
-      "title_sha256": "9cb3b188b338bdecc74829324a0f6faabc0d8ad74a993b87680afd5995c38145",
+      "reason_code": "OFFICIAL_EVIDENCE",
+      "reviewed_at": "2026-10-04",
+      "status": "accepted",
+      "title_sha256": null,
       "url_sha256": "8573e21a89605a6a45209b357faab3b9fa5c9e7357e0247b68ae2645610a0c1c"
     },
     {
@@ -5395,6 +5415,17 @@
       "status": "needs_review",
       "title_sha256": "9fcfd025357558fd62870595fae7f05d7b421e6d00569bb0d61aec3d505e5d04",
       "url_sha256": "89db67d54677ef274f77c9311e592351f1a8406b094327131f81aea017d96f99"
+    },
+    {
+      "canonical_url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=107145&lev=0&m=020402&opType=N&page=1&s=moe&searchType=null&statusYN=W",
+      "discovered_at": "2026-10-04",
+      "discovered_via": "moe",
+      "event_sha256": null,
+      "id": "candidate-89e51e26be40c1e6",
+      "possible_duplicate": false,
+      "status": "needs_review",
+      "title_sha256": null,
+      "url_sha256": "89e51e26be40c1e6aa2d33861461aec52d37fa36c9fe9e369ee5b80afb7ea3aa"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1PWTh4VTJ4c0JWbXRKZnQ0VFhoVDNVMHM0Rkp4UjFzakJSNVJvZTFhQmNrUVRtY1BHN2VfMXRReGI2VEFjNWtXMzRWUDRTN0lhNWozbjBZY1FuUVpiS3ZUZDk5ZG90RkF4ZVlfZEZidkE?oc=5",
@@ -5900,6 +5931,20 @@
       "url_sha256": "97889d4e0e9685ed33d1131dd76906e240991cdb73f674c0f65640e09c17cc07"
     },
     {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1088",
+      "discovered_at": "2026-10-04",
+      "discovered_via": "kespa-school-notices",
+      "entry_id": "update-gyeonggi-hwaseong-donghwa-school-esports-2026",
+      "event_sha256": null,
+      "id": "candidate-978d8787900fdcbf",
+      "possible_duplicate": false,
+      "reason_code": "OFFICIAL_EVIDENCE",
+      "reviewed_at": "2026-10-04",
+      "status": "accepted",
+      "title_sha256": null,
+      "url_sha256": "978d8787900fdcbf57d382ea624f53ba910f23cca7469be07494c527303366d7"
+    },
+    {
       "canonical_url": "https://www.instagram.com/p/Dd00BvaitC3/",
       "discovered_at": "2026-11-09",
       "discovered_via": "kespa-school-notices",
@@ -5934,13 +5979,13 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1083",
-      "discovered_at": "2026-11-09",
+      "discovered_at": "2026-10-04",
       "discovered_via": "kespa-school-notices",
       "event_sha256": null,
       "id": "candidate-9896298e3a0faddb",
       "possible_duplicate": false,
       "status": "needs_review",
-      "title_sha256": "095014a1eb0c6c0de9c1e0346a1de03949913adf6fe4ce35606c37e15eb08f8e",
+      "title_sha256": null,
       "url_sha256": "9896298e3a0faddb625e02ff678395e9decac5b1ca65e69ed9089b468f5a41d0"
     },
     {
@@ -6018,6 +6063,20 @@
       "status": "needs_review",
       "title_sha256": "8f0b0fd6768b4ff1effb3f8433c5bf6fde018fab0af16a0c6b1aa30cf4b11f5a",
       "url_sha256": "9b7ac2b5d21ce4ce2b1f82ca8aa99e38731021f205c25d41b97add14ce441f60"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1089",
+      "discovered_at": "2026-10-04",
+      "discovered_via": "kespa-school-notices",
+      "entry_id": "update-seoul-semyung-computer-school-esports-2026",
+      "event_sha256": null,
+      "id": "candidate-9be1309eee492e19",
+      "possible_duplicate": false,
+      "reason_code": "OFFICIAL_EVIDENCE",
+      "reviewed_at": "2026-10-04",
+      "status": "accepted",
+      "title_sha256": null,
+      "url_sha256": "9be1309eee492e19c16c92e35e697308c55f5ac4d96e084abce6da23d66c0212"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBKQ056OTViT1JtSndPZFBUcEJaSVBuUURBMzl2S1czbHk0czZWRVpkb19OYWJYbVlkMnUwREttMWVVSjloeDFlaFZWYktBeXNRLXQwbGRGR2sxRk9yUms5RU4tS00?oc=5",
@@ -7189,6 +7248,20 @@
       "url_sha256": "be575d9d66db57bb178d9eb455ecb9bfc690434079015798e1e853cb6bb31fa9"
     },
     {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1091",
+      "discovered_at": "2026-10-04",
+      "discovered_via": "kespa-school-notices",
+      "entry_id": "update-gyeonggi-munsansueok-school-esports-2026",
+      "event_sha256": null,
+      "id": "candidate-be7a54be9e71af58",
+      "possible_duplicate": false,
+      "reason_code": "OFFICIAL_EVIDENCE",
+      "reviewed_at": "2026-10-04",
+      "status": "accepted",
+      "title_sha256": null,
+      "url_sha256": "be7a54be9e71af5833234a6b827ddf5959d97d3af6ea55815881f387346ec686"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9qLXZEM2h5WUNsTkl1Y3JfV2w0anZMTG9UTGh2RzhSVVIyR3hVMnZRRjRlMmtUc25KdUozWHkzY0I0aTQza21hbUpQZzNFVGpLa1cyTnBPYWhreDRlb2Fqamw0M3RPUVBNR1ZpUmlCWDQ?oc=5",
       "discovered_at": "2026-07-19",
       "discovered_via": "news-school-esports",
@@ -7606,13 +7679,13 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1085",
-      "discovered_at": "2026-11-09",
+      "discovered_at": "2026-10-04",
       "discovered_via": "kespa-school-notices",
       "event_sha256": null,
       "id": "candidate-c9f74512973567e8",
       "possible_duplicate": false,
       "status": "needs_review",
-      "title_sha256": "9953fc8e2848fb3850c7c01e2093d9432263a882a213c66b2a1aac3ece95eae1",
+      "title_sha256": null,
       "url_sha256": "c9f74512973567e87a78a43ecad37652c2f89e85b73825509bdef9388eb85598"
     },
     {
@@ -7823,6 +7896,20 @@
       "url_sha256": "cf64756e13e4e04c0f07b497e2977a54af11ff4f98d05c03717eb7649501070f"
     },
     {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1094",
+      "discovered_at": "2026-10-04",
+      "discovered_via": "kespa-school-notices",
+      "entry_id": "update-jeju-namnyeong-school-esports-2026",
+      "event_sha256": null,
+      "id": "candidate-cf7df9156009977a",
+      "possible_duplicate": false,
+      "reason_code": "OFFICIAL_EVIDENCE",
+      "reviewed_at": "2026-10-04",
+      "status": "accepted",
+      "title_sha256": null,
+      "url_sha256": "cf7df9156009977ae166f4eaf50d027f6fc5141151acd8b39ca50c27825b399b"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBVRlZoejJGdE44ZVRVVEN6Vk5hdHBPMjJnX1plcldGcE9fRFJNZDZJNVRoQUpIdGdUbldqeDZhS21ua0J3MHZmSHRfbGlsUWVqWlpTOUU0eTdBdUhOaUlSUklqOW9yVTRBOTByV0lMeHpBZ3lYVmhxSThxQlA?oc=5",
       "discovered_at": "2026-12-14",
       "discovered_via": "news-school-esports",
@@ -7922,13 +8009,13 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1122",
-      "discovered_at": "2026-11-09",
+      "discovered_at": "2026-10-04",
       "discovered_via": "kespa-school-notices",
       "event_sha256": null,
       "id": "candidate-d2a3db4922bf7d12",
       "possible_duplicate": false,
       "status": "needs_review",
-      "title_sha256": "c133e48af5d0e24c50887255b791f5b4e3d9fccd82a0d8145a8ff49d8734cca3",
+      "title_sha256": null,
       "url_sha256": "d2a3db4922bf7d12148c79f489356b227d4aa88aca385655863d6309f40db158"
     },
     {
@@ -8140,6 +8227,20 @@
       "url_sha256": "d7adc4d51f81bcd3924181f42035591ac34db5943ce3781e21addcad0b9f9d15"
     },
     {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1093",
+      "discovered_at": "2026-10-04",
+      "discovered_via": "kespa-school-notices",
+      "entry_id": "update-jeju-jejuseo-school-esports-2026",
+      "event_sha256": null,
+      "id": "candidate-d80de68d65f6e412",
+      "possible_duplicate": false,
+      "reason_code": "OFFICIAL_EVIDENCE",
+      "reviewed_at": "2026-10-04",
+      "status": "accepted",
+      "title_sha256": null,
+      "url_sha256": "d80de68d65f6e412501584b38a098807dfa230145c20243bd0d574d8f103b7eb"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB3b3YzUXVDU21abkl2LU5peUE2bVNfbUlpQ2l3QmtRRDk3Z25VSUVXRVN6TW9hdDdUcTE2ZTRsX1Q3QWFiNzF5bEV0VTl5NGJVNXotRnFwQzl1cUg1LV8yS1Y4NmVTSm03?oc=5",
       "discovered_at": "2026-08-24",
       "discovered_via": "news-education-esports",
@@ -8214,6 +8315,20 @@
       "status": "needs_review",
       "title_sha256": "5501382f3001ab95288aec5e8a8bfe55f85a271dfebe3db8c540ea524f5d06ca",
       "url_sha256": "dafcc339e270c6cd86767c18ff42510c9aa2f5f7a149669cc5477638378f5caf"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1087",
+      "discovered_at": "2026-10-04",
+      "discovered_via": "kespa-school-notices",
+      "entry_id": "update-daejeon-kyeryong-digitech-school-esports-2026",
+      "event_sha256": null,
+      "id": "candidate-db19645c394f99fe",
+      "possible_duplicate": false,
+      "reason_code": "OFFICIAL_EVIDENCE",
+      "reviewed_at": "2026-10-04",
+      "status": "accepted",
+      "title_sha256": null,
+      "url_sha256": "db19645c394f99fe3e809903ffeb69f5d47c85b0aa8922cbac20d903b2945c79"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE15dHk1Y3FlLXIxOEs2YjBYQ01oUzg0NmFTMUJpWGlUaGo1N05uSzBZTzlENHdsY2o5T1BzYkxHUVdhN3lPTUVUckstaGpub2tPdHVERTZoQmFsMTE2eDFjMFdsRTdnN0xyTzdMc0RB?oc=5",
@@ -8853,6 +8968,20 @@
       "url_sha256": "eac6f9465e1ccbed79aa9f26f8a8f4002047e5f9808745a122247fe22cb7c7b6"
     },
     {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1116",
+      "discovered_at": "2026-10-04",
+      "discovered_via": "kespa-school-notices",
+      "entry_id": "busan-012",
+      "event_sha256": null,
+      "id": "candidate-eb1f69a4230eca1a",
+      "possible_duplicate": false,
+      "reason_code": "OFFICIAL_EVIDENCE",
+      "reviewed_at": "2026-10-04",
+      "status": "accepted",
+      "title_sha256": null,
+      "url_sha256": "eb1f69a4230eca1ac33fe54c115b15ae0bb3a32f1d5bae0d2ff436f931421e22"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9xQTR2NlpCLTlJQkFKXzUwTk9EU3hCSXBRdDFzNFBBMXVsR3lTYmxzeVdWNHhiS18tcm9YS1BYRmg0clJQMmtNZE9TajdyREdzbFlRTw?oc=5",
       "discovered_at": "2026-10-05",
       "discovered_via": "news-school-esports",
@@ -9221,6 +9350,20 @@
       "status": "needs_review",
       "title_sha256": "04565ad4e49a0ba11cc008274805358ed6afaa5894c7abbec34d500369147602",
       "url_sha256": "f377697ab5bfe5bbeb80400b329b70a99efa4c7a329ebdd3563e140ae8b6e1fc"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1092",
+      "discovered_at": "2026-10-04",
+      "discovered_via": "kespa-school-notices",
+      "entry_id": "update-jeju-hamdeok-school-esports-2026",
+      "event_sha256": null,
+      "id": "candidate-f3cf81520a405f99",
+      "possible_duplicate": false,
+      "reason_code": "OFFICIAL_EVIDENCE",
+      "reviewed_at": "2026-10-04",
+      "status": "accepted",
+      "title_sha256": null,
+      "url_sha256": "f3cf81520a405f991a30b0aaf007e0238db18345b6979aa91ee3c412c19e0ae5"
     },
     {
       "canonical_url": "https://forms.gle/KHbrVGNcmq8Zr8et5",

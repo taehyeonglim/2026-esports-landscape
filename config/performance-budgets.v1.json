@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "measurement": "First-view bytes of each built page, then the scripts and images that its code loads later. Text files count gzipped; fonts and images count as stored. The release review counts characters: what automation/astra-release.py sends, the reviewer's instructions and room for the test log. The reviewer refuses input above 1048576 characters.",
+  "pages": {
+    "index.html": {
+      "data": ["data/site.v3.json", "data/national-map.v1.json"],
+      "later_images": ["assets/national-relief-height.v1.png", "assets/national-relief-shade.v1.png"],
+      "max_bytes": {
+        "document": 4500, "scripts": 34000, "styles": 9900, "fonts": 600000, "images": 28000, "data": 114000,
+        "later_scripts": 15000, "later_images": 250000
+      }
+    },
+    "research/index.html": {
+      "data": ["data/site.v3.json"],
+      "later_images": [],
+      "max_bytes": {
+        "document": 3000, "scripts": 7600, "styles": 4600, "fonts": 600000, "images": 28000, "data": 80000,
+        "later_scripts": 0, "later_images": 0
+      }
+    }
+  },
+  "release_review": {
+    "max_characters": 1048576,
+    "log_characters": 20000,
+    "instructions": "automation/astra-review-prompt.md",
+    "files": [
+      "index.html", "research/index.html", "data/site.v3.json",
+      ".github/workflows/pages.yml", "docs/astra-release.md", "tests/browser.e2e.mjs", "tests/e2e-contract.test.mjs",
+      "scripts/validate-data.mjs", "scripts/review-overlay.mjs", "scripts/verify-release.mjs"
+    ],
+    "patterns": ["src/*.js", "styles/*.css", "scripts/astra-*.mjs", "automation/*.py"]
+  }
+}

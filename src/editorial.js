@@ -1,23 +1,28 @@
+/** @import { Entry, Labels, Site } from "./types.js" */
+
 const FEATURED_IDS = Object.freeze([
   "busan-001",
   "elementary-jeju-2025-jejunam-esports-room",
   "national-completion-jeonbuk-esports-ordinance",
 ]);
 
+/** @type {Labels} */
 const FEATURED_NOTES = Object.freeze({
   "busan-001": "교육청 주관 학생 대회 및 거점 공간 운영 사례",
   "elementary-jeju-2025-jejunam-esports-room": "학교 내 e스포츠실을 수업과 학생 활동에 활용한 사례",
   "national-completion-jeonbuk-esports-ordinance": "지역 e스포츠 지원 근거를 규정한 조례",
 });
 
+/** @param {Entry[]} entries @param {"resource_type"} key */
 function countBy(entries, key) {
   return entries.reduce((counts, entry) => {
     const value = entry[key];
     counts.set(value, (counts.get(value) ?? 0) + 1);
     return counts;
-  }, new Map());
+  }, /** @type {Map<string, number>} */ (new Map()));
 }
 
+/** @param {Site} site */
 export function editorialModel(site) {
   if (!Array.isArray(site?.entries) || !Array.isArray(site?.regions)) throw new TypeError("Editorial data requires entries and regions.");
   const typeCounts = countBy(site.entries, "resource_type");
@@ -65,6 +70,7 @@ export function editorialModel(site) {
   return { insights, featured };
 }
 
+/** @param {HTMLElement} parent @param {string} tag @param {string} className @param {string} text */
 function appendText(parent, tag, className, text) {
   const element = document.createElement(tag);
   element.className = className;
@@ -73,6 +79,10 @@ function appendText(parent, tag, className, text) {
   return element;
 }
 
+/**
+ * @param {HTMLElement} insightsContainer @param {HTMLElement} featuredContainer
+ * @param {ReturnType<typeof editorialModel>} model
+ */
 export function renderEditorial(insightsContainer, featuredContainer, model) {
   insightsContainer.replaceChildren(...model.insights.map((insight, index) => {
     const article = document.createElement("article");
@@ -93,7 +103,6 @@ export function renderEditorial(insightsContainer, featuredContainer, model) {
     button.type = "button";
     button.className = "featured-card";
     button.dataset.featureEntry = entry.id;
-    button.setAttribute("aria-label", `${entry.name} 상세 사례 보기`);
     const top = document.createElement("span");
     top.className = "featured-topline";
     appendText(top, "span", "featured-number", `0${index + 1}`);
