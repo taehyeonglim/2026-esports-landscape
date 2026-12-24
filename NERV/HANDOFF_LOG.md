@@ -2,6 +2,26 @@
 
 Newest entries go first. Keep entries concise and link to durable artifacts.
 
+## 2026-12-24 — Codex — Signed December release verified live
+
+**Outcome**
+
+- Pushed `5d503b1` and squash-merged [PR #16](https://github.com/taehyeonglim/2026-esports-landscape/pull/16) into `main` as `071c73a`. The merged tree matches the reviewed branch. Synchronized local main, removed the merged branch and verified the five unrelated files by hash.
+
+**Verification**
+
+- [Push CI](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51506506790) and the signed rebuild each passed with one sea-fade retry in WebKit and 28 Linux Firefox WebGL2 skips. All 383 local scenarios and ten focused WebKit repeats passed.
+- Seven of seven Astra checks passed with no blockers. The [signed run](https://github.com/taehyeonglim/2026-esports-landscape/actions/runs/51508133489) passed the independent build, gate and deployment. The coordinator confirmed release `b56cdb91c02c` at 13:30 KST.
+- Verified all 66 live files, 108 cases, 115 case sources, 160 references and both viewport sizes for every changed detail and new source link. The December workbench backup remains private.
+
+**Remaining work**
+
+- Resolve the two outstanding October holds and review the separate discovery queue. All operating statuses still require verification.
+
+**References**
+
+- [Status](PROJECT_STATUS.md), [December decisions](../reports/2026-12-24-refresh.v1.json), [public site](https://taehyeonglim.github.io/2026-esports-landscape/)
+
 ## 2026-12-24 — Codex — December event and evidence review for PR #16
 
 **Outcome**
