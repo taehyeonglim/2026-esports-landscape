@@ -28,6 +28,7 @@ class WeeklyDiscoveryTests(unittest.TestCase):
         self.assertNotEqual(first, second)
         self.assertIsNone(canonicalize_url("http://example.com/post/42"))
         self.assertIsNone(canonicalize_url("https://user@example.com/post/42"))
+        self.assertIsNone(canonicalize_url("https://docs.google.com/forms/d/demo/edit?ouid=account"))
 
     def test_homepage_and_feed_keep_only_relevant_public_links(self):
         surface = Surface("fixture", "homepage", "https://example.com/")

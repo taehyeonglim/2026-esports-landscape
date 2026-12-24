@@ -2,6 +2,28 @@
 
 Newest entries go first. Keep entries concise and link to durable artifacts.
 
+## 2026-12-24 — Codex — December event and evidence review for PR #16
+
+**Outcome**
+
+- The owner approved 25 additions and two evidence updates. The workbench export brings the public count to 108, preserving all 160 separate references and the operating-status review flag for all 268 records.
+- Reconciled the discovery branch at `56c896f` with main at `34e3b48`. Preserved prior decisions, omitted an account-linked edit URL and screened future discovery for its query key. The 29 new sources include only two specific co-organizer announcements. Restricted news and attachment URLs were excluded.
+
+**Verification**
+
+- Linked all 27 reviews to their entries, evidence and candidate decisions. All 246 prior sources and 241 of the 243 prior entries are unchanged. Desktop and mobile checks covered 27 details and all 29 evidence links.
+- The initial local run passed 382 of 383 browser scenarios. A host-time deadline expired during the pending-search test on relief Chromium. Installing a fixed browser clock before navigation kept the 300 ms assertion intact and passed 12 of 12 targeted runs.
+- The next run passed all 383 public browser scenarios. Rendering 637 pending records then exceeded the screenshot height in the private workbench. A labelled, keyboard-focusable scroll area now contains the queue. The administrator test still captures the full page and checks the full count and access to the final hold control on mobile.
+- The final local `npm run verify:release` passed with 74 unit, 136 Python, six built-site, 383 browser and one administrator test, type and size checks and a reproducible 66-asset build.
+
+**Remaining work**
+
+- Confirm the municipality for 문성중 and reconcile the event date for 동일중. Three other October holds were resolved. The remaining discovery queue is separate from the public site.
+
+**References**
+
+- [PR #16](https://github.com/taehyeonglim/2026-esports-landscape/pull/16), [batch report](../reports/2026-12-24-refresh.v1.json), [status](PROJECT_STATUS.md)
+
 ## 2026-12-24 — Claude Code — The default map is tested at a fixed speed
 
 **Outcome**

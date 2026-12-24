@@ -25,6 +25,18 @@ class SiteEvidenceAuthorityTests(unittest.TestCase):
             with self.subTest(url=url, publisher=publisher), self.assertRaises(ValueError):
                 require_authority({'evidence': [{'publisher_id': publisher, 'url': url}]})
 
+    def test_festival_cohost_only_covers_the_two_reviewed_releases(self):
+        prefix = 'https://ch.netmarble.com/Newsroom/PressRelease/Detail?bbs_code=1014&post_seq='
+
+        def check(url):
+            require_authority({'evidence': [{'publisher_id': 'netmarble-foundation', 'url': url}]})
+
+        for post in ('6992', '6997'):
+            check(prefix + post)
+        for url in (prefix + '6993', prefix + '6997&extra=1', prefix.replace('ch.', 'm.') + '6997'):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                check(url)
+
     def test_existing_education_authority_is_retained(self):
         require_authority({'evidence': [{'publisher_id': 'busan', 'url': 'https://home.pen.go.kr/bssc/'}]})
 

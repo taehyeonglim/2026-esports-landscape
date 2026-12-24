@@ -42,7 +42,7 @@ TRACKING_PARAMETERS = frozenset({
 })
 URL_PATTERN = re.compile(r"https?://[^\s;,)\]]+")
 SENSITIVE_QUERY_KEYS = frozenset({
-    "address", "addr", "email", "handle", "name", "phone", "student", "tel",
+    "address", "addr", "email", "handle", "name", "ouid", "phone", "student", "tel",
 })
 
 

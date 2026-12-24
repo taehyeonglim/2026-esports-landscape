@@ -464,11 +464,13 @@ test("map filters use every condition except region and preserve the scale and s
   await openFilterPanel(page);
   await page.locator('[data-category-chip="교육청대회·사업"]').click();
   await page.locator("#filter-panel-result").click();
-  await expect(page.locator("#result-count")).toHaveText("27건");
-  await expect(page.locator('[data-region-label="busan"]')).toHaveText("부산 27");
+  const busanTotal = cases.entries.filter(e => e.region_id === "busan").length;
+  await expect(page.locator("#result-count")).toHaveText(`${busanTotal}건`);
+  await expect(page.locator('[data-region-label="busan"]')).toHaveText(`부산 ${busanTotal}`);
 });
 
-test("school-level aliases share one filter, all 13 high-school cases, URLs and research totals", async ({ page }) => {
+test("school-level aliases share one filter, all high-school cases, URLs and research totals", async ({ page }) => {
+  const highCount = cases.entries.filter(e => ["고", "고등학교"].includes(e.school_level)).length;
   await page.goto("/index.html");
   await openFilterPanel(page);
   await openAdvancedFilters(page);
@@ -476,21 +478,21 @@ test("school-level aliases share one filter, all 13 high-school cases, URLs and 
   await expect(options.filter({ hasText: /^고$/ })).toHaveCount(1);
   await expect(options.filter({ hasText: /^고등학교$/ })).toHaveCount(0);
   await page.locator("#school-level-filter").selectOption("고");
-  await expect(page.locator("#filter-panel-result")).toContainText("13");
+  await expect(page.locator("#filter-panel-result")).toContainText(String(highCount));
   await page.locator("#filter-panel-result").click();
-  await expect(page.locator("#result-count")).toHaveText("13건");
-  await page.locator("#load-more").click();
-  await expect(page.locator("#result-list .entry-card")).toHaveCount(13);
+  await expect(page.locator("#result-count")).toHaveText(`${highCount}건`);
+  for (let shown = 12; shown < highCount; shown += 12) await page.locator("#load-more").click();
+  await expect(page.locator("#result-list .entry-card")).toHaveCount(highCount);
   await expect(page.locator('[data-entry-id="update-gyeongbuk-gyeongbuk-hitech-school-esports-2026"]')).toBeAttached();
   await page.goto(`/index.html?schoolLevel=${encodeURIComponent("고등학교")}`);
-  await expect(page.locator("#result-count")).toHaveText("13건");
+  await expect(page.locator("#result-count")).toHaveText(`${highCount}건`);
   await expect(page).toHaveURL(new RegExp(`schoolLevel=${encodeURIComponent("고")}$`));
   await openFilterPanel(page);
   await openAdvancedFilters(page);
   await expect(page.locator("#school-level-filter")).toHaveValue("고");
   await page.goto("/research/");
-  await expect(page.locator("#typology-axes")).toContainText("고 13건");
-  await expect(page.locator("#typology-axes")).not.toContainText("고등학교 6건");
+  await expect(page.locator("#typology-axes")).toContainText(`고 ${highCount}건`);
+  await expect(page.locator("#typology-axes")).not.toContainText("고등학교 ");
 });
 
 test("compact map to list to detail takes two activations before the original source link", async ({ page }) => {
@@ -622,10 +624,11 @@ test("text typed while the public data is still loading becomes the search", asy
 });
 
 test("clearing a query cancels a pending search rather than reviving it", async ({ page }) => {
+  // Use one browser clock. The pause target must stay ahead even on a busy renderer.
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
   await page.goto("/index.html?q=부산");
   await expect(page.locator('[data-clear-filter="query"]')).toBeVisible();
-  await page.clock.install();
-  await page.clock.pauseAt(new Date(Date.now() + 1000));
+  await page.clock.pauseAt(new Date("2026-01-01T00:05:00Z"));
   await page.locator("#entry-search").fill("서울");
   await page.locator('[data-clear-filter="query"]').click();
   await page.clock.runFor(300);

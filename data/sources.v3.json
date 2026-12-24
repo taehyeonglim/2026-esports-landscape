@@ -2772,6 +2772,383 @@
       "checked_at": "2026-10-04",
       "evidence_sha256": "20d16ee3d6c859bd18627cb4533c3a5460d5d4f87a3404e59f5a0187917993dd",
       "publisher_id": "inu"
+    },
+    {
+      "id": "review-20261224-jeonnam-kespa-1076-e0",
+      "entry_id": "update-jeonnam-kespa-1076-2026",
+      "raw": "한국e스포츠협회가 2026-07-22에 공개한 2026 장성중학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-05-27이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1076"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "91d6aa6fe5992c6eaef50a0541a6ae922c5b3ca9549b299167d21e973fedbb40",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-gyeonggi-kespa-1078-e0",
+      "entry_id": "update-gyeonggi-kespa-1078-2026",
+      "raw": "한국e스포츠협회가 2026-07-30에 공개한 2026 경기국제통상고등학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-05-29이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1078"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "6aa82ea8a1eb574b15172fff1d20d5590babd9285635baa39380d83c4b5251e1",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-gyeongnam-kespa-1083-e0",
+      "entry_id": "update-gyeongnam-kespa-1083-2026",
+      "raw": "한국e스포츠협회가 2026-08-10에 공개한 2026 신어중학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-06-05이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1083"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "3f98c8c8dfa666772fa88f6f6153201c2ee24174973926b634a485cf123463bb",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-jeonbuk-kespa-1085-e0",
+      "entry_id": "update-jeonbuk-kespa-1085-2026",
+      "raw": "한국e스포츠협회가 2026-08-13에 공개한 2026 영선중학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-06-11이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1085"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "9b3fc037f4d5bf1417f9b65df993e428e8bfda223e51c3a7980abae7b5af5d19",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-chungnam-cheonan-esports-e0",
+      "entry_id": "update-chungnam-cheonan-esports-2026",
+      "raw": "한국e스포츠협회가 2026-08-17에 공개한 2026 천안 e스포츠마당 개최 기록. 행사일은 2026-06-13이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1086"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "acbf3230f598faa5d454fbb0931e8edab93ca53b4d070a8aea70cc9ecff7cc8f",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-national-special-efestival-e0",
+      "entry_id": "update-national-special-efestival-2026",
+      "raw": "교육부가 2026년 9월 7일 전국 장애학생 e페스티벌 개최를 안내했다.",
+      "urls": [
+        "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=107145&lev=0&m=020402&opType=N&page=1&s=moe&searchType=null&statusYN=W"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "3c60636d14b088854e9632dbfae5c560bcb7beba530a691ab3124ae46292cc4e",
+      "publisher_id": "moe"
+    },
+    {
+      "id": "review-20261224-national-special-efestival-e1",
+      "entry_id": "update-national-special-efestival-2026",
+      "raw": "공동 주최 기관인 넷마블문화재단은 9월 8일 강원 홍천에서 대회를 열었다고 발표했다.",
+      "urls": [
+        "https://ch.netmarble.com/Newsroom/PressRelease/Detail?bbs_code=1014&post_seq=6992"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "c84aecaea37da4c69b1d15acb19f7b499cd51efac094591238b50749cfea983b",
+      "publisher_id": "netmarble-foundation"
+    },
+    {
+      "id": "review-20261224-national-special-efestival-e2",
+      "entry_id": "update-national-special-efestival-2026",
+      "raw": "9월 10일 결과 발표에 따르면 대회는 9월 8~9일 열렸으며 e스포츠 11종목이 포함됐다.",
+      "urls": [
+        "https://ch.netmarble.com/Newsroom/PressRelease/Detail?bbs_code=1014&post_seq=6997"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "4081b3b0a0d685b17fadd2078ffd92d3e4b5811896c44b3f0a6cfc05e26dd493",
+      "publisher_id": "netmarble-foundation"
+    },
+    {
+      "id": "review-20261224-chungbuk-kespa-1125-e0",
+      "entry_id": "update-chungbuk-kespa-1125-2026",
+      "raw": "한국e스포츠협회가 2026-10-08에 공개한 2026 가경중학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-09-17이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1125"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "62df37980e623737ba63432c5d014676a8016f6afd1f9e1365986bae9845c211",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-gyeonggi-kespa-1131-e0",
+      "entry_id": "update-gyeonggi-kespa-1131-2026",
+      "raw": "한국e스포츠협회가 2026-10-13에 공개한 2026 성호중학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-09-30이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1131"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "1375021a4f6bd44ecf80c450924b8fc6de4945a6ee82df0f4c4bebdb96a7711f",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-gyeonggi-kespa-1132-e0",
+      "entry_id": "update-gyeonggi-kespa-1132-2026",
+      "raw": "한국e스포츠협회가 2026-10-15에 공개한 2026 매향중학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-10-01이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1132"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "23eb07448eee37f3e2ed2418c9b524e3619cd47649afb736d358e73fab0e8904",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-gyeonggi-kespa-1133-e0",
+      "entry_id": "update-gyeonggi-kespa-1133-2026",
+      "raw": "한국e스포츠협회가 2026-10-20에 공개한 2026 심학중학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-10-13이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1133"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "2682923591a5fc667a9d3f49c5b44077d6e48527c69c52e65dd2bdb0c1606179",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-gyeonggi-kespa-1134-e0",
+      "entry_id": "update-gyeonggi-kespa-1134-2026",
+      "raw": "한국e스포츠협회가 2026-10-22에 공개한 2026 신일비즈니스고등학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-10-14이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1134"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "53d02b070f5d0c58d1dd95188c5f80de4aa47eab50a3fbd6e3e8b4a66c74c19f",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-gyeonggi-kespa-1138-e0",
+      "entry_id": "update-gyeonggi-kespa-1138-2026",
+      "raw": "한국e스포츠협회가 2026-11-10에 공개한 2026 양도중학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-10-15이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1138"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "bb63fe20bc28d234ef35ea2c619ac4dc76f7f4bf2ea129e1c38e7ed85327d1d2",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-gangwon-kespa-1139-e0",
+      "entry_id": "update-gangwon-kespa-1139-2026",
+      "raw": "한국e스포츠협회가 2026-11-12에 공개한 2026 섬강중학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-10-28이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1139"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "b1157d2e142225166fb941795e4a7e5e97f2fc6ecd5014407c88ad811a643028",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-gangwon-kespa-1140-e0",
+      "entry_id": "update-gangwon-kespa-1140-2026",
+      "raw": "한국e스포츠협회가 2026-11-17에 공개한 2026 강릉중앙고등학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-10-29이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1140"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "628b62d576446ac2a85177336093003cf8fc4d295bae9fd6586ee3492c508300",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-jeonbuk-kespa-1141-e0",
+      "entry_id": "update-jeonbuk-kespa-1141-2026",
+      "raw": "한국e스포츠협회가 2026-11-19에 공개한 2026 전일고등학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-11-04이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1141"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "77f778aed1968e0476a6b3912d4de1d7a7ac4c5f9a9ca91e490073d3c3cc5079",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-jeonbuk-kespa-1142-e0",
+      "entry_id": "update-jeonbuk-kespa-1142-2026",
+      "raw": "한국e스포츠협회가 2026-11-23에 공개한 2026 전주양지중학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-11-05이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1142"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "9894723cac056455641a8a21f9e2c4adc876ea2b650ccd7cb33dc4590663d273",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-gyeongnam-kespa-1144-e0",
+      "entry_id": "update-gyeongnam-kespa-1144-2026",
+      "raw": "한국e스포츠협회가 2026-11-27에 공개한 2026 진주중학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-11-12이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1144"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "e358258553184338c924baa74aec428b37ec8cb8d17e59494cca05ff3cae574b",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-chungnam-yesan-esports-e0",
+      "entry_id": "update-chungnam-yesan-esports-2026",
+      "raw": "한국e스포츠협회가 2026-11-30에 공개한 2026 예산 청소년 e스포츠 한마당 개최 기록. 행사일은 2026-11-14이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1145"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "311dff25c63a1610a1682823f44e23a55e9d52575454d45253ef81e3c25f5e99",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-sejong-kespa-1146-e0",
+      "entry_id": "update-sejong-kespa-1146-2026",
+      "raw": "한국e스포츠협회가 2026-12-02에 공개한 2026 조치원중학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-11-17이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1146"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "84b8c711b73188beef6f764364544e66d7581cf7f45cfa1eacdf0a79a90aa773",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-incheon-kespa-1179-e0",
+      "entry_id": "update-incheon-kespa-1179-2026",
+      "raw": "한국e스포츠협회가 2026-12-07에 공개한 2026 가좌중학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-11-24이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1179"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "8e7ee91d457ac86873a05329be0fdff57e8e87e5b57a6b8d41eacbebdcf113f6",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-incheon-kespa-1180-e0",
+      "entry_id": "update-incheon-kespa-1180-2026",
+      "raw": "한국e스포츠협회가 2026-12-09에 공개한 2026 계산공업고등학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-11-25이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1180"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "556ec3b36da85a18e3b47c5226c59a19efe8005dbe68c21dd8afa59ad2a6f591",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-busan-kespa-1184-e0",
+      "entry_id": "update-busan-kespa-1184-2026",
+      "raw": "한국e스포츠협회가 2026-12-11에 공개한 2026 동수영중학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-12-02이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1184"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "a9a9e1c77403cfea67ab11960b9a2d07a103d199d5eb1bcc5cb55dde837ed5c0",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-busan-kespa-1185-e0",
+      "entry_id": "update-busan-kespa-1185-2026",
+      "raw": "한국e스포츠협회가 2026-12-14에 공개한 2026 동아중학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-12-03이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1185"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "f1ea5484c86bb25d2ac44ea997df83fbf0946384e8e07da896ba30e74d61bd51",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-seoul-kespa-1186-e0",
+      "entry_id": "update-seoul-kespa-1186-2026",
+      "raw": "한국e스포츠협회가 2026-12-16에 공개한 2026 경동고등학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-12-10이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1186"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "122d65a936ff9ffe1dc58fdff5dfd274c8f0b5a1de46e136c8761ea423d68e5d",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-seoul-kespa-1187-e0",
+      "entry_id": "update-seoul-kespa-1187-2026",
+      "raw": "한국e스포츠협회가 2026-12-18에 공개한 2026 미래산업과학고등학교 찾아가는 교내 이스포츠 대회 개최 기록. 행사일은 2026-12-11이다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1187"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "a340cbbed89a767b8c1a9b034b8aa7da7490c20b16abd874fd2b711413aabc87",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-busan-006-e0",
+      "entry_id": "busan-006",
+      "raw": "한국e스포츠협회는 2026년 5월 25일 부산이스포츠경기장에서 열린 제55회 전국소년체육대회 FC 온라인 개인전과 단체전 결과를 발표했다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/1007"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "3e98f04c17988b8d3f02ab5a7ebd954da0c11210ebcb6ca1ccc7f1d0da06f7a8",
+      "publisher_id": "kespa-school"
+    },
+    {
+      "id": "review-20261224-busan-012-e0",
+      "entry_id": "busan-012",
+      "raw": "한국e스포츠협회는 2026년 4월 15일부터 5월 1일까지 전국 중·고교를 대상으로 지도자 파견과 20시수 교육을 지원하는 학교 이스포츠 클럽 참여 학교를 모집했다.",
+      "urls": [
+        "https://school.e-sports.or.kr/notice/view/991"
+      ],
+      "kind": "raw_source",
+      "verification_status": "verified",
+      "checked_at": "2026-12-24",
+      "evidence_sha256": "3340232fd36846a5c5383d79e3a54c0cb8525ecd726826bd12319a52388c5608",
+      "publisher_id": "kespa-school"
     }
   ]
 }
