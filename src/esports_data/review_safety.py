@@ -38,6 +38,12 @@ def require_authority(review):
                 or any(not isinstance(host, str) or not re.fullmatch(r'[a-z0-9]+(?:[.-][a-z0-9]+)*\.[a-z]{2,}', host) for host in hosts)
                 or len(set(hosts)) != len(hosts)):
             raise ValueError('Invalid site evidence publisher authority')
+        if 'evidence_urls' in publisher:
+            urls = publisher['evidence_urls']
+            if (not isinstance(urls, list) or not urls
+                    or any(not isinstance(value, str) or canonicalize_url(value) != value
+                           or urlsplit(value).hostname not in hosts for value in urls)):
+                raise ValueError('Invalid site evidence URL restriction')
         publishers[identity] = publisher
     for evidence in review.get('evidence',[]):
         url = urlsplit(evidence['url'])
@@ -51,7 +57,7 @@ def require_authority(review):
             if host==authority or host.endswith('.'+authority):allowed=True
         publisher = publishers.get(evidence['publisher_id'])
         if publisher and publisher['active'] and host in publisher['hosts']:
-            allowed = True
+            allowed = 'evidence_urls' not in publisher or evidence['url'] in publisher['evidence_urls']
         if not allowed:raise ValueError('Unregistered official publisher or host')
 
 if __name__=='__main__':

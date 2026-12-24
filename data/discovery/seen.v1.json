@@ -281,9 +281,10 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/esports/schedule",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "4a2bd22cb4d74d7510f5aa2becb4b483017dd5198879ea1a278e5c921a27985c"
       ],
@@ -558,9 +559,10 @@
     },
     {
       "canonical_url": "https://www.youtube.com/watch?v=MyWLHbvyerE",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-12-21",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "887d1e2ebe719522c50519ffb1126b4b3b1f6f39306351cc95db872a5b290aac"
       ],
@@ -636,6 +638,17 @@
         "33bfc7a314eb62ad271a87ce3faedc14e980ce33ca59ec0d3f3b38387af8534d"
       ],
       "url_sha256": "0d89c5bf472448a62191202553d47b8c2e502225a08e85e13444af65931cabc9"
+    },
+    {
+      "canonical_url": "https://ch.netmarble.com/Newsroom/PressRelease/Detail?bbs_code=1014&post_seq=6997",
+      "decision": "accepted",
+      "entry_ids": [
+        "update-national-special-efestival-2026"
+      ],
+      "first_seen_at": "2026-12-24",
+      "reviewed_at": "2026-12-24",
+      "title_sha256": [],
+      "url_sha256": "0d8b27b2dfd6e1b8bf355cbc4986278051e69fc4eec119fd51c42a30f7b6861c"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE01YUxoU1pTZm45My1BU2N1d0JBYU51ZWtGbG85dnBIZjg0SWxDZWt3VXlYM2VoMFdWZXoyam1LaEduUWlINEtiZmdZQnFxdTVDZGRRWksxVXZfLUdHLVZZbGtmZUVzZm9v?oc=5",
@@ -733,9 +746,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1140",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-gangwon-kespa-1140-2026"
+      ],
       "first_seen_at": "2026-12-14",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "2398034e5d4bf821397a13872f6f710388bd9b5cf66168ebd383da4211d0b0f8"
       ],
@@ -843,9 +859,10 @@
     },
     {
       "canonical_url": "https://www.instagram.com/p/Dd29V1XmhCN/",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "b2794f15c037239155b94c348d2df75156a7fd97f795d911eea217a7a0d4df5c"
       ],
@@ -853,9 +870,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1134",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-gyeonggi-kespa-1134-2026"
+      ],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "a654c2a2492e2e0dedb715a9a77ca1e2424a06d43fb9397be60008a3ead475b2"
       ],
@@ -894,9 +914,10 @@
     },
     {
       "canonical_url": "https://gnarena.or.kr/bbs/board.php?bo_table=club",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-09-07",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "f920bb772bc4f7e3ce70a0946172847ff81e315c69d043bf00865807caf2180d"
       ],
@@ -1039,9 +1060,10 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/838",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "0d2ca0563944e9a5499b28a9032fd2cae9406e59c2046a1e75ab5a8694489b85"
       ],
@@ -1091,9 +1113,10 @@
     },
     {
       "canonical_url": "https://brena.or.kr/brena/sub05_03.do?article.offset=0&articleLimit=12&articleNo=1964&mode=view&srCategoryId=",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-09-07",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "f455ed0bbe022c0f155fdc07168a66a56fefdc7530100d83203b5041e62c5227"
       ],
@@ -1471,9 +1494,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1146",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-sejong-kespa-1146-2026"
+      ],
       "first_seen_at": "2026-12-14",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "dfb6f8ac9361c8406baf0a770ab8ed008829db42c578948e033ac1bb522e9216"
       ],
@@ -1601,9 +1627,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1131",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-gyeonggi-kespa-1131-2026"
+      ],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "cce0edd2297e136268ff94fa3d491ba7699f8d12c64ac85c29f9cc837ed38f53"
       ],
@@ -1639,6 +1668,17 @@
         "4d500ed0c7c5c01d7c6ececfa0d5a0a41d5ad118e1283a5c02e1330196fbdc96"
       ],
       "url_sha256": "236c48621159dea1d9e851a931841eb1189d31f01425c24e59c68569322ac88f"
+    },
+    {
+      "canonical_url": "https://ch.netmarble.com/Newsroom/PressRelease/Detail?bbs_code=1014&post_seq=6992",
+      "decision": "accepted",
+      "entry_ids": [
+        "update-national-special-efestival-2026"
+      ],
+      "first_seen_at": "2026-12-24",
+      "reviewed_at": "2026-12-24",
+      "title_sha256": [],
+      "url_sha256": "2411aa45ba156c6cfde8c5148d98e026a40b904f27b3887d6da184aee6890fc9"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9YajctWTd1VTVocWRTeUJUZXZhbTBzVG5GNVQ4R1RZOF9EbTdYZUIwU2pBWnAwTllTV1lqOEMxUm5XbXpldW1rRFFR?oc=5",
@@ -1725,9 +1765,10 @@
     },
     {
       "canonical_url": "https://docs.google.com/forms/d/e/1FAIpQLSdmJssfNZ8VBW8IsIOQxww-Y6W7OxSDcjFhwYpRJLBF9lCgUg/viewform",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "684c696eec177eca4d3484942186ef089330341f9cc1717e5204669db3affb3d"
       ],
@@ -2175,9 +2216,10 @@
     },
     {
       "canonical_url": "https://www.youtube.com/watch?v=yvGj1tR57Jo",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "b97d7dc67b7fa108ccb538d59cfd577e6f33e7acf29f0c27896d7313c94619bb"
       ],
@@ -2302,6 +2344,17 @@
       "url_sha256": "3642a3cc9d9f63e1661953b469549a6b55b6c402b24a2f92bc3ad65e1f6db802"
     },
     {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1187",
+      "decision": "accepted",
+      "entry_ids": [
+        "update-seoul-kespa-1187-2026"
+      ],
+      "first_seen_at": "2026-12-24",
+      "reviewed_at": "2026-12-24",
+      "title_sha256": [],
+      "url_sha256": "36b9aa3e0f9a66adfdb192f1000069db792b47b6e48eb23f85d414451c593239"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBYdWo1Q1BxUXZkWVh5elNDb2FiSE5teHBFTXFDSDE4UEF2N04xNnpKcjFlc01PSDJ1ZnI5NnFXb3NXUDNsOTFJUXYwbGpfUkUwOVB2V0hjOXJqcWF1dHVyZTVraVFxeFZZ?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -2313,9 +2366,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1138",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-gyeonggi-kespa-1138-2026"
+      ],
       "first_seen_at": "2026-11-16",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "004a455dc06893391b2cae0923256eecdca35888d8c997bd1eed672bc09937ef"
       ],
@@ -2652,9 +2708,10 @@
     },
     {
       "canonical_url": "https://www.youtube.com/watch?v=XPqdOeyF5R4",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-12-21",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "0e5e49f395bc5e76cbbc7eb4bf8132b37eb3cb630288138e3bd44cab43004bb4"
       ],
@@ -2746,9 +2803,12 @@
     },
     {
       "canonical_url": "https://www.youtube.com/watch?v=H6mdl2YXkcc",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "duplicate",
+      "entry_ids": [
+        "update-incheon-kespa-1179-2026"
+      ],
       "first_seen_at": "2026-12-21",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "92a61e282db20ba455eeabd0e23e3edd0a24e260db3c8d45832ac24cc0132cf0"
       ],
@@ -2934,9 +2994,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1076",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-jeonnam-kespa-1076-2026"
+      ],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "61503525ea57211f2f30747e135adaf53da39f500d6b2ccc4cc0b94181af6038"
       ],
@@ -2995,9 +3058,10 @@
     },
     {
       "canonical_url": "https://www.youtube.com/watch?v=LxGmPlD7Mu4",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "26b3af77f783d34af2aac95f1ba25f3883d6fa161ae17d003700e6a639514218"
       ],
@@ -3387,9 +3451,10 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/819",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "98e99ba5b347465fafb631f19384bcb5b66dba026fe76751ac431c74146e9cba"
       ],
@@ -3450,9 +3515,10 @@
     },
     {
       "canonical_url": "https://www.youtube.com/watch?v=LnuKtjRYIWY",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "3c4c79739069c1ca19c3bc5adc85a2533c92959ede97735e4dfa1b0f1fcd43a4"
       ],
@@ -3941,9 +4007,12 @@
     },
     {
       "canonical_url": "https://www.youtube.com/watch?v=9K0DZVIhAkE",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "duplicate",
+      "entry_ids": [
+        "update-seoul-kespa-1187-2026"
+      ],
       "first_seen_at": "2026-12-21",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "0b8bb9b53b255b28032d2753e54e85171a99e8dc746a18cd53aa9d9941bb963d"
       ],
@@ -4080,9 +4149,10 @@
     },
     {
       "canonical_url": "https://www.youtube.com/%EB%B6%80%EC%82%B0%EC%9D%B4%EC%8A%A4%ED%8F%AC%EC%B8%A0%EA%B2%BD%EA%B8%B0%EC%9E%A5",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-09-07",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "7eaf2b3b77bfd847081a34c631d7ed48958d7c274b970c2940406e8f48d789e3"
       ],
@@ -4090,9 +4160,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1142",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-jeonbuk-kespa-1142-2026"
+      ],
       "first_seen_at": "2026-12-14",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "5cf1b3cbd8ae0f995c581def78f0d03fa061f5ed68faf83f670de2f25bd6d0d0"
       ],
@@ -4120,9 +4193,10 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/837",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "8864848aba40d297068cb6f220e4ebc6f2474b10c439f05127976bdff4967a86"
       ],
@@ -4284,9 +4358,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1007",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "busan-006"
+      ],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "a3f6894e5691b4ef60a33d06caecb39efe1ae327cc0eb83634eb6c72af3eafe9"
       ],
@@ -4375,9 +4452,10 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/835",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "fa2c6f518af841e7242631150bda3639722273d9f4e06cabb94a566564d72519"
       ],
@@ -4552,9 +4630,10 @@
     },
     {
       "canonical_url": "https://www.youtube.com/watch?v=ysN7orru1Vk",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "36ed9622a895055222576071ff697a604f63668683cc70eb259f1ffb51b2d9b5"
       ],
@@ -4696,9 +4775,10 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1060",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "7da840e8e573db92799f754e64273b1ba4e8232b7331c2bd830158e66db428c1"
       ],
@@ -4777,6 +4857,17 @@
         "caba267c57453a6a12f045e59c01d083830f39e2c561575ddea2bc086d92f5dc"
       ],
       "url_sha256": "6bec7768f3f101eb79214ec0ef5b260709376602af66b76007eff80879c82cbf"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1179",
+      "decision": "accepted",
+      "entry_ids": [
+        "update-incheon-kespa-1179-2026"
+      ],
+      "first_seen_at": "2026-12-24",
+      "reviewed_at": "2026-12-24",
+      "title_sha256": [],
+      "url_sha256": "6bf611f8c0b68f7d0cdfb0d4aadfeee5c52b2dbd6905902ae5b1d741dc67bf66"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFAtTXUzUjJLbTk3WDVjbHpJNlBBdS1XaGpWa1htbk5YZk9IRkRvZWs4blVrYy0tS2xwMnhJNTlfeDZEM1QtREE?oc=5",
@@ -4934,9 +5025,10 @@
     },
     {
       "canonical_url": "https://www.instagram.com/reel/DeQjCK6hhkj/",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "a49cdbc4c5fa2188066d7c216d6f87d8def5b33377bcdb6109487f452d92ab92"
       ],
@@ -5176,9 +5268,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1144",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-gyeongnam-kespa-1144-2026"
+      ],
       "first_seen_at": "2026-12-14",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "3b134b52157b214cbca8751049ff6eaa77a61b0cd39f8ad111679cbc72c39827"
       ],
@@ -5196,9 +5291,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1132",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-gyeonggi-kespa-1132-2026"
+      ],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "2ceda50b6fe7fecdfec55489b05dd0f40fbf035da8c655cfdeb5af1fccc2c689"
       ],
@@ -5266,9 +5364,10 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/esports/list",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "05991ee34d7fa78447444dd53cb79069a34b3cf45b30243a80e060ed109cecba"
       ],
@@ -5426,9 +5525,10 @@
     },
     {
       "canonical_url": "https://www.youtube.com/watch?v=kRFaqsC6JOc",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "7f9ffdcb8e5bc11beaceb4b6517fdf1d2e675ca9ca400fe83b55f1b58cc17d6a"
       ],
@@ -5436,9 +5536,10 @@
     },
     {
       "canonical_url": "https://www.instagram.com/reel/Dd-cxoxhZjw/",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "499524b83271908bc95f85d835cafe7b404c5b92648321c82968d3b0cbe1c756"
       ],
@@ -5476,9 +5577,12 @@
     },
     {
       "canonical_url": "https://www.youtube.com/watch?v=IrIgTZdROjE",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "duplicate",
+      "entry_ids": [
+        "update-busan-kespa-1185-2026"
+      ],
       "first_seen_at": "2026-12-21",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "15fef1fe1761b058d6c6d4a7d68b82f8f7ce3742e91a23d3cfdd5df02b3d80a4"
       ],
@@ -5538,9 +5642,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1141",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-jeonbuk-kespa-1141-2026"
+      ],
       "first_seen_at": "2026-12-14",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "f44704ab633979f2964aff0564ee11276b822e75ef39f7caf14fcb26b639ccef"
       ],
@@ -6014,9 +6121,12 @@
     },
     {
       "canonical_url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=107145&lev=0&m=020402&opType=N&page=1&s=moe&searchType=null&statusYN=W",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-national-special-efestival-2026"
+      ],
       "first_seen_at": "2026-10-04",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [],
       "url_sha256": "89e51e26be40c1e6aa2d33861461aec52d37fa36c9fe9e369ee5b80afb7ea3aa"
     },
@@ -6087,9 +6197,10 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/829",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "0d377f1ba9e11050c2bc2436a84791295b79d0fd53d9dc56d5c99de437972a39"
       ],
@@ -6194,9 +6305,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1086",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-chungnam-cheonan-esports-2026"
+      ],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "5843c2aea26cc0fbf45b2490dfb47b0d7d4ba71ede9cf98132f3de3c499ed69f"
       ],
@@ -6234,9 +6348,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1145",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-chungnam-yesan-esports-2026"
+      ],
       "first_seen_at": "2026-12-14",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "26c46ce627de658cfdab2de598fa10832622cfed0ed933777ed5e05eba85897f"
       ],
@@ -6264,9 +6381,10 @@
     },
     {
       "canonical_url": "https://www.facebook.com/Brena.esports",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-09-07",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "7e69154bc083e44da1f97312a79075f483bcbe746525908a75506ff763edf45f"
       ],
@@ -6346,9 +6464,10 @@
     },
     {
       "canonical_url": "https://www.instagram.com/bespa_esports/?igsh=MWVoZnXAxdGtxaw%3D%3D",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-09-07",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "1772bed56c4ebde1ae9b602b179de4cebc8b7761cd0525d4d0c20340bdc5b6c0"
       ],
@@ -6440,9 +6559,10 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/831",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "860bbe80cf8e3d46fa2aaa3bb2ecf4defd8dea72c21814359a8c137e1a087b67"
       ],
@@ -6583,9 +6703,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1083",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-gyeongnam-kespa-1083-2026"
+      ],
       "first_seen_at": "2026-10-04",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [],
       "url_sha256": "9896298e3a0faddb625e02ff678395e9decac5b1ca65e69ed9089b468f5a41d0"
     },
@@ -6839,9 +6962,10 @@
     },
     {
       "canonical_url": "https://www.facebook.com/Brena.esports/",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-09-07",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "81a01aab6527b09263d3dee4a8507268416e1f888d06fceb0bf32e9178d18cba"
       ],
@@ -6932,9 +7056,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1125",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-chungbuk-kespa-1125-2026"
+      ],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "96b874a96f4c34446839b6cffab6ffece138abde82d2a3c4e2759c329b778688"
       ],
@@ -7085,9 +7212,10 @@
     },
     {
       "canonical_url": "https://brena.or.kr/brena/sub05_03.do?article.offset=0&articleLimit=12&articleNo=1963&mode=view&srCategoryId=",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-09-07",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "d93ace449e04697798802816a839f25ba766a339499f67153b9c3f6922e03d89"
       ],
@@ -7134,6 +7262,17 @@
         "3139527c18d10ef73f3d92a0ace17862549a6e7f1f2668a5badb4aafdcd14e1b"
       ],
       "url_sha256": "a862280a3ba5cc6c1f21c5360ddb427d97e9a1d8bd82678d40b6f72100fa6df9"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1185",
+      "decision": "accepted",
+      "entry_ids": [
+        "update-busan-kespa-1185-2026"
+      ],
+      "first_seen_at": "2026-12-24",
+      "reviewed_at": "2026-12-24",
+      "title_sha256": [],
+      "url_sha256": "a8a23e48bc1fb2c56f6aa079df548e508943d2a3cf14edc99aa0d5984a54ed6a"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1xbFN4VHl1b0NaUEZPM1hTaTh4VUk4bkRYNkR0VVJmdElqWU9Zb3ZNRXI4enFtdXVQLVpmWjJaMnpTUWNKN3N5cGN4WVhic1pjSXRDUm9HaVgxLTlmSzdWMTlzX0JKazR0blBj?oc=5",
@@ -7189,9 +7328,10 @@
     },
     {
       "canonical_url": "https://www.youtube.com/@brena_esports",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-09-07",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "8042e85fb5e35efac3f11801cc48cba5268c7a9ad6863f420c752824c33775f9"
       ],
@@ -7231,9 +7371,10 @@
     },
     {
       "canonical_url": "https://uni.e-sports.or.kr/",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "bd7cb8486f58e99ee2a569622b4ba49381021f2e0ba7ebcda1b5029fba8e62b7"
       ],
@@ -7241,9 +7382,10 @@
     },
     {
       "canonical_url": "https://www.instagram.com/p/Dd8HBaZmh1k/",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "c25a32efba08fbc385fabe39a2f22276b38b6aa086ec0861389f8f848de084f1"
       ],
@@ -7329,9 +7471,10 @@
     },
     {
       "canonical_url": "https://www.youtube.com/@schoolkespa",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "dd8f53eba3fd517f8bff6fc85fe8ed06e8aaf9516c0ffba0e1e6fad4cdc8880d"
       ],
@@ -7670,9 +7813,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/991",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "busan-012"
+      ],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "d5b05a198eaee14257a93059894f2ec1d394c6a9953a960cc5afc95656538680"
       ],
@@ -7878,9 +8024,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1133",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-gyeonggi-kespa-1133-2026"
+      ],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "ebdf9c21d9736ae0e5ff283635ed9eadcca52895041191463f5231cf421ed1e2"
       ],
@@ -8081,9 +8230,12 @@
     },
     {
       "canonical_url": "https://www.youtube.com/watch?v=m5ykKvECbRw",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "duplicate",
+      "entry_ids": [
+        "update-incheon-kespa-1180-2026"
+      ],
       "first_seen_at": "2026-12-21",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "69539ed5caea30bb9711f3eb17bc9217b385c7164bd792868c58fefcbe085256"
       ],
@@ -8226,9 +8378,10 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/811",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "00ac93859ada697da738b63c46338745202fc97bea698baa5be5e7ba1dccb22e"
       ],
@@ -8432,9 +8585,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1085",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-jeonbuk-kespa-1085-2026"
+      ],
       "first_seen_at": "2026-10-04",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [],
       "url_sha256": "c9f74512973567e87a78a43ecad37652c2f89e85b73825509bdef9388eb85598"
     },
@@ -8690,9 +8846,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1078",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-gyeonggi-kespa-1078-2026"
+      ],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "5967d7becbb17848729bcdd8d1d3d1db75db19b3d755871f0cc8be5d6e68e412"
       ],
@@ -8818,9 +8977,10 @@
     },
     {
       "canonical_url": "https://twitter.com/Brena_esports",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-09-07",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "d6c29c476f07192d1ca3033b1e9a0346e448c50e244f27f354ac8cb67544be09"
       ],
@@ -8927,9 +9087,10 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/program/uni",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "1d39cf5419daee1cc3765d9df28bfb3457c1415df31c7e744d64d03e6ee41c0a"
       ],
@@ -9212,9 +9373,12 @@
     },
     {
       "canonical_url": "https://www.youtube.com/watch?v=VriClYttQpg",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "duplicate",
+      "entry_ids": [
+        "update-busan-kespa-1184-2026"
+      ],
       "first_seen_at": "2026-12-21",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "654ca10f07e6b3aac79efd299ba6d959a488f52795d46d775333509ce3261382"
       ],
@@ -9460,9 +9624,12 @@
     },
     {
       "canonical_url": "https://www.youtube.com/watch?v=WgjtjkTONGQ",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "duplicate",
+      "entry_ids": [
+        "update-seoul-kespa-1186-2026"
+      ],
       "first_seen_at": "2026-12-21",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "1a3381cc651d6f770c43d7935cec5ba0c4176b301f4429a967a13860b5a196fe"
       ],
@@ -9498,6 +9665,17 @@
         "f4103e9178545d2e0162e8ca85e8143e948c1ab749e19c79fa5e471cb0dea830"
       ],
       "url_sha256": "e340b06509c459155d2edb4520e470605c300ddfb73abf9cb133c3da3c37b7b5"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1186",
+      "decision": "accepted",
+      "entry_ids": [
+        "update-seoul-kespa-1186-2026"
+      ],
+      "first_seen_at": "2026-12-24",
+      "reviewed_at": "2026-12-24",
+      "title_sha256": [],
+      "url_sha256": "e37df389c849b46f0cc83d569d884b9cdf8fe934c41c1a9d99b329503df44c37"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5GUnliVnFHaVpxUEpuU3RqM3lrQ1plUVpHeGNfem1SRFhFeUtENDlUaGtfaGFzMENKdjU2bnNHT0RzWVk3b1o3NmZIV0ViaHNSbFNaZS13?oc=5",
@@ -9738,9 +9916,12 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/1139",
-      "decision": "needs_review",
-      "entry_ids": [],
+      "decision": "accepted",
+      "entry_ids": [
+        "update-gangwon-kespa-1139-2026"
+      ],
       "first_seen_at": "2026-12-14",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "9ed799348a14645d838089ae9eadbc1509c6f42ae6f869a34750c66162deaa0d"
       ],
@@ -9841,9 +10022,10 @@
     },
     {
       "canonical_url": "https://www.youtube.com/watch?v=QT2ubJ5yeK0",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-12-21",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "86b1f0a865c38344d484c12dbd934b63a77e8c556f5662a3036a67936359748d"
       ],
@@ -9912,9 +10094,10 @@
     },
     {
       "canonical_url": "https://www.instagram.com/brena_esports/",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-09-07",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "8000955fdc5d9be29cbd463df45e5a458202a6c6f5d1e5cdc8858b6530d9d4b9"
       ],
@@ -9983,13 +10166,25 @@
     },
     {
       "canonical_url": "https://twitter.com/Brena_esports/",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-09-07",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "4fb9c846a0d58f93e67d4ada2f30daae1ab0009ef860c48803694df607fbbf89"
       ],
       "url_sha256": "eee15e8fba1d57408ef5223479bdcd7180d2357ff19af40c384062c5260e637f"
+    },
+    {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1184",
+      "decision": "accepted",
+      "entry_ids": [
+        "update-busan-kespa-1184-2026"
+      ],
+      "first_seen_at": "2026-12-24",
+      "reviewed_at": "2026-12-24",
+      "title_sha256": [],
+      "url_sha256": "ef1e4dfd6fff3206e838f7c546526e63fa0f1a8c6a62ba897b7f4ba72f4d3027"
     },
     {
       "canonical_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBobUJQbTR5cU5yYWFnUmZVSEdmLThDUTNRbTYzX01WZ082T2VYMFN4UG9xYm1OOElPYy02a1NVdUNOM2VmNU01NTdFVzlYTnhfUkZRcGJNUFpSdUdnaFFPdjFLVW5WM3RPZ1U2ZFhR0gFwQVVfeXFMUHRQaXZGakxncTZ6dTZUSWlGeV9CVnl4ZDcwMGRNZVhJRnFwTmlhQVJQYjZuYmExMDZhNEotOGN6VVljS19MWlM2R0Y2b3NvU0lhTFpKTDVhejRWdHBKM1BJYUFsdUNFU2Z2VXpEWHYwSQ?oc=5",
@@ -10156,6 +10351,17 @@
       "url_sha256": "f29d742152ab5a7717e2a9dccaa3dce770c42ecc893b5c601bbb40b0d901fe97"
     },
     {
+      "canonical_url": "https://school.e-sports.or.kr/notice/view/1180",
+      "decision": "accepted",
+      "entry_ids": [
+        "update-incheon-kespa-1180-2026"
+      ],
+      "first_seen_at": "2026-12-24",
+      "reviewed_at": "2026-12-24",
+      "title_sha256": [],
+      "url_sha256": "f2da7013bd25ea919f640ebe169a8929e55f84f4a485172f617df9feb0092991"
+    },
+    {
       "canonical_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE85SG9UUnY1NldCVHVya0xHRHpVYU92dzIwQ1pUX3JwMmRzTkJSNjJvNEpMV2JyUXZQaDBRWkFqZUFyZ204Y3VYdHgwYjNsZks3ZmxRNEoxazc?oc=5",
       "decision": "needs_review",
       "entry_ids": [],
@@ -10220,9 +10426,10 @@
     },
     {
       "canonical_url": "https://forms.gle/KHbrVGNcmq8Zr8et5",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "6ecc9bf4affbe16ac733b366f09e10b02413e522852b234816def16a4a140c56"
       ],
@@ -10450,9 +10657,10 @@
     },
     {
       "canonical_url": "https://brena.or.kr/brena/sub05_03.do",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-09-07",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "0a12ae53b3cae4c7c70a8c9345ea085cdc82c4a92f6df100c98a10f6994728b6"
       ],
@@ -10491,9 +10699,10 @@
     },
     {
       "canonical_url": "https://school.e-sports.or.kr/notice/view/836",
-      "decision": "needs_review",
+      "decision": "rejected",
       "entry_ids": [],
       "first_seen_at": "2026-11-09",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "b4e80a7c5570980f2dcf530cebf0f8e1ab5bcc0a953f14fd00d74bb0cf4c2dce"
       ],
@@ -10561,9 +10770,10 @@
     },
     {
       "canonical_url": "https://www.youtube.com/watch?v=g6VPfXdFwBA",
-      "decision": "needs_review",
+      "decision": "duplicate",
       "entry_ids": [],
       "first_seen_at": "2026-12-21",
+      "reviewed_at": "2026-12-24",
       "title_sha256": [
         "a5612ad43585f709d2e134c173e3c3b008ccb70e04b4fb127cabc61686d433a3"
       ],

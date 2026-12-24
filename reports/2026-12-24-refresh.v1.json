@@ -1,0 +1,537 @@
+{
+  "schema_version": 1,
+  "batch_id": "2026-12-24-pr16",
+  "base_main": "34e3b48b09832e03c352981307efde35ab9b1ec7",
+  "discovery_head": "56c896fbf089272108bc634b01648000dc21444b",
+  "human_approval": {
+    "approved_at": "2026-12-24",
+    "approved_by": "owner-reviewer",
+    "scope": "학교 행사 22건, 지역 행사 2건, 전국 행사 1건 신규 등록 및 기존 2건 근거 보강. 운영 상태는 모두 확인 필요로 유지한다.",
+    "proposal_sha256": "d5d6f7044530cd05a5710d9de533fc026af3dcb94b56e0b699562eb3e548ed88"
+  },
+  "case_count_before": 83,
+  "case_count_after": 108,
+  "archival_count_after": 268,
+  "reference_count": 160,
+  "new_cases": 25,
+  "existing_updates": 2,
+  "official_sources": 29,
+  "discovery": {
+    "pr_pending": 706,
+    "overlap_with_pending": 4,
+    "previously_accepted": [
+      "https://school.e-sports.or.kr/notice/view/1082"
+    ],
+    "main_only_pending": 1,
+    "reviewed_inventory": 707,
+    "pr_new": 701,
+    "added_from_pr": 700,
+    "additional_official_urls": 8,
+    "quarantine": [
+      {
+        "candidate_id": "candidate-2b96c20d1acec1f0",
+        "reason_code": "ACCOUNT_LINKED_EDIT_URL",
+        "checked_at": "2026-12-24"
+      }
+    ],
+    "ledger_after": {
+      "needs_review": 637,
+      "accepted": 42,
+      "rejected": 105,
+      "duplicate": 119
+    },
+    "pending_breakdown": {
+      "rss": 605,
+      "related_program": 25,
+      "manual_review": 7
+    }
+  },
+  "limitations": [
+    "협회 영상 6건은 발견 경로로만 사용하고 학교별 개최 공지를 근거로 연결했다.",
+    "장성중 공지 1060과 1076은 5월 27일 같은 행사다. 전국 사업·개별 학교·지역 행사·전국 본선의 범위를 구분했다.",
+    "충남교육청 뉴스와 교육부 첨부 다운로드는 수집 제한으로 근거에서 제외했다. 천안·예산은 협회 공지의 행사명과 개최일만 기록하며 회차·세부 종목·학교별 참여는 단정하지 않는다. 전국 행사에는 교육부 게시물과 공동 주최 기관 발표 두 건을 사용했다.",
+    "나이스는 정식 교명과 소재지 대조용이다. 전국 전수조사나 상시 운영 검증을 의미하지 않는다."
+  ],
+  "deferred": [
+    {
+      "candidate_id": "candidate-c1411fee70637a27",
+      "reason": "소속란이 비어 있어 학교 동아리로 분류할 근거 부족."
+    },
+    {
+      "candidate_id": "candidate-d2a3db4922bf7d12",
+      "reason": "동명 3교. 현장 교표는 김천 문성중 교표와 매우 유사하나 지역을 명시한 행사 자료 미확보."
+    },
+    {
+      "candidate_id": "candidate-d75905ed720637b6",
+      "reason": "대구 중구와 경북 구미에 같은 교명. 행사일은 일치하나 소재지가 미확정."
+    },
+    {
+      "candidate_id": "candidate-fdebf227a83d83d0",
+      "reason": "현장에 문무관 표기. 완주 화산중 강당명과 일치하지만 해남 동명교를 배제할 직접 자료 부족."
+    },
+    {
+      "candidate_id": "candidate-53b32382ca7aa668",
+      "reason": "공지에는 8월 8일, 협회 영상목록과 실시간 중계 시작은 7월 8일. 학교는 서울 금천구로 식별되나 날짜 미확정."
+    },
+    {
+      "candidate_id": "candidate-2f72837440d8183e",
+      "reason": "부산이스포츠경기장 소개는 확인. brena.or.kr은 현재 미등록. 활동 연도 및 학교 공식 확인 필요."
+    },
+    {
+      "candidate_id": "candidate-b6b23f0f41eb6c28",
+      "reason": "부산이스포츠경기장 소개는 확인. brena.or.kr은 현재 미등록. 2025년 신설 소개만 확인. 현재 운영 단정 불가."
+    }
+  ],
+  "events": [
+    {
+      "kind": "school_event",
+      "entry_id": "update-jeonnam-kespa-1076-2026",
+      "event_date": "2026-05-27",
+      "source_published_at": "2026-07-22",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EC%9E%A5%EC%84%B1%EC%A4%91%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-jeonnam-kespa-1076",
+      "source_candidates": [
+        "candidate-449429e6cdf3c95c"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-gyeonggi-kespa-1078-2026",
+      "event_date": "2026-05-29",
+      "source_published_at": "2026-07-30",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EA%B2%BD%EA%B8%B0%EA%B5%AD%EC%A0%9C%ED%86%B5%EC%83%81%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-gyeonggi-kespa-1078",
+      "source_candidates": [
+        "candidate-ceac90f5a19f87b3"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-gyeongnam-kespa-1083-2026",
+      "event_date": "2026-06-05",
+      "source_published_at": "2026-08-10",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EC%8B%A0%EC%96%B4%EC%A4%91%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-gyeongnam-kespa-1083",
+      "source_candidates": [
+        "candidate-9896298e3a0faddb"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-jeonbuk-kespa-1085-2026",
+      "event_date": "2026-06-11",
+      "source_published_at": "2026-08-13",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EC%98%81%EC%84%A0%EC%A4%91%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-jeonbuk-kespa-1085",
+      "source_candidates": [
+        "candidate-c9f74512973567e8"
+      ]
+    },
+    {
+      "kind": "regional_event",
+      "entry_id": "update-chungnam-cheonan-esports-2026",
+      "event_date": "2026-06-13",
+      "source_published_at": "2026-08-17",
+      "review_id": "review-20261224-chungnam-cheonan-esports",
+      "source_candidates": [
+        "candidate-8fd3c4de5a0a07e4"
+      ]
+    },
+    {
+      "kind": "national_event",
+      "entry_id": "update-national-special-efestival-2026",
+      "event_date": "2026-09-08",
+      "source_published_at": "2026-09-07",
+      "event_end": "2026-09-09",
+      "cohost_publication_dates": [
+        "2026-09-08",
+        "2026-09-10"
+      ],
+      "review_id": "review-20261224-national-special-efestival",
+      "source_candidates": [
+        "candidate-89e51e26be40c1e6",
+        "candidate-2411aa45ba156c6c",
+        "candidate-0d8b27b2dfd6e1b8"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-chungbuk-kespa-1125-2026",
+      "event_date": "2026-09-17",
+      "source_published_at": "2026-10-08",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EA%B0%80%EA%B2%BD%EC%A4%91%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-chungbuk-kespa-1125",
+      "source_candidates": [
+        "candidate-a0d9f5274b35fea3"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-gyeonggi-kespa-1131-2026",
+      "event_date": "2026-09-30",
+      "source_published_at": "2026-10-13",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EC%84%B1%ED%98%B8%EC%A4%91%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-gyeonggi-kespa-1131",
+      "source_candidates": [
+        "candidate-226a194e2128999f"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-gyeonggi-kespa-1132-2026",
+      "event_date": "2026-10-01",
+      "source_published_at": "2026-10-15",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EB%A7%A4%ED%96%A5%EC%A4%91%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-gyeonggi-kespa-1132",
+      "source_candidates": [
+        "candidate-7424c713a6deed1f"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-gyeonggi-kespa-1133-2026",
+      "event_date": "2026-10-13",
+      "source_published_at": "2026-10-20",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EC%8B%AC%ED%95%99%EC%A4%91%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-gyeonggi-kespa-1133",
+      "source_candidates": [
+        "candidate-bcbf285e0ae81fc2"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-gyeonggi-kespa-1134-2026",
+      "event_date": "2026-10-14",
+      "source_published_at": "2026-10-22",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EC%8B%A0%EC%9D%BC%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-gyeonggi-kespa-1134",
+      "source_candidates": [
+        "candidate-140342b4fbecebf0"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-gyeonggi-kespa-1138-2026",
+      "event_date": "2026-10-15",
+      "source_published_at": "2026-11-10",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EC%96%91%EB%8F%84%EC%A4%91%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-gyeonggi-kespa-1138",
+      "source_candidates": [
+        "candidate-373a096d26e07e56"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-gangwon-kespa-1139-2026",
+      "event_date": "2026-10-28",
+      "source_published_at": "2026-11-12",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EC%84%AC%EA%B0%95%EC%A4%91%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-gangwon-kespa-1139",
+      "source_candidates": [
+        "candidate-e980fadb42913d87"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-gangwon-kespa-1140-2026",
+      "event_date": "2026-10-29",
+      "source_published_at": "2026-11-17",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EA%B0%95%EB%A6%89%EC%A4%91%EC%95%99%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-gangwon-kespa-1140",
+      "source_candidates": [
+        "candidate-10fdc20d4e9c513b"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-jeonbuk-kespa-1141-2026",
+      "event_date": "2026-11-04",
+      "source_published_at": "2026-11-19",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EC%A0%84%EC%9D%BC%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-jeonbuk-kespa-1141",
+      "source_candidates": [
+        "candidate-7bb0f539588c2ebb"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-jeonbuk-kespa-1142-2026",
+      "event_date": "2026-11-05",
+      "source_published_at": "2026-11-23",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EC%A0%84%EC%A3%BC%EC%96%91%EC%A7%80%EC%A4%91%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-jeonbuk-kespa-1142",
+      "source_candidates": [
+        "candidate-5cd27f21e6cd2f2b"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-gyeongnam-kespa-1144-2026",
+      "event_date": "2026-11-12",
+      "source_published_at": "2026-11-27",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EC%A7%84%EC%A3%BC%EC%A4%91%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-gyeongnam-kespa-1144",
+      "source_candidates": [
+        "candidate-73d2ae46b81bca19"
+      ]
+    },
+    {
+      "kind": "regional_event",
+      "entry_id": "update-chungnam-yesan-esports-2026",
+      "event_date": "2026-11-14",
+      "source_published_at": "2026-11-30",
+      "review_id": "review-20261224-chungnam-yesan-esports",
+      "source_candidates": [
+        "candidate-91117cd1e78dd591"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-sejong-kespa-1146-2026",
+      "event_date": "2026-11-17",
+      "source_published_at": "2026-12-02",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EC%A1%B0%EC%B9%98%EC%9B%90%EC%A4%91%ED%95%99%EA%B5%90",
+      "review_id": "review-20261224-sejong-kespa-1146",
+      "source_candidates": [
+        "candidate-1e410c3fcb20ee37"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-incheon-kespa-1179-2026",
+      "event_date": "2026-11-24",
+      "source_published_at": "2026-12-07",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EA%B0%80%EC%A2%8C%EC%A4%91%ED%95%99%EA%B5%90",
+      "discovery_video_id": "candidate-3f52fd4fef13cdde",
+      "review_id": "review-20261224-incheon-kespa-1179",
+      "source_candidates": [
+        "candidate-6bf611f8c0b68f7d"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-incheon-kespa-1180-2026",
+      "event_date": "2026-11-25",
+      "source_published_at": "2026-12-09",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EA%B3%84%EC%82%B0%EA%B3%B5%EC%97%85%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90",
+      "discovery_video_id": "candidate-bf5e20e9bfde3eee",
+      "review_id": "review-20261224-incheon-kespa-1180",
+      "source_candidates": [
+        "candidate-f2da7013bd25ea91"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-busan-kespa-1184-2026",
+      "event_date": "2026-12-02",
+      "source_published_at": "2026-12-11",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EB%8F%99%EC%88%98%EC%98%81%EC%A4%91%ED%95%99%EA%B5%90",
+      "discovery_video_id": "candidate-dc7cd7c44b075212",
+      "review_id": "review-20261224-busan-kespa-1184",
+      "source_candidates": [
+        "candidate-ef1e4dfd6fff3206"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-busan-kespa-1185-2026",
+      "event_date": "2026-12-03",
+      "source_published_at": "2026-12-14",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EB%8F%99%EC%95%84%EC%A4%91%ED%95%99%EA%B5%90",
+      "discovery_video_id": "candidate-792dfdd2efd6db5d",
+      "review_id": "review-20261224-busan-kespa-1185",
+      "source_candidates": [
+        "candidate-a8a23e48bc1fb2c5"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-seoul-kespa-1186-2026",
+      "event_date": "2026-12-10",
+      "source_published_at": "2026-12-16",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EA%B2%BD%EB%8F%99%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90",
+      "discovery_video_id": "candidate-e1ef0f867222cea4",
+      "review_id": "review-20261224-seoul-kespa-1186",
+      "source_candidates": [
+        "candidate-e37df389c849b46f"
+      ]
+    },
+    {
+      "kind": "school_event",
+      "entry_id": "update-seoul-kespa-1187-2026",
+      "event_date": "2026-12-11",
+      "source_published_at": "2026-12-18",
+      "region_lookup": "https://open.neis.go.kr/hub/schoolInfo?Type=json&SCHUL_NM=%EB%AF%B8%EB%9E%98%EC%82%B0%EC%97%85%EA%B3%BC%ED%95%99%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90",
+      "discovery_video_id": "candidate-5999665be8cf2da0",
+      "review_id": "review-20261224-seoul-kespa-1187",
+      "source_candidates": [
+        "candidate-36b9aa3e0f9a66ad"
+      ]
+    },
+    {
+      "kind": "evidence_update",
+      "entry_id": "busan-006",
+      "source_published_at": "2026-05-25",
+      "review_id": "review-20261224-busan-006",
+      "source_candidates": [
+        "candidate-5fc78c8e8ae32745"
+      ]
+    },
+    {
+      "kind": "evidence_update",
+      "entry_id": "busan-012",
+      "source_published_at": "2026-04-15",
+      "review_id": "review-20261224-busan-012",
+      "source_candidates": [
+        "candidate-b8c6aed54a2786b5"
+      ]
+    }
+  ],
+  "source_checks": [
+    {
+      "candidate_id": "candidate-449429e6cdf3c95c",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:37+09:00"
+    },
+    {
+      "candidate_id": "candidate-ceac90f5a19f87b3",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:38+09:00"
+    },
+    {
+      "candidate_id": "candidate-9896298e3a0faddb",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:39+09:00"
+    },
+    {
+      "candidate_id": "candidate-c9f74512973567e8",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:39+09:00"
+    },
+    {
+      "candidate_id": "candidate-8fd3c4de5a0a07e4",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:40+09:00"
+    },
+    {
+      "candidate_id": "candidate-89e51e26be40c1e6",
+      "publisher_id": "moe",
+      "checked_at": "2026-12-24T12:22:41+09:00"
+    },
+    {
+      "candidate_id": "candidate-a0d9f5274b35fea3",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:42+09:00"
+    },
+    {
+      "candidate_id": "candidate-226a194e2128999f",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:43+09:00"
+    },
+    {
+      "candidate_id": "candidate-7424c713a6deed1f",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:44+09:00"
+    },
+    {
+      "candidate_id": "candidate-bcbf285e0ae81fc2",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:44+09:00"
+    },
+    {
+      "candidate_id": "candidate-140342b4fbecebf0",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:45+09:00"
+    },
+    {
+      "candidate_id": "candidate-373a096d26e07e56",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:46+09:00"
+    },
+    {
+      "candidate_id": "candidate-e980fadb42913d87",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:46+09:00"
+    },
+    {
+      "candidate_id": "candidate-10fdc20d4e9c513b",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:47+09:00"
+    },
+    {
+      "candidate_id": "candidate-7bb0f539588c2ebb",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:48+09:00"
+    },
+    {
+      "candidate_id": "candidate-5cd27f21e6cd2f2b",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:49+09:00"
+    },
+    {
+      "candidate_id": "candidate-73d2ae46b81bca19",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:49+09:00"
+    },
+    {
+      "candidate_id": "candidate-91117cd1e78dd591",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:50+09:00"
+    },
+    {
+      "candidate_id": "candidate-1e410c3fcb20ee37",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:51+09:00"
+    },
+    {
+      "candidate_id": "candidate-6bf611f8c0b68f7d",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:52+09:00"
+    },
+    {
+      "candidate_id": "candidate-f2da7013bd25ea91",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:53+09:00"
+    },
+    {
+      "candidate_id": "candidate-ef1e4dfd6fff3206",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:53+09:00"
+    },
+    {
+      "candidate_id": "candidate-a8a23e48bc1fb2c5",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:54+09:00"
+    },
+    {
+      "candidate_id": "candidate-e37df389c849b46f",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:55+09:00"
+    },
+    {
+      "candidate_id": "candidate-36b9aa3e0f9a66ad",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:56+09:00"
+    },
+    {
+      "candidate_id": "candidate-5fc78c8e8ae32745",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:56+09:00"
+    },
+    {
+      "candidate_id": "candidate-b8c6aed54a2786b5",
+      "publisher_id": "kespa-school",
+      "checked_at": "2026-12-24T12:22:57+09:00"
+    },
+    {
+      "candidate_id": "candidate-2411aa45ba156c6c",
+      "publisher_id": "netmarble-foundation",
+      "checked_at": "2026-12-24T12:23:49+09:00"
+    },
+    {
+      "candidate_id": "candidate-0d8b27b2dfd6e1b8",
+      "publisher_id": "netmarble-foundation",
+      "checked_at": "2026-12-24T12:23:50+09:00"
+    }
+  ]
+}

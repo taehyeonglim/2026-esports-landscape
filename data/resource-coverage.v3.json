@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "total_entries": 243,
-  "covered_entries": 243,
+  "total_entries": 268,
+  "covered_entries": 268,
   "entries": [
     {
       "id": "busan-001",
@@ -1215,6 +1215,131 @@
     },
     {
       "id": "update-daejeon-kyeryong-digitech-school-esports-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-jeonnam-kespa-1076-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-gyeonggi-kespa-1078-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-gyeongnam-kespa-1083-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-jeonbuk-kespa-1085-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-chungnam-cheonan-esports-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-national-special-efestival-2026",
+      "category": "교육청대회·사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-chungbuk-kespa-1125-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-gyeonggi-kespa-1131-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-gyeonggi-kespa-1132-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-gyeonggi-kespa-1133-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-gyeonggi-kespa-1134-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-gyeonggi-kespa-1138-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-gangwon-kespa-1139-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-gangwon-kespa-1140-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-jeonbuk-kespa-1141-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-jeonbuk-kespa-1142-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-gyeongnam-kespa-1144-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-chungnam-yesan-esports-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-sejong-kespa-1146-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-incheon-kespa-1179-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-incheon-kespa-1180-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-busan-kespa-1184-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-busan-kespa-1185-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-seoul-kespa-1186-2026",
+      "category": "협회사업",
+      "resource_type": "event"
+    },
+    {
+      "id": "update-seoul-kespa-1187-2026",
       "category": "협회사업",
       "resource_type": "event"
     }

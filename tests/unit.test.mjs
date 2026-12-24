@@ -16,6 +16,7 @@ const baseline = await loadJson("../baseline/v2/site.v2.json");
 const legacyIds = new Set([...baseline.entries,...legacyAdditions.entries].map(e=>e.id));
 const legacyCount = legacyIds.size;
 const publishedCount = legacyCount + approvedReviews.reviews.filter(r=>r.new_entry).length;
+const approvedHighSchools = approvedReviews.reviews.filter(r => r.new_entry?.school_level === "고등학교").length;
 const data = await loadJson("../data/site.v3.json");
 const coverage = await loadJson("../data/resource-coverage.v3.json");
 const resourceMap = await loadJson("../data/resource-map.v1.json");
@@ -81,9 +82,9 @@ test("school-level aliases include every equivalent case without changing source
     assert.deepEqual(filterEntries(entries, { schoolLevel: ["새 학교급"] }).map(e => e.id), ["other"]);
   }
   const highSchools = filterEntries(caseSite(data).entries, { schoolLevel: ["고등학교"] });
-  assert.equal(highSchools.length, 13);
+  assert.equal(highSchools.length, 7 + approvedHighSchools);
   assert.equal(highSchools.filter(e => e.school_level === "고").length, 7);
-  assert.equal(highSchools.filter(e => e.school_level === "고등학교").length, 6);
+  assert.equal(highSchools.filter(e => e.school_level === "고등학교").length, approvedHighSchools);
   assert.ok(highSchools.some(e => e.id === "update-gyeongbuk-gyeongbuk-hitech-school-esports-2026"));
   assert.equal(JSON.stringify(data), before);
 });
@@ -266,7 +267,7 @@ test("research typology counts the complete current corpus rather than baseline 
     assert.deepEqual(new Set(values), new Set([...expected].map(([label, count]) => `${label} ${count}건`)));
   }
   const schoolLevels = axes.find(axis => axis.axis.includes("school_level")).values;
-  assert.ok(schoolLevels.includes("고 13건"));
+  assert.ok(schoolLevels.includes(`고 ${7 + approvedHighSchools}건`));
   assert.ok(schoolLevels.every(value => !value.startsWith("고등학교 ") && !value.startsWith("중학교 ")));
   assert.equal(schoolLevels.reduce((total, value) => total + Number(value.match(/ (\d+)건$/)[1]), 0), caseSite(data).entries.length);
   const extended = structuredClone(data);

@@ -3,6 +3,7 @@ import {spawn} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 const publicCount=JSON.parse(readFileSync('data/site.v3.json')).entries.length;
 const initialReviews=JSON.parse(readFileSync('data/approved-reviews.v1.json')).reviews.length;
+const pendingCount=JSON.parse(readFileSync('data/discovery/candidates.v1.json')).candidates.filter(c=>c.status==='needs_review').length;
 let child,token,origin;
 test.beforeAll(async()=>{child=spawn('python3',['tests/admin-server.py'],{env:{...process.env,PYTHONPATH:'src'},stdio:['ignore','pipe','pipe']});const [reviewToken,port]=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Admin startup timeout')),20000);child.stdout.once('data',d=>{clearTimeout(timer);resolve(d.toString().trim().split(' '));});child.once('exit',code=>reject(Error(`Admin exited ${code}`)));});token=reviewToken;origin=`http://127.0.0.1:${port}`;});
 test.afterAll(()=>child?.kill());
@@ -21,6 +22,9 @@ test('local review, new admission form, explicit approval and security boundarie
   await page.locator('[name=reason]').fill('공식 운영 근거 추가 확인 필요');
   await page.getByRole('button',{name:'변경안 저장',exact:true}).click();
   await expect(page.locator('#drafts')).toContainText('공식 운영 근거 추가 확인 필요');
+  const queue=page.getByRole('region',{name:'발견 후보'});
+  await expect(queue.locator('article')).toHaveCount(pendingCount);
+  expect(await queue.evaluate(el=>el.clientHeight<=window.innerHeight)).toBe(true);
   await page.screenshot({path:'artifacts/workbench/admin-desktop.png',fullPage:true});
   await page.getByRole('button',{name:'승인',exact:true}).click();
   await expect(page.locator('#message')).toContainText('확인란');
@@ -32,4 +36,9 @@ test('local review, new admission form, explicit approval and security boundarie
   await expect(page.locator('[name=newEntry]')).toBeVisible();
   await page.setViewportSize({width:390,height:844});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  if (pendingCount) {
+    const lastHold=queue.locator('article').last().getByRole('button',{name:'보류',exact:true});
+    await lastHold.scrollIntoViewIfNeeded();
+    await expect(lastHold).toBeInViewport();
+  }
 });
